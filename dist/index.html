@@ -140,9 +140,9 @@
   <div class="hero-copy">
     <p class="kicker">NodePager / office paging app</p>
     <h1>Office paging on the iPads you already have</h1>
-    <p>NodePager is a free office paging app from Benson Hunt Technologies. Each iPad or iPhone is a room. Tap someone's circle, then a room. That room flashes in their colour on every device, with one of 20 pager tones, until they tap Arrived. Devices talk over Wi-Fi or Bluetooth. No server, no cloud, no account.</p>
+    <p>NodePager is a free office paging app from Benson Hunt Technologies. Each iPad or iPhone stands in for one room. Tap a person's circle, then the room you need them in. That room flashes in their colour on every device until they tap Arrived, and devices set to Play Sounds also play one of 20 pager tones. The devices talk to each other over local Wi-Fi or Bluetooth, with no server, no cloud, and no account behind them.</p>
     <p class="cta-row"><a class="cta-fill" href="https://apps.apple.com/ca/app/nodepager/id6759883083" rel="noopener noreferrer">Free on the App Store</a></p>
-    <p class="fine">iOS 26.0 or later. iPadOS 26.0 or later. iPhone is portrait. No subscription and no per-device fee.</p>
+    <p class="fine">Runs on iOS 26.0 or later and iPadOS 26.0 or later. iPhone runs in portrait. There is no subscription and no per-device fee.</p>
   </div>
   <figure class="shot">
   <div class="bezel">
@@ -161,11 +161,11 @@
   </div>
   <div class="block-body">
 <ol>
-  <li><p>Name the device. Every iPad or iPhone is one room, up to 9 characters. <code>Room 1</code>, <code>Front</code>, and <code>Lab</code> all fit. A phone can be a room.</p></li>
-  <li><p>Tap someone's circle, then tap the room. A person is a name and a colour. Any colour is allowed, including red. Only very light colours are filtered out.</p></li>
-  <li><p>The room tile and their circle flash in that colour on every device. If the device is set to Play Sounds, one of 20 pager tones plays. A wait timer runs until they tap Arrived. An edge pill jumps to a room that is off screen. The room stays put.</p></li>
+  <li><p>Name each device after its room. Every iPad or iPhone is one room, and the name can be up to 9 characters, so <code>Room 1</code>, <code>Front</code>, and <code>Lab</code> all fit. A phone can be a room too.</p></li>
+  <li><p>Tap a person's circle, then tap the room. A person is a name and a colour. Any colour is allowed, including red. Only very light colours are filtered out.</p></li>
+  <li><p>The room tile and the person's circle flash in that colour on every device. Devices set to Play Sounds also play one of 20 pager tones. A wait timer runs until the person taps Arrived. If the paged room is off screen, an edge pill jumps you to it. The room itself does not move.</p></li>
 </ol>
-<p>Drag a room to change the order. The order syncs to every device. Reordering does not ask for a PIN.</p>
+<p>Drag a room to change the order. The new order syncs to every device, and reordering does not ask for a PIN.</p>
   </div>
 </section>
 
@@ -175,9 +175,9 @@
     <h2 id="network">No server, no cloud, no account</h2>
   </div>
   <div class="block-body">
-<p>Two local modes, chosen at setup. Internet is not used in either one.</p>
-<p><strong>Local Wi-Fi.</strong> Bonjour, service type <code>_nodepager._tcp</code>. Devices find each other on the LAN. The router has to stay powered, for example on a UPS. If the internet uplink dies and the access point stays up, paging does not notice.</p>
-<p><strong>Bluetooth mesh relay.</strong> Device to device. No access point. In a power outage the iPads and iPhones keep paging on battery. Wi-Fi mode cannot do that.</p>
+<p>You pick one of two local modes at setup. Neither one uses the internet.</p>
+<p><strong>Local Wi-Fi</strong> uses Bonjour with the service type <code>_nodepager._tcp</code>, so devices find each other on the LAN. The router has to stay powered, for example on a UPS. If the internet uplink dies but the access point stays up, paging does not notice.</p>
+<p><strong>Bluetooth mesh relay</strong> passes pages from device to device, with no access point. In a power outage the iPads and iPhones keep paging on battery, which Wi-Fi mode cannot do.</p>
 <figure class="diagram">
 <pre tabindex="0"><code>+--------+    +--------+
 | room A |----| room B |
@@ -223,9 +223,9 @@ cloud      none</code></pre>
   <dt><i class="chip chip-on" aria-hidden="true"></i>On, nobody in it</dt>
   <dd>Amber. The room is on and empty.</dd>
   <dt><i class="chip chip-hold" aria-hidden="true"></i>Hold</dt>
-  <dd>A hold state on the room. Separate from press-and-hold on Emergency.</dd>
+  <dd>The room is on hold. This is not the same as pressing and holding Emergency.</dd>
   <dt><i class="chip chip-timer" aria-hidden="true"></i>Room timer</dt>
-  <dd>A countdown on the room. Separate from the wait timer on a page.</dd>
+  <dd>A countdown set on the room. It runs separately from the wait timer on a page.</dd>
   <dt><i class="chip chip-emergency" aria-hidden="true"></i>Emergency</dt>
   <dd>Fixed red screen and a fixed alarm, on every joined device.</dd>
 </dl>
@@ -240,8 +240,8 @@ cloud      none</code></pre>
   <div class="block-body">
 <p>Press and hold Emergency. Every joined iPad and iPhone shows a fixed red screen and plays a fixed alarm, separate from the 20 pager tones. Silence and I'm Responding are on that screen.</p>
 <p>The alert does not call 911 or anyone outside this mesh. NodePager is not a medical device.</p>
-<p>iPhone is portrait only. iPad runs as one window, so the alert cannot sit behind a second window. The single-window setting is spelled out on <a href="/how-it-works/">how it works</a>.</p>
-<p>A person's colour can be red. Emergency red is not a staff colour. It does not change.</p>
+<p>iPhone is portrait only. iPad runs NodePager as a single window, so the alert can never sit behind a second window. The setting behind this is on <a href="/how-it-works/">how it works</a>.</p>
+<p>Staff can pick red as their colour, but Emergency red is separate from staff colours and never changes.</p>
 <figure class="shot">
   <div class="bezel">
     <picture>
@@ -280,7 +280,7 @@ cloud      none</code></pre>
     <h2 id="offices">Offices with rooms</h2>
   </div>
   <div class="block-body">
-<p>Dental, medical, eye care, vet, and any other office with more than one room. The app does not change by trade. You page someone to a room.</p>
+<p>Dental, medical, eye care, vet, and any other office with more than one room. The app works the same way in every trade: you page someone to a room.</p>
 <p>There is no chart, no image store, and no client file. Those records do not belong here, and there is nowhere to put them.</p>
   </div>
 </section>
@@ -291,10 +291,10 @@ cloud      none</code></pre>
     <h2 id="panels">Replacing a wall panel</h2>
   </div>
   <div class="block-body">
-<p>If a hardware light panel has failed, two notes go into the specifics. NodePager does not repair old wiring.</p>
+<p>If a hardware light panel has failed, the two pages below cover the details. NodePager does not repair old wiring.</p>
 <ul>
   <li><a href="/replace-comlite-hardware/">Failed Comlite panels, including LCS4000 and LAS4000</a></li>
-  <li><a href="/comlite-alternative/">Comlite LAN4000 alternative: Windows software beside NodePager</a></li>
+  <li><a href="/comlite-alternative/">Comlite LAN4000 alternative: how the Windows software compares with NodePager</a></li>
 </ul>
   </div>
 </section>

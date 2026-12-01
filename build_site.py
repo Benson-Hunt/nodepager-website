@@ -356,7 +356,7 @@ FAQ: list[tuple[str, str, str]] = [
     (
         "what-is-nodepager",
         "What is NodePager?",
-        "NodePager is a free office paging app for iPad and iPhone from Benson Hunt Technologies. Each device is a room. Tap someone's circle, then a room. The room flashes in their colour, and a pager tone can play, until they tap Arrived. Devices talk over local Wi-Fi or Bluetooth. No server, no cloud, no account.",
+        "NodePager is a free office paging app for iPad and iPhone from Benson Hunt Technologies. Each device is a room. Tap someone's circle, then a room. The room flashes in their colour, and a pager tone can play, until they tap Arrived. Devices talk over local Wi-Fi or Bluetooth, with no server, no cloud, and no account.",
     ),
     (
         "does-nodepager-need-the-internet",
@@ -391,12 +391,12 @@ FAQ: list[tuple[str, str, str]] = [
     (
         "how-do-you-page-someone",
         "How do you page someone?",
-        "Tap their circle, then tap the room. Names can be up to 9 characters, such as `Room 1`, `Front`, or `Lab`. The tile and their circle flash in their colour, with a wait timer, until they tap Arrived. An edge pill jumps to a paged room that is off screen. The room stays in place.",
+        "Tap their circle, then tap the room. Room names can be up to 9 characters, such as `Room 1`, `Front`, or `Lab`. The tile and their circle flash in their colour, with a wait timer, until they tap Arrived. If the paged room is off screen, an edge pill jumps to it. The room stays in place.",
     ),
     (
         "room-states",
         "What do the room states mean?",
-        "Ready is a plain tile. Paged flashes in the person's colour. Occupied or Arrived is a solid fill after Arrived. A room that is on, with nobody in it, is amber. Hold is its own state. A room timer counts down on the tile. Emergency replaces the screen with a fixed red alert and a fixed alarm.",
+        "Ready is a plain tile. Paged flashes in the person's colour. Occupied or Arrived is a solid fill once the person taps Arrived. A room that is on, with nobody in it, is amber. Hold is its own state. A room timer counts down on the tile. Emergency replaces the screen with a fixed red alert and a fixed alarm.",
     ),
     (
         "what-emergency-does",
@@ -426,7 +426,7 @@ FAQ: list[tuple[str, str, str]] = [
     (
         "how-an-office-is-secured",
         "How is an office secured?",
-        "A Join PIN is required, and a member confirms the new device. A separate Admin PIN renames rooms, removes a device, or resets a device. Bluetooth frames and join secrets use ChaChaPoly (CryptoKit) in the iOS Keychain. Wi-Fi joins are member-authenticated. Traffic stays on the local network. There is no cloud.",
+        "A Join PIN is required, and a member confirms the new device. A separate Admin PIN is needed to rename rooms, remove a device, or reset a device. Bluetooth frames and join secrets are encrypted with ChaChaPoly (CryptoKit), and secrets are stored in the iOS Keychain. Wi-Fi joins are member-authenticated. Traffic stays on the local network, with no cloud.",
     ),
     (
         "why-location",
@@ -441,7 +441,7 @@ FAQ: list[tuple[str, str, str]] = [
     (
         "replace-a-hardware-panel",
         "Can it replace a hardware light panel?",
-        "It replaces the room signal, not the wiring. Mount an iPad or iPhone and page over Wi-Fi or Bluetooth. NodePager does not repair Comlite panels, and Benson Hunt Technologies does not do that work. There is no free-text chat. See [Failed Comlite panels](/replace-comlite-hardware/).",
+        "It replaces the room signal, not the wiring. Mount an iPad or iPhone and page over Wi-Fi or Bluetooth. NodePager does not repair Comlite panels, and Benson Hunt Technologies does not do that work. Pages are room signals only, with no free-text chat. See [Failed Comlite panels](/replace-comlite-hardware/).",
     ),
     (
         "windows-android-mac-web",
@@ -456,7 +456,7 @@ FAQ: list[tuple[str, str, str]] = [
     (
         "forgot-admin-pin",
         "What if we forget the Admin PIN?",
-        "Benson Hunt Technologies cannot reset it. There is no account, and the PIN never leaves the office. Paging does not need the Admin PIN. Renaming, removing, and resetting a device do. If someone knows it, enter it on a joined device. If not, email [support@bensonhunt.com](mailto:support@bensonhunt.com). Do not send patient information.",
+        "Benson Hunt Technologies cannot reset it. There is no account, and the PIN never leaves the office. Paging does not need the Admin PIN. You only need it to rename a room, remove a device, or reset a device. If someone in the office knows it, enter it on a joined device. If not, email [support@bensonhunt.com](mailto:support@bensonhunt.com), and do not send patient information.",
     ),
 ]
 
@@ -469,7 +469,7 @@ HARDWARE_FAQ: list[tuple[str, str, str]] = [
     (
         "why-panels-fail",
         "Why do the plug-in panels fail?",
-        "The LCS4000 and LAS4000 put the signal on the building's 110V wiring. A surge strip can block that path. A 2-phase or 3-phase feed can split it. Comlite documents a line-noise filter and an RF bridge for those cases. Ultrasonic cleaners, copiers, and printers add line noise. The built-in LCS4100 and LAS4100 do not use that powerline path.",
+        "The LCS4000 and LAS4000 put the signal on the building's 110V wiring. A surge strip can block that path, and a 2-phase or 3-phase feed can split it. Ultrasonic cleaners, copiers, and printers add line noise. Comlite documents an RF bridge and a line-noise filter for those cases. The built-in LCS4100 and LAS4100 do not use that powerline path.",
     ),
     (
         "repair-still-offered",
@@ -502,7 +502,7 @@ COMPARE_FAQ: list[tuple[str, str, str]] = [
     (
         "internet-down",
         "What happens when the internet is down?",
-        "NodePager keeps paging. Internet is not used. Wi-Fi mode still needs the local router. Bluetooth mode runs on device battery. Confirm current network needs for Comlite LAN4000, BlueNote, and AltoSignal with those vendors.",
+        "NodePager keeps paging, because it does not use the internet. Wi-Fi mode still needs the local router powered. Bluetooth mode runs on device battery. Confirm current network needs for Comlite LAN4000, BlueNote, and AltoSignal with those vendors.",
     ),
     (
         "when-another-product",
@@ -540,20 +540,19 @@ def home(paged: tuple[int, int], emerg: tuple[int, int]) -> str:
     )
     opener = (
         "NodePager is a free office paging app from Benson Hunt Technologies. "
-        "Each iPad or iPhone is a room. Tap someone's circle, then a room. "
-        "That room flashes in their colour on every device, with one of 20 pager tones, "
-        "until they tap Arrived. Devices talk over Wi-Fi or Bluetooth. "
-        "No server, no cloud, no account."
+        "Each iPad or iPhone stands in for one room. Tap a person's circle, then the room you need them in. "
+        "That room flashes in their colour on every device until they tap Arrived, and devices set to Play Sounds also play one of 20 pager tones. "
+        "The devices talk to each other over local Wi-Fi or Bluetooth, with no server, no cloud, and no account behind them."
     )
     how = """<ol>
-  <li><p>Name the device. Every iPad or iPhone is one room, up to 9 characters. <code>Room 1</code>, <code>Front</code>, and <code>Lab</code> all fit. A phone can be a room.</p></li>
-  <li><p>Tap someone's circle, then tap the room. A person is a name and a colour. Any colour is allowed, including red. Only very light colours are filtered out.</p></li>
-  <li><p>The room tile and their circle flash in that colour on every device. If the device is set to Play Sounds, one of 20 pager tones plays. A wait timer runs until they tap Arrived. An edge pill jumps to a room that is off screen. The room stays put.</p></li>
+  <li><p>Name each device after its room. Every iPad or iPhone is one room, and the name can be up to 9 characters, so <code>Room 1</code>, <code>Front</code>, and <code>Lab</code> all fit. A phone can be a room too.</p></li>
+  <li><p>Tap a person's circle, then tap the room. A person is a name and a colour. Any colour is allowed, including red. Only very light colours are filtered out.</p></li>
+  <li><p>The room tile and the person's circle flash in that colour on every device. Devices set to Play Sounds also play one of 20 pager tones. A wait timer runs until the person taps Arrived. If the paged room is off screen, an edge pill jumps you to it. The room itself does not move.</p></li>
 </ol>
-<p>Drag a room to change the order. The order syncs to every device. Reordering does not ask for a PIN.</p>"""
-    network = f"""<p>Two local modes, chosen at setup. Internet is not used in either one.</p>
-<p><strong>Local Wi-Fi.</strong> Bonjour, service type <code>_nodepager._tcp</code>. Devices find each other on the LAN. The router has to stay powered, for example on a UPS. If the internet uplink dies and the access point stays up, paging does not notice.</p>
-<p><strong>Bluetooth mesh relay.</strong> Device to device. No access point. In a power outage the iPads and iPhones keep paging on battery. Wi-Fi mode cannot do that.</p>
+<p>Drag a room to change the order. The new order syncs to every device, and reordering does not ask for a PIN.</p>"""
+    network = f"""<p>You pick one of two local modes at setup. Neither one uses the internet.</p>
+<p><strong>Local Wi-Fi</strong> uses Bonjour with the service type <code>_nodepager._tcp</code>, so devices find each other on the LAN. The router has to stay powered, for example on a UPS. If the internet uplink dies but the access point stays up, paging does not notice.</p>
+<p><strong>Bluetooth mesh relay</strong> passes pages from device to device, with no access point. In a power outage the iPads and iPhones keep paging on battery, which Wi-Fi mode cannot do.</p>
 {MESH}
 <p><a href="/how-it-works/">How the mesh behaves when Wi-Fi, internet, or power fails</a></p>"""
     spec = """<dl class="spec">
@@ -577,16 +576,16 @@ def home(paged: tuple[int, int], emerg: tuple[int, int]) -> str:
   <dt><i class="chip chip-on" aria-hidden="true"></i>On, nobody in it</dt>
   <dd>Amber. The room is on and empty.</dd>
   <dt><i class="chip chip-hold" aria-hidden="true"></i>Hold</dt>
-  <dd>A hold state on the room. Separate from press-and-hold on Emergency.</dd>
+  <dd>The room is on hold. This is not the same as pressing and holding Emergency.</dd>
   <dt><i class="chip chip-timer" aria-hidden="true"></i>Room timer</dt>
-  <dd>A countdown on the room. Separate from the wait timer on a page.</dd>
+  <dd>A countdown set on the room. It runs separately from the wait timer on a page.</dd>
   <dt><i class="chip chip-emergency" aria-hidden="true"></i>Emergency</dt>
   <dd>Fixed red screen and a fixed alarm, on every joined device.</dd>
 </dl>"""
     emergency = f"""<p>Press and hold Emergency. Every joined iPad and iPhone shows a fixed red screen and plays a fixed alarm, separate from the 20 pager tones. Silence and I'm Responding are on that screen.</p>
 <p>The alert does not call 911 or anyone outside this mesh. NodePager is not a medical device.</p>
-<p>iPhone is portrait only. iPad runs as one window, so the alert cannot sit behind a second window. The single-window setting is spelled out on <a href="/how-it-works/">how it works</a>.</p>
-<p>A person's colour can be red. Emergency red is not a staff colour. It does not change.</p>
+<p>iPhone is portrait only. iPad runs NodePager as a single window, so the alert can never sit behind a second window. The setting behind this is on <a href="/how-it-works/">how it works</a>.</p>
+<p>Staff can pick red as their colour, but Emergency red is separate from staff colours and never changes.</p>
 {emerg_fig}"""
     questions = """<h3>What is NodePager?</h3>
 <p>A free office paging app. Each device is a room. Alerts are visual, and a tone can play. <a href="/faq/#what-is-nodepager">Full answer</a></p>
@@ -599,12 +598,12 @@ def home(paged: tuple[int, int], emerg: tuple[int, int]) -> str:
 <h3>What does Emergency call?</h3>
 <p>Nothing outside the office. It does not contact 911. <a href="/faq/#what-emergency-does">Full answer</a></p>
 <p><a href="/faq/">All questions</a></p>"""
-    offices = """<p>Dental, medical, eye care, vet, and any other office with more than one room. The app does not change by trade. You page someone to a room.</p>
+    offices = """<p>Dental, medical, eye care, vet, and any other office with more than one room. The app works the same way in every trade: you page someone to a room.</p>
 <p>There is no chart, no image store, and no client file. Those records do not belong here, and there is nowhere to put them.</p>"""
-    panels = """<p>If a hardware light panel has failed, two notes go into the specifics. NodePager does not repair old wiring.</p>
+    panels = """<p>If a hardware light panel has failed, the two pages below cover the details. NodePager does not repair old wiring.</p>
 <ul>
   <li><a href="/replace-comlite-hardware/">Failed Comlite panels, including LCS4000 and LAS4000</a></li>
-  <li><a href="/comlite-alternative/">Comlite LAN4000 alternative: Windows software beside NodePager</a></li>
+  <li><a href="/comlite-alternative/">Comlite LAN4000 alternative: how the Windows software compares with NodePager</a></li>
 </ul>"""
     return f"""
 <div class="hero">
@@ -613,7 +612,7 @@ def home(paged: tuple[int, int], emerg: tuple[int, int]) -> str:
     <h1>Office paging on the iPads you already have</h1>
     <p>{opener}</p>
     <p class="cta-row"><a class="cta-fill" href="{APP}" rel="noopener noreferrer">Free on the App Store</a></p>
-    <p class="fine">iOS 26.0 or later. iPadOS 26.0 or later. iPhone is portrait. No subscription and no per-device fee.</p>
+    <p class="fine">Runs on iOS 26.0 or later and iPadOS 26.0 or later. iPhone runs in portrait. There is no subscription and no per-device fee.</p>
   </div>
   {paged_fig}
 </div>
@@ -629,16 +628,16 @@ def home(paged: tuple[int, int], emerg: tuple[int, int]) -> str:
 
 def how_it_works() -> str:
     trail = crumbs_html([("/", "Home"), ("/how-it-works/", "How it works")])
-    mesh = """<p>Any device already on the network can confirm a new member. There is no master device, no broker, and no PC that has to stay awake. If one iPad is off, the rest keep paging.</p>
+    mesh = """<p>Any device already on the network can confirm a new member. No PC has to stay awake, and if one iPad is off, the rest keep paging.</p>
 """ + MESH + """
-<p>Room names are at most 9 characters, so <code>Room 1</code>, <code>Front</code>, and <code>Lab</code> fit on the tile. Drag tiles to reorder. The order syncs to every peer and does not ask for a PIN. A paged room stays where it is. An edge pill jumps to one that has scrolled off screen.</p>"""
+<p>Room names are at most 9 characters, so <code>Room 1</code>, <code>Front</code>, and <code>Lab</code> fit on the tile. Drag tiles to reorder. The order syncs to every peer, and reordering does not ask for a PIN. A paged room stays where it is, and an edge pill jumps to it if it has scrolled off screen.</p>"""
     wifi = """<p>Wi-Fi mode advertises DNS-SD service type <code>_nodepager._tcp</code>. Each device browses for that type and connects on the LAN. Traffic does not go to a vendor network, because there isn't one.</p>
-<p>This mode needs the local Wi-Fi router powered, for example on a UPS. The internet uplink can be unplugged. The access point cannot. Battery in an iPad does not replace the router.</p>
+<p>This mode needs the local Wi-Fi router powered, for example on a UPS. You can unplug the internet uplink, but not the access point. An iPad's battery does not stand in for the router.</p>
 <p>During Wi-Fi setup, iOS asks for Location permission only to read the SSID. Detail is on the <a href="/privacy/">privacy policy</a>.</p>
 <p>A neighbour on the same Wi-Fi can see that NodePager is running and can see the room names the service announces. They do not get page content unless they join with the Join PIN and a member confirms them. Wi-Fi connections are member-authenticated with the Join PIN and the Admin PIN.</p>"""
-    bt = f"""<p>Bluetooth mode does not use the access point. Each iPad or iPhone relays to peers in radio range. No Wi-Fi, no router, no Ethernet.</p>
-<p>That is the power-outage path. Building power can be out, the router can be dark, and the devices keep paging on their own batteries.</p>
-<p>People nearby can see the Bluetooth office name. Page content stays on joined devices. {CRYPTO_LINE}</p>"""
+    bt = """<p>Bluetooth mode does not use the access point. Each iPad or iPhone relays pages to peers in radio range, so it needs no Wi-Fi, router, or Ethernet.</p>
+<p>This is the mode for power outages. Building power can be out and the router can be dark, and the devices keep paging on their own batteries.</p>
+<p>People nearby can see the Bluetooth office name, but page content stays on joined devices. Bluetooth mesh frames and join/member secrets are encrypted with ChaChaPoly (CryptoKit), and secrets are stored in the iOS Keychain. Wi-Fi connections are member-authenticated with Join PIN and Admin PIN isolation. All traffic stays on the local office network, with no cloud.</p>"""
     outage = """<div class="table-scroll" tabindex="0" role="region" aria-label="Outage behaviour">
   <table class="fit">
     <caption>What keeps paging. Wi-Fi mode and Bluetooth mode are different.</caption>
@@ -653,7 +652,7 @@ def how_it_works() -> str:
     </tbody>
   </table>
 </div>"""
-    sound = """<p>Paging is visual and, when you want it, audible. NodePager ships 20 pager tones. Assign one to each person. Every device has its own Silence or Play Sounds control, so a treatment room can stay quiet while a desk plays the tone.</p>
+    sound = """<p>Paging is visual, and audible when you want it to be. NodePager ships with 20 pager tones, and you can assign one to each person. Every device has its own Silence or Play Sounds control, so a treatment room can stay quiet while a desk plays the tone.</p>
 <p>Emergency does not use those tones. It plays a separate fixed alarm on every joined device, with a fixed full-screen red (<code>#C8161D</code>).</p>"""
     pins = """<p>They are different secrets.</p>
 <dl class="spec">
@@ -663,10 +662,10 @@ def how_it_works() -> str:
 </dl>
 <p>Write both PINs down and keep them in the office. If the Admin PIN is lost, read <a href="/support/#forgot-admin-pin">Forgot Admin PIN</a>. There is no reset email, because there is no account.</p>"""
     hide = """<p>Any device can hide its own room tile. Use Hide Room on that tile's menu, or open Settings and choose Hide this device's room.</p>
-<p>A reception desk, a hallway iPad, or a pocket phone can then watch the board and page people without showing up as a room. The hidden device is still on the mesh. It is just not a destination.</p>"""
+<p>A reception desk, a hallway iPad, or a pocket phone can then watch the board and page people without showing up as a room. The hidden device stays on the mesh. It no longer shows up as a destination for pages.</p>"""
     isolate = """<p>Each office creates its own network. Two suites on the same floor can share a Wi-Fi name and still be two meshes, because the Join PIN is the boundary. They do not see each other's rooms or people.</p>
 <p>There is no multi-location sync. A second site is a second network, on its own devices, with its own PINs.</p>"""
-    window = """<p><code>UIApplicationSupportsMultipleScenes = false</code>. iPad is one window. Portrait is required on iPhone only. This page does not promise a landscape layout. The point of the single window is that Emergency is the screen, not a window parked behind another one.</p>
+    window = """<p>NodePager sets <code>UIApplicationSupportsMultipleScenes = false</code>, so on iPad it always runs as a single window. That way an Emergency alert takes over the whole screen and can never be parked behind another window. Portrait is required on iPhone only, and this page does not promise a landscape layout.</p>
 <p>Staff colour is not restricted to a short palette. Red and orange are allowed. Only very light colours are filtered out so the letter on the circle stays readable.</p>"""
     not_included = """<ul>
   <li>No Mac, Windows, Android, or web client.</li>
@@ -675,7 +674,7 @@ def how_it_works() -> str:
   <li>No sync of several sites into one directory.</li>
   <li>No repair of wired light panels.</li>
 </ul>
-<p>Security is on the <a href="/security/">security page</a>. Short answers are on the <a href="/faq/">FAQ</a>.</p>"""
+<p>Security details are on the <a href="/security/">security page</a>, and short answers are on the <a href="/faq/">FAQ</a>.</p>"""
     return f"""
 {trail}
 <header class="page-head">
@@ -704,25 +703,25 @@ Bluetooth: ChaChaPoly mesh frames
 cloud hop: none
 account:   none
 analytics: none</code></pre>
-<p>The marketing site you are reading is static hosting. It is not on the paging path. The app does not send office data here.</p>"""
+<p>This website is a set of static files. It is not on the paging path, and the app does not send office data to it.</p>"""
     keys = f"""<ul>
-  <li>Join PIN and Admin PIN are different secrets. Members confirm a join. Admin is for rename, remove, and reset.</li>
+  <li>Join PIN and Admin PIN are different secrets. An existing member confirms each join, and the Admin PIN is for renaming rooms, removing a device, and resetting a device.</li>
   <li>{CRYPTO_LINE}</li>
   <li>Benson Hunt Technologies does not receive the PIN, the rooms, or the pages. There is no account that could hold them.</li>
 </ul>
-<p>Drag-and-drop room order syncs with no PIN. Order is not an admin action.</p>"""
+<p>Room order syncs by drag and drop with no PIN, because reordering is not an admin action.</p>"""
     observe = """<ul>
   <li>On Wi-Fi, other machines on the LAN can see that the app is running and can see the room names announced over Bonjour (<code>_nodepager._tcp</code>).</li>
   <li>Nearby, a Bluetooth observer can see the office name.</li>
 </ul>
-<p>Page content and people's names are not that announcement. They stay on devices that joined with the Join PIN. Nothing in that set is sent to Benson Hunt Technologies.</p>"""
-    collect = f"""<p>No account, no email signup in the app, no analytics SDK, and no tracking SDK. <code>NSPrivacyTracking = false</code>. The privacy nutrition label lists zero collected data types. Nothing is uploaded. Crash and hang diagnostics stay on the device. Alerts are made on the device. There is no push service on the path.</p>
+<p>Page content and people's names are not part of that announcement. They stay on devices that joined with the Join PIN, and none of it is sent to Benson Hunt Technologies.</p>"""
+    collect = f"""<p>There is no account, no email signup in the app, no analytics SDK, and no tracking SDK. <code>NSPrivacyTracking = false</code>, and the privacy nutrition label lists zero collected data types. Nothing is uploaded. Crash and hang diagnostics stay on the device. Alerts are generated on the device, and there is no push service on the path.</p>
 <p>{PRIVACY_LINE}</p>
 <p>NodePager is not a medical device. Emergency does not contact 911.</p>"""
     colours = """<p>A person picks any colour, including red and orange. Only very light colours are filtered out so the initial stays readable. Emergency does not borrow a staff colour. The screen is a fixed red and the alarm is fixed, separate from the 20 pager tones.</p>
-<p><code>UIApplicationSupportsMultipleScenes = false</code>. One window. iPhone is portrait only. Silence and I'm Responding are on the alert itself.</p>"""
+<p><code>UIApplicationSupportsMultipleScenes = false</code>, so iPad runs one window. iPhone is portrait only. Silence and I'm Responding are on the alert itself.</p>"""
     isolate = """<p>Isolation is the Join PIN. Two suites in one building, even on one Wi-Fi name, stay apart when the PINs differ. There is no directory of offices at Benson Hunt Technologies that could merge them.</p>
-<p>The full wording is the <a href="/privacy/">privacy policy</a>. Outage behaviour is on <a href="/how-it-works/">how it works</a>.</p>"""
+<p>The full wording is in the <a href="/privacy/">privacy policy</a>. Outage behaviour is covered on <a href="/how-it-works/">how it works</a>.</p>"""
     return f"""
 {trail}
 <header class="page-head">
@@ -745,7 +744,7 @@ def faq() -> str:
 {trail}
 <header class="page-head">
   <h1>NodePager questions, answered</h1>
-  <p>Short answers for setup, price, devices, sound, Wi-Fi and Bluetooth, outages, privacy, and hardware light panels. NodePager is an office paging app. Each iPad or iPhone is a room.</p>
+  <p>Short answers on setup, price, devices, sound, Wi-Fi and Bluetooth, outages, privacy, and hardware light panels. NodePager is an office paging app, and each iPad or iPhone is a room.</p>
 </header>
 """
     ]
@@ -758,7 +757,7 @@ def privacy() -> str:
     trail = crumbs_html([("/", "Home"), ("/privacy/", "Privacy")])
     who = f"""<p>Benson Hunt Technologies, legal name 1912340 Alberta Inc. Support: <a href="mailto:support@bensonhunt.com">support@bensonhunt.com</a>. Company site: <a href="{BH}" rel="noopener noreferrer">bensonhunt.com</a>.</p>"""
     short = """<p>The app has no server and no account. We do not collect office data. The app does not upload office data. Pages move between the iPads and iPhones that joined your office, over local Wi-Fi or Bluetooth, and stop there.</p>"""
-    local = """<p>Room names, people's names, colours, room order, and page state live on the joined devices. You remove them by leaving the network on those devices. We never receive a copy.</p>
+    local = """<p>Room names, people's names, colours, room order, and page state are stored on the joined devices. You remove them by leaving the network on those devices. We never receive a copy.</p>
 <ul>
   <li>Join PIN and Admin PIN hashes, and the office secrets, are stored in the iOS Keychain.</li>
   <li>Bluetooth mesh frames and join/member secrets are encrypted with ChaChaPoly (CryptoKit).</li>
@@ -777,13 +776,13 @@ def privacy() -> str:
 <p><code>NSPrivacyTracking = false</code>. Zero data types are listed as collected. Nothing is uploaded by the app. If iOS records a crash or a hang, that diagnostic stays on the device.</p>
 <p>{PRIVACY_LINE}</p>
 <p>NodePager is not a medical device. Emergency is an on-screen alarm for the devices in the office. It does not contact 911.</p>"""
-    location = """<p>On Wi-Fi setup only, iOS asks for Location permission. NodePager uses it for one read: the name of the local Wi-Fi network, the SSID. Apple requires Location permission before an app can read that name.</p>
+    location = """<p>iOS asks for Location permission only during Wi-Fi setup. NodePager uses it for one read: the name of the local Wi-Fi network, the SSID. Apple requires Location permission before an app can read that name.</p>
 <p>The app does not read GPS coordinates, does not store a location, and does not send a location anywhere. Bluetooth setup does not need this permission.</p>"""
     neighbors = """<ul>
   <li>Devices on the same Wi-Fi can see that NodePager is running, and can see the room names it announces with Bonjour (<code>_nodepager._tcp</code>).</li>
   <li>People nearby can see a Bluetooth office's name.</li>
 </ul>
-<p>That is discovery, not a copy of your pages. Page content is not sent to Benson Hunt Technologies and not sent to a cloud. Joining still takes the Join PIN and a member confirm.</p>"""
+<p>That is discovery, not a copy of your pages. Page content is not sent to Benson Hunt Technologies and not sent to a cloud. Joining still takes the Join PIN and a confirmation from an existing member.</p>"""
     site = """<p>nodepager.com is a set of static files. The pages set no analytics cookie and load no third-party script. The host may keep ordinary connection logs, such as IP address, user agent, and the URL requested, in order to serve the site. Those logs are not joined to anything from the app. The app does not send office data to this website.</p>
 <p>The old address <code>/home/privacy-policy</code> redirects here. <code>/home</code> redirects to the home page.</p>"""
     contact = """<p>Questions about this policy: <a href="mailto:support@bensonhunt.com">support@bensonhunt.com</a>. If this policy changes, the date at the top changes. Please do not send patient or client information.</p>"""
@@ -811,21 +810,21 @@ def support() -> str:
   <li><p>Install NodePager from the <a href="{APP}" rel="noopener noreferrer">App Store</a> on each iPad or iPhone. You need iOS 26.0 or later, or iPadOS 26.0 or later. iPhone is portrait only. It does not run on Mac, Windows, Android, or the web.</p></li>
   <li><p>On the first device, create the office and choose Local Wi-Fi (Bonjour, <code>_nodepager._tcp</code>) or Bluetooth mesh relay.</p></li>
   <li><p>Set a Join PIN and a different Admin PIN. Write both down and keep them in the office. We cannot look them up later.</p></li>
-  <li><p>Name the device as a room, up to 9 characters. <code>Room 1</code>, <code>Front</code>, and <code>Lab</code> are the sort of names that fit. To use a desk iPad only for paging, hide its room (see below).</p></li>
-  <li><p>Add each person (the control is Add Staff). A person is a name and a colour. Any colour is allowed, including red. Only very light colours are filtered out. Assign one of the 20 pager tones if you want sound for that person.</p></li>
+  <li><p>Give the device a room name of up to 9 characters, such as <code>Room 1</code>, <code>Front</code>, or <code>Lab</code>. To use a desk iPad only for paging, hide its room (see below).</p></li>
+  <li><p>Add each person with Add Staff. A person is a name and a colour. Any colour is allowed, including red. Only very light colours are filtered out. Assign one of the 20 pager tones if you want sound for that person.</p></li>
   <li><p>On each other device, join with the Join PIN. A device that is already a member confirms the new one.</p></li>
   <li><p>To page: tap someone's circle, then tap a room. The tile flashes in their colour on every device, with a wait timer, until they tap Arrived. Set Silence or Play Sounds on each device.</p></li>
-  <li><p>Drag rooms to reorder. The order syncs. No PIN. An edge pill jumps to a paged room that is off screen. The room stays in place.</p></li>
+  <li><p>Drag rooms to reorder. The order syncs to every device without a PIN. If a paged room is off screen, an edge pill jumps to it. The room stays in place.</p></li>
 </ol>
 <p>The Admin PIN is for renaming rooms, removing a device, or resetting a device. It is not part of a normal page.</p>
-<p>If Wi-Fi setup asks for Location, that read is the SSID only. See the <a href="/privacy/#location">privacy policy</a>.</p>"""
+<p>If Wi-Fi setup asks for Location, it is only to read the SSID. See the <a href="/privacy/#location">privacy policy</a>.</p>"""
     hide = """<p>Open Hide Room on that device's tile menu, or go to Settings and choose Hide this device's room. The iPad still sees the board and can still page. It does not appear as a destination. This is the usual setup for a reception desk or a hallway.</p>"""
-    forgot = """<p>There is no remote reset. The Admin PIN is not stored at Benson Hunt Technologies. The secret is in the iOS Keychain on the office devices. We do not have a copy.</p>
+    forgot = """<p>There is no remote reset. The Admin PIN lives in the iOS Keychain on the office devices. Benson Hunt Technologies does not store it and does not have a copy.</p>
 <ul>
   <li>Paging still works. The Admin PIN is not on the paging path.</li>
   <li>Renaming a room, removing a device, and resetting a device do need it.</li>
   <li>If someone in the office still knows the PIN, enter it on a joined device.</li>
-  <li>If the PIN is gone, email <a href="mailto:support@bensonhunt.com">support@bensonhunt.com</a>. Say Wi-Fi or Bluetooth, and whether a joined device is still in the office. Do not send patient or client names. We cannot recover the old PIN.</li>
+  <li>If the PIN is gone, email <a href="mailto:support@bensonhunt.com">support@bensonhunt.com</a>. Tell us whether you use Wi-Fi or Bluetooth, and whether a joined device is still in the office. Do not send patient or client names. We cannot recover the old PIN.</li>
 </ul>"""
     write = """<ul>
   <li>Wi-Fi mode or Bluetooth mode.</li>
@@ -858,8 +857,8 @@ def hardware(paged: tuple[int, int]) -> str:
         "The room signal on an iPad: a page, a wait timer, and Arrived.",
     )
     was = """<p>Comlite put a wall panel in each room. The panel was the indicator: a light that told someone which room needed them.</p>
-<p>Two families are still on clinic walls. The plug-in pair is the LCS4000 and the LAS4000, also written LCS 4000 and LAS 4000. Those units signal over the building's 110V powerline. The manual also describes an RJ11 hardwire option beside that powerline path. The built-in pair is the LCS4100 and the LAS4100. Those units are hardwired from a central power supply. They do not ride the 110V powerline.</p>
-<p>Manufacturing of the panels stopped in July 2011. The manual says there are no user-serviceable parts. Repair was a mail-in to the factory. Whether that path still exists is a question for Comlite, at 1-800-426-5271, not a guess this page will make.</p>"""
+<p>Two families of panel are still on clinic walls. The plug-in pair is the LCS4000 and the LAS4000, also written LCS 4000 and LAS 4000. These units send their signal over the building's 110V powerline, and the manual also describes an RJ11 hardwire option alongside that powerline path. The built-in pair is the LCS4100 and the LAS4100. These units are hardwired from a central power supply and do not use the 110V powerline.</p>
+<p>Manufacturing of the panels stopped in July 2011. The manual says there are no user-serviceable parts, and repairs were done by mailing the unit back to the factory. Only Comlite can say whether that service still exists. Their number is 1-800-426-5271.</p>"""
     why = """<p>On an LCS4000 or LAS4000, the message shares the copper with the power. That works when the electrical path is simple and quiet.</p>
 <ol>
   <li><p><strong>Surge-protector strips.</strong> A strip exists to blunt spikes. Panels plugged in downstream can stop hearing the rest of the system. Moving the plug to the wall socket is how offices discover the strip was the network.</p></li>
@@ -883,19 +882,19 @@ iPad, Wi-Fi or Bluetooth
 no panel, no powerline, no RJ11</code></pre>
 <figcaption>Plug-in panels, built-in panels, and an iPad are three different networks.</figcaption>
 </figure>"""
-    voice = """<p>The LAS4000 has a voice and priority button on the panel. NodePager has no voice path and no intercom. Urgent alerts are Emergency: a fixed red screen and a fixed alarm on every joined device. That alarm stays in the office. It does not call 911.</p>"""
-    now = """<p>Some offices still look for used LCS4000 and LAS4000 boards. You are buying a used assembly for a product Comlite stopped making in July 2011, and you still have the powerline or the RJ11 run.</p>
-<p>Comlite's current product is Windows software called LAN4000, priced at $34.99 to $59.99 a month as of December 2026. That comparison, including BlueNote and AltoSignal, is on the <a href="/comlite-alternative/">Comlite LAN4000 alternative</a> page. This page is about the panels.</p>"""
-    instead = f"""<p>A wall-mounted iPad, or an iPhone, is the room. NodePager is free on the <a href="{APP}" rel="noopener noreferrer">App Store</a>. No subscription, no per-device fee, no account. iPhone is portrait only. iPad and iPhone need iOS 26.0 or iPadOS 26.0 or later.</p>
-<p>The network is a peer-to-peer mesh. Local Wi-Fi uses Bonjour, service <code>_nodepager._tcp</code>. Bluetooth mesh relay is device to device and keeps running on battery when the router is off. Wi-Fi mode still needs the router powered. Internet is not used in either mode.</p>
-<p>There is no connection to the old panel. The panel can stay on the wall, dark, or it can come down. NodePager does not talk to it, and Benson Hunt Technologies does not repair it.</p>
-<p>Paging is the same as any other office: tap someone's circle, tap a room, the tile flashes in their colour with a wait timer until Arrived. A pager tone can play. Emergency is the urgent alert.</p>
+    voice = """<p>The LAS4000 has a voice and priority button on the panel. NodePager has no voice path and no intercom. For urgent alerts it has Emergency, a fixed red screen and a fixed alarm on every joined device. That alarm stays in the office and does not call 911.</p>"""
+    now = """<p>Some offices still look for used LCS4000 and LAS4000 boards. That means buying a used assembly for a product Comlite stopped making in July 2011, and keeping the same powerline or RJ11 run.</p>
+<p>Comlite's current product is Windows software called LAN4000, priced at $34.99 to $59.99 a month as of December 2026. The software comparison, which also covers BlueNote and AltoSignal, is on the <a href="/comlite-alternative/">Comlite LAN4000 alternative</a> page. This page sticks to the panels.</p>"""
+    instead = f"""<p>A wall-mounted iPad, or an iPhone, becomes the room signal. NodePager is free on the <a href="{APP}" rel="noopener noreferrer">App Store</a>, with no subscription, no per-device fee, and no account. iPhone is portrait only. iPad and iPhone need iOS 26.0 or iPadOS 26.0 or later.</p>
+<p>The devices form a peer-to-peer mesh. Local Wi-Fi uses Bonjour, service <code>_nodepager._tcp</code>. Bluetooth mesh relay runs device to device and keeps working on battery when the router is off. Wi-Fi mode still needs the router powered. Neither mode uses the internet.</p>
+<p>NodePager has no connection to the old panel. You can leave the panel dark on the wall or take it down. NodePager does not talk to it, and Benson Hunt Technologies does not repair it.</p>
+<p>Paging works the same way as in any NodePager office: tap a person's circle, tap a room, and the tile flashes in their colour with a wait timer until they tap Arrived. A pager tone can play as well. For urgent alerts, use Emergency.</p>
 {fig}"""
     else_fit = """<ul>
   <li>The office wants Windows PCs in the rooms. Comlite LAN4000 and BlueNote run on Windows. NodePager does not.</li>
   <li>You need Android, a browser, or several sites on one account. That is a different product. See the <a href="/comlite-alternative/">software comparison</a>.</li>
   <li>You need free-text chat. NodePager pages a person to a room. That is the whole message.</li>
-  <li>You want the existing panel repaired or a replacement board installed. Call Comlite at 1-800-426-5271 and ask if repair is still offered. An electrician owns the RJ11 or powerline work. Benson Hunt Technologies does not do that work.</li>
+  <li>You want the existing panel repaired or a replacement board installed. Call Comlite at 1-800-426-5271 and ask if repair is still offered. RJ11 or powerline work is a job for an electrician. Benson Hunt Technologies does not do that work.</li>
 </ul>"""
     sources = """<p>Company background: <a href="https://comliteinfo.com/about" rel="noopener noreferrer">comliteinfo.com/about</a>. Support, including the MAC-tied licence: <a href="https://comliteinfo.com/support" rel="noopener noreferrer">comliteinfo.com/support</a>. Current Windows pricing: <a href="https://comliteinfo.com/free-trial" rel="noopener noreferrer">comliteinfo.com/free-trial</a>, checked December 2026. Panel behaviour on this page (July 2011 stop, powerline versus central supply, RJ11, line-noise filter, RF bridge, LAS4000 voice button) is from Comlite's public materials.</p>
 <p>Comlite is a trademark of its owner. NodePager and Benson Hunt Technologies (1912340 Alberta Inc.) are not affiliated with Comlite and do not repair Comlite panels, wiring, or intercoms.</p>"""
@@ -905,9 +904,9 @@ no panel, no powerline, no RJ11</code></pre>
 <header class="page-head">
   <h1>When a Comlite light panel fails: page from iPads instead</h1>
   <p class="byline">Benson Hunt Technologies, <time datetime="2026-12-01">1 December 2026</time></p>
-  <p>Comlite stopped making its light panels in July 2011. If an LCS4000 or LAS4000 has failed, or a built-in LCS4100 or LAS4100 has, NodePager is free room paging on iPads and iPhones over local Wi-Fi or Bluetooth. It does not repair the panel.</p>
+  <p>Comlite stopped making its light panels in July 2011. If a plug-in LCS4000 or LAS4000 has failed, or a built-in LCS4100 or LAS4100, NodePager gives you free room paging on iPads and iPhones over local Wi-Fi or Bluetooth instead. It does not repair the panel.</p>
   <div class="callout warn">
-    <p>This page is about the Comlite dental light system, the room-light panels. It is not about Comelit. NodePager is software. Benson Hunt Technologies does not repair Comlite wiring, panels, or intercom hardware.</p>
+    <p>This page covers the Comlite dental light system, meaning the room-light panels. It does not cover Comelit. NodePager is software. Benson Hunt Technologies does not repair Comlite wiring, panels, or intercom hardware.</p>
   </div>
 </header>
 {block("", "What was on the wall", was, "hardware")}
@@ -998,28 +997,28 @@ def compare() -> str:
   </table>
 </div>
 <p>Prices and platforms above were checked in December 2026. Comlite pricing is on <a href="https://comliteinfo.com/free-trial" rel="noopener noreferrer">comliteinfo.com/free-trial</a>. The MAC-tied licence note is on <a href="https://comliteinfo.com/support" rel="noopener noreferrer">comliteinfo.com/support</a>. Cells that say check with the vendor are outside those sources.</p>"""
-    difference = """<p><strong>Platform.</strong> Comlite LAN4000 and BlueNote are Windows. AltoSignal is a cloud service. NodePager is iPad and iPhone only. If the office has no devices on iOS 26 or iPadOS 26, NodePager is not a candidate.</p>
-<p><strong>Where the page lives.</strong> NodePager has no server and no account. The iPads talk over local Wi-Fi or Bluetooth. AltoSignal's path includes a cloud account. Comlite and BlueNote keep the software on Windows machines in the office.</p>
-<p><strong>Price.</strong> NodePager is free. Comlite LAN4000 is $34.99 to $59.99 a month. BlueNote is a one-time $835 or $995. AltoSignal starts at $25 a month for 5 devices. All of those vendor figures are as of December 2026.</p>"""
+    difference = """<p><strong>Platform.</strong> Comlite LAN4000 and BlueNote run on Windows. AltoSignal is a cloud service. NodePager runs on iPad and iPhone only. If the office has no devices on iOS 26 or iPadOS 26, NodePager is not an option.</p>
+<p><strong>Where the page lives.</strong> NodePager has no server and no account, and the iPads talk over local Wi-Fi or Bluetooth. AltoSignal's path runs through a cloud account. Comlite and BlueNote keep the software on Windows machines in the office.</p>
+<p><strong>Price.</strong> NodePager is free. Comlite LAN4000 is $34.99 to $59.99 a month. BlueNote is a one-time $835 or $995. AltoSignal starts at $25 a month for 5 devices. Vendor figures are as of December 2026.</p>"""
     panels = """<p>Plug-in LCS4000 and LAS4000 panels signal over 110V powerline, with an RJ11 option in the manual. Built-in LCS4100 and LAS4100 panels are hardwired from a central supply. Comlite stopped making the hardware in July 2011. None of the software in the table repairs that hardware. The electrical detail is on <a href="/replace-comlite-hardware/">Failed Comlite panels</a>.</p>"""
     stay = """<ul>
   <li>Rooms already have Windows PCs and the office wants them to stay Windows. Comlite LAN4000 or BlueNote matches that. NodePager will not run on those PCs.</li>
   <li>You want a one-time Windows purchase and a local network. That is the BlueNote shape. Confirm the $835 and $995 tiers with BlueNote before you buy.</li>
-  <li>You want Android, several locations, or a cloud account with a browser. AltoSignal is built in that direction. NodePager is one Join PIN, on iPhone and iPad.</li>
+  <li>You want Android, several locations, or a cloud account with a browser. AltoSignal is built in that direction. NodePager is one office on one Join PIN, on iPhone and iPad.</li>
   <li>You do not have iPads or iPhones on a current iOS, and you do not want them.</li>
 </ul>
-<p>NodePager fits when you can mount iPads or iPhones, you want the signal off the old panel wiring, and you want no monthly fee. Bluetooth mode still pages if the router loses power. Wi-Fi mode is not that mode.</p>"""
+<p>NodePager fits when you can mount iPads or iPhones, you want the signal off the old panel wiring, and you want no monthly fee. Bluetooth mode keeps paging if the router loses power. Wi-Fi mode does not.</p>"""
     neither = """<p>Free-text chat and multi-location sync are not NodePager features. If the requirement is one of those, this table will not settle it. Pick a product that lists the thing you need.</p>"""
-    mark = f"""<p>Comlite dental light system is named here once so it is not confused with Comelit. The rest of this page says Comlite. Comlite, BlueNote, and AltoSignal are trademarks of their owners. NodePager and Benson Hunt Technologies (1912340 Alberta Inc.) are not affiliated with them.</p>
-<p>We do not repair Comlite panels or wiring. For that question, call Comlite at 1-800-426-5271.</p>
+    mark = f"""<p>On this page, Comlite means the Comlite dental light system. It is not Comelit. Comlite, BlueNote, and AltoSignal are trademarks of their owners. NodePager and Benson Hunt Technologies (1912340 Alberta Inc.) are not affiliated with them.</p>
+<p>We do not repair Comlite panels or wiring. For repairs, call Comlite at 1-800-426-5271.</p>
 <p><a href="/how-it-works/">How NodePager works</a>. <a href="/security/">Security</a>. <a href="/faq/">FAQ</a>. <a href="{APP}" rel="noopener noreferrer">Free on the App Store</a>.</p>"""
     return f"""
 {trail}
 <article>
 <header class="page-head">
   <h1>A Comlite LAN4000 alternative for iPad and iPhone</h1>
-  <p>Comlite's current software, LAN4000, runs on Windows PCs for $34.99 to $59.99 a month. NodePager is a free office paging app for iPad and iPhone. The devices talk over local Wi-Fi or Bluetooth. No cloud, no account.</p>
-  <p>This page compares software. Failed wall panels are a different problem, with one row in the table and a full note on <a href="/replace-comlite-hardware/">Failed Comlite panels</a>.</p>
+  <p>Comlite's current software, LAN4000, runs on Windows PCs for $34.99 to $59.99 a month. NodePager is a free office paging app for iPad and iPhone. The devices talk over local Wi-Fi or Bluetooth, with no cloud and no account.</p>
+  <p>This page compares software. Failed wall panels are a separate problem. They get one row in the table and a full write-up on <a href="/replace-comlite-hardware/">Failed Comlite panels</a>.</p>
 </header>
 {block("", "Side by side, December 2026", table, "table")}
 {block("", "The real difference", difference, "difference")}

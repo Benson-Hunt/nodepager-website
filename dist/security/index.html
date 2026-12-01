@@ -124,7 +124,7 @@ Bluetooth: ChaChaPoly mesh frames
 cloud hop: none
 account:   none
 analytics: none</code></pre>
-<p>The marketing site you are reading is static hosting. It is not on the paging path. The app does not send office data here.</p>
+<p>This website is a set of static files. It is not on the paging path, and the app does not send office data to it.</p>
   </div>
 </section>
 
@@ -135,11 +135,11 @@ analytics: none</code></pre>
   </div>
   <div class="block-body">
 <ul>
-  <li>Join PIN and Admin PIN are different secrets. Members confirm a join. Admin is for rename, remove, and reset.</li>
+  <li>Join PIN and Admin PIN are different secrets. An existing member confirms each join, and the Admin PIN is for renaming rooms, removing a device, and resetting a device.</li>
   <li>Bluetooth mesh frames and join/member secrets are encrypted with ChaChaPoly (CryptoKit). Secrets are stored in the iOS Keychain. Wi-Fi connections are member-authenticated with Join PIN and Admin PIN isolation. All traffic stays on the local office network, with no cloud.</li>
   <li>Benson Hunt Technologies does not receive the PIN, the rooms, or the pages. There is no account that could hold them.</li>
 </ul>
-<p>Drag-and-drop room order syncs with no PIN. Order is not an admin action.</p>
+<p>Room order syncs by drag and drop with no PIN, because reordering is not an admin action.</p>
   </div>
 </section>
 
@@ -153,7 +153,7 @@ analytics: none</code></pre>
   <li>On Wi-Fi, other machines on the LAN can see that the app is running and can see the room names announced over Bonjour (<code>_nodepager._tcp</code>).</li>
   <li>Nearby, a Bluetooth observer can see the office name.</li>
 </ul>
-<p>Page content and people's names are not that announcement. They stay on devices that joined with the Join PIN. Nothing in that set is sent to Benson Hunt Technologies.</p>
+<p>Page content and people's names are not part of that announcement. They stay on devices that joined with the Join PIN, and none of it is sent to Benson Hunt Technologies.</p>
   </div>
 </section>
 
@@ -163,7 +163,7 @@ analytics: none</code></pre>
     <h2 id="collect">What is not collected</h2>
   </div>
   <div class="block-body">
-<p>No account, no email signup in the app, no analytics SDK, and no tracking SDK. <code>NSPrivacyTracking = false</code>. The privacy nutrition label lists zero collected data types. Nothing is uploaded. Crash and hang diagnostics stay on the device. Alerts are made on the device. There is no push service on the path.</p>
+<p>There is no account, no email signup in the app, no analytics SDK, and no tracking SDK. <code>NSPrivacyTracking = false</code>, and the privacy nutrition label lists zero collected data types. Nothing is uploaded. Crash and hang diagnostics stay on the device. Alerts are generated on the device, and there is no push service on the path.</p>
 <p>NodePager does not collect, store, or send patient or client information. We do not make HIPAA, PHIPA, HIA, or PIPEDA compliance or certification claims.</p>
 <p>NodePager is not a medical device. Emergency does not contact 911.</p>
   </div>
@@ -176,7 +176,7 @@ analytics: none</code></pre>
   </div>
   <div class="block-body">
 <p>A person picks any colour, including red and orange. Only very light colours are filtered out so the initial stays readable. Emergency does not borrow a staff colour. The screen is a fixed red and the alarm is fixed, separate from the 20 pager tones.</p>
-<p><code>UIApplicationSupportsMultipleScenes = false</code>. One window. iPhone is portrait only. Silence and I'm Responding are on the alert itself.</p>
+<p><code>UIApplicationSupportsMultipleScenes = false</code>, so iPad runs one window. iPhone is portrait only. Silence and I'm Responding are on the alert itself.</p>
   </div>
 </section>
 
@@ -187,7 +187,7 @@ analytics: none</code></pre>
   </div>
   <div class="block-body">
 <p>Isolation is the Join PIN. Two suites in one building, even on one Wi-Fi name, stay apart when the PINs differ. There is no directory of offices at Benson Hunt Technologies that could merge them.</p>
-<p>The full wording is the <a href="/privacy/">privacy policy</a>. Outage behaviour is on <a href="/how-it-works/">how it works</a>.</p>
+<p>The full wording is in the <a href="/privacy/">privacy policy</a>. Outage behaviour is covered on <a href="/how-it-works/">how it works</a>.</p>
   </div>
 </section>
 

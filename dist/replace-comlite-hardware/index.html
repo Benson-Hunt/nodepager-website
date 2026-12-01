@@ -124,7 +124,7 @@
           "name": "Why do the plug-in panels fail?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The LCS4000 and LAS4000 put the signal on the building's 110V wiring. A surge strip can block that path. A 2-phase or 3-phase feed can split it. Comlite documents a line-noise filter and an RF bridge for those cases. Ultrasonic cleaners, copiers, and printers add line noise. The built-in LCS4100 and LAS4100 do not use that powerline path."
+            "text": "The LCS4000 and LAS4000 put the signal on the building's 110V wiring. A surge strip can block that path, and a 2-phase or 3-phase feed can split it. Ultrasonic cleaners, copiers, and printers add line noise. Comlite documents an RF bridge and a line-noise filter for those cases. The built-in LCS4100 and LAS4100 do not use that powerline path."
           }
         },
         {
@@ -178,9 +178,9 @@
 <header class="page-head">
   <h1>When a Comlite light panel fails: page from iPads instead</h1>
   <p class="byline">Benson Hunt Technologies, <time datetime="2026-12-01">1 December 2026</time></p>
-  <p>Comlite stopped making its light panels in July 2011. If an LCS4000 or LAS4000 has failed, or a built-in LCS4100 or LAS4100 has, NodePager is free room paging on iPads and iPhones over local Wi-Fi or Bluetooth. It does not repair the panel.</p>
+  <p>Comlite stopped making its light panels in July 2011. If a plug-in LCS4000 or LAS4000 has failed, or a built-in LCS4100 or LAS4100, NodePager gives you free room paging on iPads and iPhones over local Wi-Fi or Bluetooth instead. It does not repair the panel.</p>
   <div class="callout warn">
-    <p>This page is about the Comlite dental light system, the room-light panels. It is not about Comelit. NodePager is software. Benson Hunt Technologies does not repair Comlite wiring, panels, or intercom hardware.</p>
+    <p>This page covers the Comlite dental light system, meaning the room-light panels. It does not cover Comelit. NodePager is software. Benson Hunt Technologies does not repair Comlite wiring, panels, or intercom hardware.</p>
   </div>
 </header>
 <section class="block">
@@ -190,8 +190,8 @@
   </div>
   <div class="block-body">
 <p>Comlite put a wall panel in each room. The panel was the indicator: a light that told someone which room needed them.</p>
-<p>Two families are still on clinic walls. The plug-in pair is the LCS4000 and the LAS4000, also written LCS 4000 and LAS 4000. Those units signal over the building's 110V powerline. The manual also describes an RJ11 hardwire option beside that powerline path. The built-in pair is the LCS4100 and the LAS4100. Those units are hardwired from a central power supply. They do not ride the 110V powerline.</p>
-<p>Manufacturing of the panels stopped in July 2011. The manual says there are no user-serviceable parts. Repair was a mail-in to the factory. Whether that path still exists is a question for Comlite, at 1-800-426-5271, not a guess this page will make.</p>
+<p>Two families of panel are still on clinic walls. The plug-in pair is the LCS4000 and the LAS4000, also written LCS 4000 and LAS 4000. These units send their signal over the building's 110V powerline, and the manual also describes an RJ11 hardwire option alongside that powerline path. The built-in pair is the LCS4100 and the LAS4100. These units are hardwired from a central power supply and do not use the 110V powerline.</p>
+<p>Manufacturing of the panels stopped in July 2011. The manual says there are no user-serviceable parts, and repairs were done by mailing the unit back to the factory. Only Comlite can say whether that service still exists. Their number is 1-800-426-5271.</p>
   </div>
 </section>
 
@@ -233,7 +233,7 @@ no panel, no powerline, no RJ11</code></pre>
     <h2 id="voice">Voice on the LAS4000</h2>
   </div>
   <div class="block-body">
-<p>The LAS4000 has a voice and priority button on the panel. NodePager has no voice path and no intercom. Urgent alerts are Emergency: a fixed red screen and a fixed alarm on every joined device. That alarm stays in the office. It does not call 911.</p>
+<p>The LAS4000 has a voice and priority button on the panel. NodePager has no voice path and no intercom. For urgent alerts it has Emergency, a fixed red screen and a fixed alarm on every joined device. That alarm stays in the office and does not call 911.</p>
   </div>
 </section>
 
@@ -243,8 +243,8 @@ no panel, no powerline, no RJ11</code></pre>
     <h2 id="now">What offices do now</h2>
   </div>
   <div class="block-body">
-<p>Some offices still look for used LCS4000 and LAS4000 boards. You are buying a used assembly for a product Comlite stopped making in July 2011, and you still have the powerline or the RJ11 run.</p>
-<p>Comlite's current product is Windows software called LAN4000, priced at $34.99 to $59.99 a month as of December 2026. That comparison, including BlueNote and AltoSignal, is on the <a href="/comlite-alternative/">Comlite LAN4000 alternative</a> page. This page is about the panels.</p>
+<p>Some offices still look for used LCS4000 and LAS4000 boards. That means buying a used assembly for a product Comlite stopped making in July 2011, and keeping the same powerline or RJ11 run.</p>
+<p>Comlite's current product is Windows software called LAN4000, priced at $34.99 to $59.99 a month as of December 2026. The software comparison, which also covers BlueNote and AltoSignal, is on the <a href="/comlite-alternative/">Comlite LAN4000 alternative</a> page. This page sticks to the panels.</p>
   </div>
 </section>
 
@@ -254,10 +254,10 @@ no panel, no powerline, no RJ11</code></pre>
     <h2 id="instead">Replacing Comlite panels without rewiring</h2>
   </div>
   <div class="block-body">
-<p>A wall-mounted iPad, or an iPhone, is the room. NodePager is free on the <a href="https://apps.apple.com/ca/app/nodepager/id6759883083" rel="noopener noreferrer">App Store</a>. No subscription, no per-device fee, no account. iPhone is portrait only. iPad and iPhone need iOS 26.0 or iPadOS 26.0 or later.</p>
-<p>The network is a peer-to-peer mesh. Local Wi-Fi uses Bonjour, service <code>_nodepager._tcp</code>. Bluetooth mesh relay is device to device and keeps running on battery when the router is off. Wi-Fi mode still needs the router powered. Internet is not used in either mode.</p>
-<p>There is no connection to the old panel. The panel can stay on the wall, dark, or it can come down. NodePager does not talk to it, and Benson Hunt Technologies does not repair it.</p>
-<p>Paging is the same as any other office: tap someone's circle, tap a room, the tile flashes in their colour with a wait timer until Arrived. A pager tone can play. Emergency is the urgent alert.</p>
+<p>A wall-mounted iPad, or an iPhone, becomes the room signal. NodePager is free on the <a href="https://apps.apple.com/ca/app/nodepager/id6759883083" rel="noopener noreferrer">App Store</a>, with no subscription, no per-device fee, and no account. iPhone is portrait only. iPad and iPhone need iOS 26.0 or iPadOS 26.0 or later.</p>
+<p>The devices form a peer-to-peer mesh. Local Wi-Fi uses Bonjour, service <code>_nodepager._tcp</code>. Bluetooth mesh relay runs device to device and keeps working on battery when the router is off. Wi-Fi mode still needs the router powered. Neither mode uses the internet.</p>
+<p>NodePager has no connection to the old panel. You can leave the panel dark on the wall or take it down. NodePager does not talk to it, and Benson Hunt Technologies does not repair it.</p>
+<p>Paging works the same way as in any NodePager office: tap a person's circle, tap a room, and the tile flashes in their colour with a wait timer until they tap Arrived. A pager tone can play as well. For urgent alerts, use Emergency.</p>
 <figure class="shot">
   <div class="bezel">
     <picture>
@@ -280,7 +280,7 @@ no panel, no powerline, no RJ11</code></pre>
   <li>The office wants Windows PCs in the rooms. Comlite LAN4000 and BlueNote run on Windows. NodePager does not.</li>
   <li>You need Android, a browser, or several sites on one account. That is a different product. See the <a href="/comlite-alternative/">software comparison</a>.</li>
   <li>You need free-text chat. NodePager pages a person to a room. That is the whole message.</li>
-  <li>You want the existing panel repaired or a replacement board installed. Call Comlite at 1-800-426-5271 and ask if repair is still offered. An electrician owns the RJ11 or powerline work. Benson Hunt Technologies does not do that work.</li>
+  <li>You want the existing panel repaired or a replacement board installed. Call Comlite at 1-800-426-5271 and ask if repair is still offered. RJ11 or powerline work is a job for an electrician. Benson Hunt Technologies does not do that work.</li>
 </ul>
   </div>
 </section>
@@ -294,7 +294,7 @@ no panel, no powerline, no RJ11</code></pre>
 <h3 id="which-panels">Which Comlite panels does this page cover?</h3>
 <p>Plug-in LCS4000 and LAS4000 units, also written LCS 4000 and LAS 4000, signal over the 110V powerline. Their manual also offers an RJ11 hardwire option. Built-in LCS4100 and LAS4100 units are hardwired from a central power supply. Comlite stopped making the panels in July 2011.</p>
 <h3 id="why-panels-fail">Why do the plug-in panels fail?</h3>
-<p>The LCS4000 and LAS4000 put the signal on the building&#x27;s 110V wiring. A surge strip can block that path. A 2-phase or 3-phase feed can split it. Comlite documents a line-noise filter and an RF bridge for those cases. Ultrasonic cleaners, copiers, and printers add line noise. The built-in LCS4100 and LAS4100 do not use that powerline path.</p>
+<p>The LCS4000 and LAS4000 put the signal on the building&#x27;s 110V wiring. A surge strip can block that path, and a 2-phase or 3-phase feed can split it. Ultrasonic cleaners, copiers, and printers add line noise. Comlite documents an RF bridge and a line-noise filter for those cases. The built-in LCS4100 and LAS4100 do not use that powerline path.</p>
 <h3 id="repair-still-offered">Can a clinic still get a repair?</h3>
 <p>The manual says there are no user-serviceable parts, and repair used to be a mail-in to the factory. Ask Comlite at 1-800-426-5271 whether repair is still offered. NodePager does not repair panels, and Benson Hunt Technologies does not either.</p>
 <h3 id="does-nodepager-rewire">Does NodePager rewire the office?</h3>
