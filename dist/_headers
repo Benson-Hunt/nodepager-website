@@ -1,8 +1,5 @@
-# Remove X-Robots-Tag before launch on nodepager.com.
-# It keeps the Pages preview (nodepager.pages.dev) out of the index.
-# Canonical links already point at https://nodepager.com/.
+# Preview hosts only. nodepager.com does not send X-Robots-Tag.
 /*
-  X-Robots-Tag: noindex, nofollow
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
@@ -12,8 +9,13 @@
   Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
   Cache-Control: public, max-age=3600
 
-/css/*
+https://:project.pages.dev/*
   X-Robots-Tag: noindex, nofollow
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex, nofollow
+
+/css/*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
@@ -24,7 +26,6 @@
   Cache-Control: public, max-age=2592000
 
 /img/*
-  X-Robots-Tag: noindex, nofollow
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
@@ -35,7 +36,6 @@
   Cache-Control: public, max-age=2592000
 
 /favicon.ico
-  X-Robots-Tag: noindex, nofollow
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
@@ -46,7 +46,6 @@
   Cache-Control: public, max-age=2592000
 
 /apple-touch-icon.png
-  X-Robots-Tag: noindex, nofollow
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY

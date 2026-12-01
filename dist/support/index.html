@@ -4,21 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>NodePager Support</title>
-  <meta name="description" content="Install NodePager, join an office, and what to do if the Admin PIN is lost. Email support@bensonhunt.com.">
+  <meta name="description" content="Install NodePager, join an office, hide a desk device, and what to do if the Admin PIN is lost. Email support@bensonhunt.com.">
   <link rel="canonical" href="https://nodepager.com/support/">
   <meta name="apple-itunes-app" content="app-id=6759883083">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="NodePager">
   <meta property="og:locale" content="en_CA">
   <meta property="og:title" content="NodePager Support">
-  <meta property="og:description" content="Install NodePager, join an office, and what to do if the Admin PIN is lost. Email support@bensonhunt.com.">
+  <meta property="og:description" content="Install NodePager, join an office, hide a desk device, and what to do if the Admin PIN is lost. Email support@bensonhunt.com.">
   <meta property="og:url" content="https://nodepager.com/support/">
   <meta property="og:image" content="https://nodepager.com/img/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="NodePager Support">
-  <meta name="twitter:description" content="Install NodePager, join an office, and what to do if the Admin PIN is lost. Email support@bensonhunt.com.">
+  <meta name="twitter:description" content="Install NodePager, join an office, hide a desk device, and what to do if the Admin PIN is lost. Email support@bensonhunt.com.">
   <meta name="twitter:image" content="https://nodepager.com/img/og.png">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/img/icon-32.png">
@@ -32,8 +32,8 @@
   "@graph": [
     {
       "@type": "Organization",
-      "@id": "https://nodepager.com/#org",
-      "name": "Benson Hunt",
+      "@id": "https://bensonhunt.com/#bh-organization",
+      "name": "Benson Hunt Technologies",
       "legalName": "1912340 Alberta Inc.",
       "url": "https://bensonhunt.com/",
       "email": "support@bensonhunt.com",
@@ -56,7 +56,7 @@
       "@id": "https://nodepager.com/support/#webpage",
       "url": "https://nodepager.com/support/",
       "name": "NodePager Support",
-      "description": "Install NodePager, join an office, and what to do if the Admin PIN is lost. Email support@bensonhunt.com.",
+      "description": "Install NodePager, join an office, hide a desk device, and what to do if the Admin PIN is lost. Email support@bensonhunt.com.",
       "isPartOf": {
         "@id": "https://nodepager.com/#website"
       },
@@ -65,7 +65,7 @@
       },
       "inLanguage": "en-CA",
       "publisher": {
-        "@id": "https://nodepager.com/#org"
+        "@id": "https://bensonhunt.com/#bh-organization"
       }
     },
     {
@@ -98,8 +98,9 @@
       <img src="/img/icon-64.png" width="28" height="28" alt="">
       <span>NodePager</span>
     </a>
+    <a class="nav-store" href="https://apps.apple.com/ca/app/nodepager/id6759883083" rel="noopener noreferrer">App Store</a>
     <nav class="nav" aria-label="Primary">
-      <a href="/how-it-works/">How it works</a><a href="/security/">Security</a><a href="/faq/">FAQ</a><a href="/support/" aria-current="page">Support</a><a class="cta" href="https://apps.apple.com/ca/app/node-pager/id6759883083" rel="noopener noreferrer">Free on the App Store</a>
+      <a href="/how-it-works/">How it works</a><a href="/security/">Security</a><a href="/faq/">FAQ</a><a href="/support/" aria-current="page">Support</a><a class="cta" href="https://apps.apple.com/ca/app/nodepager/id6759883083" rel="noopener noreferrer">Free on the App Store</a>
     </nav>
   </div>
 </header>
@@ -108,55 +109,80 @@
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><span aria-current="page">Support</span></li></ol></nav>
 <header class="page-head">
   <h1>Support</h1>
-  <p>Email <a href="mailto:support@bensonhunt.com">support@bensonhunt.com</a>. There is no remote login. NodePager is a silent office paging app with no account, so we cannot see your office, your rooms, or your PINs.</p>
+  <p>Email <a href="mailto:support@bensonhunt.com">support@bensonhunt.com</a>. There is no remote login. NodePager has no account, so we cannot see your office, your rooms, or your PINs.</p>
 </header>
-
-<section class="block" aria-labelledby="start">
-  <h2 id="start">Getting started</h2>
-  <ol>
-    <li><p>Install NodePager from the <a href="https://apps.apple.com/ca/app/node-pager/id6759883083" rel="noopener noreferrer">App Store</a> on each iPad or iPhone. You need iOS 26.0 or later, or iPadOS 26.0 or later. Portrait only. It does not run on Mac, Windows, Android, or the web.</p></li>
-    <li><p>On the first device, create the office and choose the mode: Local Wi-Fi (Bonjour, <code>_nodepager._tcp</code>) or Bluetooth mesh relay. The whole office uses that mode.</p></li>
-    <li><p>Set a Join PIN and a different Admin PIN. Write both down and keep them in the office. We cannot look them up later.</p></li>
-    <li><p>Name the device as a room or location, up to 9 characters. <code>OP 1</code> and <code>Lab</code> are the sort of names that fit.</p></li>
-    <li><p>Add each person (the control is Add Staff). A person is a name and a color. The color is luminance-checked so the initial stays readable.</p></li>
-    <li><p>On each other device, join with the Join PIN. A device that is already a member confirms the new one.</p></li>
-    <li><p>To page: tap someone's circle, then tap a room. The tile flashes in their color on every device, with a wait timer, until they tap Arrived. An edge pill jumps to a paged room that is off the screen.</p></li>
-    <li><p>Drag rooms to reorder. The order syncs to every device. No PIN.</p></li>
-  </ol>
-  <p>The Admin PIN is for renaming rooms, removing a device, or resetting a device. It is not part of a normal page.</p>
-  <p>If Wi-Fi setup asks for Location, that read is the SSID only. See the <a href="/privacy/#location">privacy policy</a>.</p>
+<section class="block">
+  <div class="rail">
+    
+    <h2 id="start">Getting started</h2>
+  </div>
+  <div class="block-body">
+<ol>
+  <li><p>Install NodePager from the <a href="https://apps.apple.com/ca/app/nodepager/id6759883083" rel="noopener noreferrer">App Store</a> on each iPad or iPhone. You need iOS 26.0 or later, or iPadOS 26.0 or later. iPhone is portrait only. It does not run on Mac, Windows, Android, or the web.</p></li>
+  <li><p>On the first device, create the office and choose Local Wi-Fi (Bonjour, <code>_nodepager._tcp</code>) or Bluetooth mesh relay.</p></li>
+  <li><p>Set a Join PIN and a different Admin PIN. Write both down and keep them in the office. We cannot look them up later.</p></li>
+  <li><p>Name the device as a room, up to 9 characters. <code>Room 1</code>, <code>Front</code>, and <code>Lab</code> are the sort of names that fit. To use a desk iPad only for paging, hide its room (see below).</p></li>
+  <li><p>Add each person (the control is Add Staff). A person is a name and a colour. Any colour is allowed, including red. Only very light colours are filtered out. Assign one of the 20 pager tones if you want sound for that person.</p></li>
+  <li><p>On each other device, join with the Join PIN. A device that is already a member confirms the new one.</p></li>
+  <li><p>To page: tap someone's circle, then tap a room. The tile flashes in their colour on every device, with a wait timer, until they tap Arrived. Set Silence or Play Sounds on each device.</p></li>
+  <li><p>Drag rooms to reorder. The order syncs. No PIN. An edge pill jumps to a paged room that is off screen. The room stays in place.</p></li>
+</ol>
+<p>The Admin PIN is for renaming rooms, removing a device, or resetting a device. It is not part of a normal page.</p>
+<p>If Wi-Fi setup asks for Location, that read is the SSID only. See the <a href="/privacy/#location">privacy policy</a>.</p>
+  </div>
 </section>
 
-<section class="block" aria-labelledby="forgot-admin-pin">
-  <h2 id="forgot-admin-pin">Forgot Admin PIN</h2>
-  <p>There is no remote reset. The Admin PIN is not stored at Benson Hunt. The hash is in the iOS Keychain on the office devices. CryptoKit encrypted it there. We do not have a copy, and we cannot mint a new one from outside.</p>
-  <ul>
-    <li>Paging still works. The Admin PIN is not on the paging path.</li>
-    <li>Renaming a room, removing a device, and resetting a device do need it.</li>
-    <li>If someone in the office still knows the PIN, enter it on a joined device for those actions.</li>
-    <li>If the PIN is gone, do not send it "just in case" and do not send patient or client names. Email <a href="mailto:support@bensonhunt.com">support@bensonhunt.com</a> and say the Admin PIN is lost. Tell us Wi-Fi or Bluetooth, and whether you still have a device that is joined. We will reply with the local options for that case. We cannot recover the old PIN.</li>
-  </ul>
+<section class="block">
+  <div class="rail">
+    
+    <h2 id="hide-room">Hide this device's room</h2>
+  </div>
+  <div class="block-body">
+<p>Open Hide Room on that device's tile menu, or go to Settings and choose Hide this device's room. The iPad still sees the board and can still page. It does not appear as a destination. This is the usual setup for a reception desk or a hallway.</p>
+  </div>
 </section>
 
-<section class="block" aria-labelledby="write">
-  <h2 id="write">What to include in an email</h2>
-  <ul>
-    <li>Wi-Fi mode or Bluetooth mode.</li>
-    <li>iOS or iPadOS version.</li>
-    <li>What you expected, and what the screen shows.</li>
-    <li>How many devices are joined.</li>
-  </ul>
-  <p>Leave out patient and client details. They are not useful for an app that does not store them.</p>
-  <p>Related: <a href="/how-it-works/">how it works</a>, <a href="/security/">security</a>, <a href="/faq/">FAQ</a>.</p>
+<section class="block">
+  <div class="rail">
+    
+    <h2 id="forgot-admin-pin">Forgot Admin PIN</h2>
+  </div>
+  <div class="block-body">
+<p>There is no remote reset. The Admin PIN is not stored at Benson Hunt Technologies. The secret is in the iOS Keychain on the office devices. We do not have a copy.</p>
+<ul>
+  <li>Paging still works. The Admin PIN is not on the paging path.</li>
+  <li>Renaming a room, removing a device, and resetting a device do need it.</li>
+  <li>If someone in the office still knows the PIN, enter it on a joined device.</li>
+  <li>If the PIN is gone, email <a href="mailto:support@bensonhunt.com">support@bensonhunt.com</a>. Say Wi-Fi or Bluetooth, and whether a joined device is still in the office. Do not send patient or client names. We cannot recover the old PIN.</li>
+</ul>
+  </div>
 </section>
+
+<section class="block">
+  <div class="rail">
+    
+    <h2 id="write">What to include in an email</h2>
+  </div>
+  <div class="block-body">
+<ul>
+  <li>Wi-Fi mode or Bluetooth mode.</li>
+  <li>iOS or iPadOS version.</li>
+  <li>What you expected, and what the screen shows.</li>
+  <li>How many devices are joined.</li>
+</ul>
+<p>Leave out patient and client details.</p>
+<p>Related: <a href="/how-it-works/">how it works</a>, <a href="/security/">security</a>, <a href="/faq/">FAQ</a>.</p>
+  </div>
+</section>
+
 
 </main>
 <footer class="site-footer">
   <div class="wrap">
     <nav class="foot-nav" aria-label="Footer">
-      <a href="/how-it-works/">How it works</a><a href="/security/">Security</a><a href="/faq/">FAQ</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="/replace-comlite-hardware/">Comlite dental light panels</a><a href="/comlite-alternative/">Comlite alternative</a><a href="https://apps.apple.com/ca/app/node-pager/id6759883083" rel="noopener noreferrer">App Store</a>
+      <a href="/how-it-works/">How it works</a><a href="/security/">Security</a><a href="/faq/">FAQ</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="/replace-comlite-hardware/">Failed Comlite panels</a><a href="/comlite-alternative/">Comlite alternative</a><a href="https://apps.apple.com/ca/app/nodepager/id6759883083" rel="noopener noreferrer">App Store</a>
     </nav>
-    <p class="built">Built by <a href="https://bensonhunt.com/" rel="noopener noreferrer">Benson Hunt</a></p>
+    <p class="built">Built by <a href="https://bensonhunt.com/" rel="noopener noreferrer">Benson Hunt Technologies</a></p>
     <p class="legal">© 2026 Benson Hunt Technologies (1912340 Alberta Inc.)</p>
   </div>
 </footer>

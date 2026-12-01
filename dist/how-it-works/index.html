@@ -4,21 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>How NodePager Works Without a Server</title>
-  <meta name="description" content="Peer-to-peer mesh, Bonjour _nodepager._tcp, Bluetooth relay, Join PIN, Admin PIN, and what happens when internet, Wi-Fi, or power fails.">
+  <meta name="description" content="How the mesh works: local Wi-Fi or Bluetooth, 20 pager tones, Join and Admin PINs, and what happens when internet, Wi-Fi, or power fails.">
   <link rel="canonical" href="https://nodepager.com/how-it-works/">
   <meta name="apple-itunes-app" content="app-id=6759883083">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="NodePager">
   <meta property="og:locale" content="en_CA">
   <meta property="og:title" content="How NodePager Works Without a Server">
-  <meta property="og:description" content="Peer-to-peer mesh, Bonjour _nodepager._tcp, Bluetooth relay, Join PIN, Admin PIN, and what happens when internet, Wi-Fi, or power fails.">
+  <meta property="og:description" content="How the mesh works: local Wi-Fi or Bluetooth, 20 pager tones, Join and Admin PINs, and what happens when internet, Wi-Fi, or power fails.">
   <meta property="og:url" content="https://nodepager.com/how-it-works/">
   <meta property="og:image" content="https://nodepager.com/img/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="How NodePager Works Without a Server">
-  <meta name="twitter:description" content="Peer-to-peer mesh, Bonjour _nodepager._tcp, Bluetooth relay, Join PIN, Admin PIN, and what happens when internet, Wi-Fi, or power fails.">
+  <meta name="twitter:description" content="How the mesh works: local Wi-Fi or Bluetooth, 20 pager tones, Join and Admin PINs, and what happens when internet, Wi-Fi, or power fails.">
   <meta name="twitter:image" content="https://nodepager.com/img/og.png">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/img/icon-32.png">
@@ -32,8 +32,8 @@
   "@graph": [
     {
       "@type": "Organization",
-      "@id": "https://nodepager.com/#org",
-      "name": "Benson Hunt",
+      "@id": "https://bensonhunt.com/#bh-organization",
+      "name": "Benson Hunt Technologies",
       "legalName": "1912340 Alberta Inc.",
       "url": "https://bensonhunt.com/",
       "email": "support@bensonhunt.com",
@@ -56,7 +56,7 @@
       "@id": "https://nodepager.com/how-it-works/#webpage",
       "url": "https://nodepager.com/how-it-works/",
       "name": "How NodePager Works Without a Server",
-      "description": "Peer-to-peer mesh, Bonjour _nodepager._tcp, Bluetooth relay, Join PIN, Admin PIN, and what happens when internet, Wi-Fi, or power fails.",
+      "description": "How the mesh works: local Wi-Fi or Bluetooth, 20 pager tones, Join and Admin PINs, and what happens when internet, Wi-Fi, or power fails.",
       "isPartOf": {
         "@id": "https://nodepager.com/#website"
       },
@@ -65,7 +65,7 @@
       },
       "inLanguage": "en-CA",
       "publisher": {
-        "@id": "https://nodepager.com/#org"
+        "@id": "https://bensonhunt.com/#bh-organization"
       }
     },
     {
@@ -98,8 +98,9 @@
       <img src="/img/icon-64.png" width="28" height="28" alt="">
       <span>NodePager</span>
     </a>
+    <a class="nav-store" href="https://apps.apple.com/ca/app/nodepager/id6759883083" rel="noopener noreferrer">App Store</a>
     <nav class="nav" aria-label="Primary">
-      <a href="/how-it-works/" aria-current="page">How it works</a><a href="/security/">Security</a><a href="/faq/">FAQ</a><a href="/support/">Support</a><a class="cta" href="https://apps.apple.com/ca/app/node-pager/id6759883083" rel="noopener noreferrer">Free on the App Store</a>
+      <a href="/how-it-works/" aria-current="page">How it works</a><a href="/security/">Security</a><a href="/faq/">FAQ</a><a href="/support/">Support</a><a class="cta" href="https://apps.apple.com/ca/app/nodepager/id6759883083" rel="noopener noreferrer">Free on the App Store</a>
     </nav>
   </div>
 </header>
@@ -108,15 +109,17 @@
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><span aria-current="page">How it works</span></li></ol></nav>
 <header class="page-head">
   <h1>How NodePager works without a server or the internet</h1>
-  <p>NodePager is a silent office paging app. The iPads and iPhones in one office are equal peers. They find each other and carry pages themselves. There is no master node, no broker, no server, and no cloud relay.</p>
+  <p>NodePager is an office paging app. The iPads and iPhones in one office are equal peers. They find each other and carry pages themselves. There is no master device, no broker, no server, and no cloud relay.</p>
 </header>
-
-<section class="block" aria-labelledby="mesh">
-  <h2 id="mesh">Full mesh, no main device</h2>
-  <p>Any device already on the network can confirm a new member. Join is member-verified. There is no box you have to keep awake, and no PC that "is the system." If one iPad is powered off, the rest keep paging.</p>
-  <pre tabindex="0"><code>full mesh, no master, no broker
-
-+--------+    +--------+
+<section class="block">
+  <div class="rail">
+    
+    <h2 id="mesh">Full mesh, no main device</h2>
+  </div>
+  <div class="block-body">
+<p>Any device already on the network can confirm a new member. There is no master device, no broker, and no PC that has to stay awake. If one iPad is off, the rest keep paging.</p>
+<figure class="diagram">
+<pre tabindex="0"><code>+--------+    +--------+
 | room A |----| room B |
 +--------+    +--------+
     |             |
@@ -126,109 +129,147 @@
 
 Wi-Fi      Bonjour _nodepager._tcp
 Bluetooth  each device relays
+master     none
 cloud      none</code></pre>
-  <p>Room names are short on purpose: 9 characters, so <code>OP 1</code> and <code>Lab</code> fit on the tile. Drag tiles to reorder. The order syncs to every peer. That sync does not ask for a PIN.</p>
-</section>
-
-<section class="block" aria-labelledby="wifi">
-  <h2 id="wifi">Local Wi-Fi, Bonjour</h2>
-  <p>Wi-Fi mode advertises DNS-SD service type <code>_nodepager._tcp</code>. Each device browses for that type, connects to the peers it finds, and exchanges pages on the LAN. Traffic does not go to a vendor network, because there isn't one.</p>
-  <p>This mode needs the local Wi-Fi router powered. The internet uplink can be unplugged. The access point cannot. In a building power cut, Wi-Fi paging stops unless that router is on a UPS or another backup feed. Battery in the iPad does not replace the access point.</p>
-  <p>During Wi-Fi setup, iOS asks for Location permission. That permission is used only to read the SSID. It is not a map fix, and it is not stored. Detail is on the <a href="/privacy/">privacy policy</a> and in the <a href="/faq/#why-location">FAQ</a>.</p>
-  <p>Honest limit: other machines on the same Wi-Fi can see that NodePager is running, and can see the room names the service announces. They do not get page content unless they join the office with the Join PIN and a member confirms them. This is not an invisible protocol. It is a local one.</p>
-</section>
-
-<section class="block" aria-labelledby="bt">
-  <h2 id="bt">Bluetooth mesh relay</h2>
-  <p>Bluetooth mode does not use the access point. Each iPad or iPhone relays to peers in radio range, so a page can cross the office hop by hop. No Wi-Fi, no router, no Ethernet.</p>
-  <p>That is the power-outage path. Building power can be out, the router can be dark, and the devices keep paging on their own batteries.</p>
-  <p>People nearby can see the Bluetooth office name. Page content stays on joined devices. Bluetooth traffic is encrypted with the office key, which lives in the iOS Keychain with the PIN hashes. CryptoKit does that encryption on the device.</p>
-</section>
-
-<section class="block" aria-labelledby="outages">
-  <h2 id="outages">Internet, Wi-Fi, and power</h2>
-  <div class="table-scroll" tabindex="0" role="region" aria-label="Outage behavior">
-    <table class="fit">
-      <caption>What keeps paging. Wi-Fi mode and Bluetooth mode are different.</caption>
-      <thead>
-        <tr>
-          <th scope="col">Condition</th>
-          <th scope="col">Wi-Fi mode</th>
-          <th scope="col">Bluetooth mode</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <th scope="row">Internet out</th>
-          <td>Paging continues. Internet is not used.</td>
-          <td>Paging continues. Internet is not used.</td>
-        </tr>
-        <tr>
-          <th scope="row">Router off, or Wi-Fi dead</th>
-          <td>Paging stops. There is no LAN to join.</td>
-          <td>Paging continues. Bluetooth does not use the router.</td>
-        </tr>
-        <tr>
-          <th scope="row">Building power out</th>
-          <td>Stops, unless the router has its own power.</td>
-          <td>Continues on device battery.</td>
-        </tr>
-        <tr>
-          <th scope="row">One device off</th>
-          <td>The rest of the mesh keeps going.</td>
-          <td>The rest of the mesh keeps going.</td>
-        </tr>
-      </tbody>
-    </table>
+<figcaption>Equal peers on Wi-Fi or Bluetooth. No master device and no cloud relay.</figcaption>
+</figure>
+<p>Room names are at most 9 characters, so <code>Room 1</code>, <code>Front</code>, and <code>Lab</code> fit on the tile. Drag tiles to reorder. The order syncs to every peer and does not ask for a PIN. A paged room stays where it is. An edge pill jumps to one that has scrolled off screen.</p>
   </div>
 </section>
 
-<section class="block" aria-labelledby="pins">
-  <h2 id="pins">Join PIN and Admin PIN</h2>
-  <p>They are different secrets.</p>
-  <dl class="spec">
-    <dt>Join PIN</dt>
-    <dd>Required to become a member. A device already in the office confirms the new one. Two offices do not share a Join PIN unless someone types the same one on purpose.</dd>
-    <dt>Admin PIN</dt>
-    <dd>Rename rooms, remove a device, reset a device. Paging does not ask for it. Reordering rooms does not ask for it.</dd>
-    <dt>Storage</dt>
-    <dd>PIN hashes and office secrets in the iOS Keychain. CryptoKit encrypts them locally. Benson Hunt never receives the PIN. There is no reset email, because there is no account.</dd>
-  </dl>
-  <p>Write both PINs down and keep them in the office. If the Admin PIN is lost, start with the <a href="/support/#forgot-admin-pin">Forgot Admin PIN</a> note. We cannot look it up.</p>
+<section class="block">
+  <div class="rail">
+    
+    <h2 id="wifi">Local Wi-Fi, Bonjour</h2>
+  </div>
+  <div class="block-body">
+<p>Wi-Fi mode advertises DNS-SD service type <code>_nodepager._tcp</code>. Each device browses for that type and connects on the LAN. Traffic does not go to a vendor network, because there isn't one.</p>
+<p>This mode needs the local Wi-Fi router powered, for example on a UPS. The internet uplink can be unplugged. The access point cannot. Battery in an iPad does not replace the router.</p>
+<p>During Wi-Fi setup, iOS asks for Location permission only to read the SSID. Detail is on the <a href="/privacy/">privacy policy</a>.</p>
+<p>A neighbour on the same Wi-Fi can see that NodePager is running and can see the room names the service announces. They do not get page content unless they join with the Join PIN and a member confirms them. Wi-Fi connections are member-authenticated with the Join PIN and the Admin PIN.</p>
+  </div>
 </section>
 
-<section class="block" aria-labelledby="isolate">
-  <h2 id="isolate">Two offices, one building</h2>
-  <p>Each office creates its own network. A clinic and a lab on the same floor can sit on the same Wi-Fi SSID and still be two meshes, because the Join PIN is the boundary, not the SSID. They do not see each other's rooms or people.</p>
-  <p>There is no multi-location sync. A second site is a second network, on its own devices, with its own PINs. NodePager will not bridge them through a cloud, because it has no cloud.</p>
+<section class="block">
+  <div class="rail">
+    
+    <h2 id="bt">Bluetooth mesh relay</h2>
+  </div>
+  <div class="block-body">
+<p>Bluetooth mode does not use the access point. Each iPad or iPhone relays to peers in radio range. No Wi-Fi, no router, no Ethernet.</p>
+<p>That is the power-outage path. Building power can be out, the router can be dark, and the devices keep paging on their own batteries.</p>
+<p>People nearby can see the Bluetooth office name. Page content stays on joined devices. Bluetooth mesh frames and join/member secrets are encrypted with ChaChaPoly (CryptoKit). Secrets are stored in the iOS Keychain. Wi-Fi connections are member-authenticated with Join PIN and Admin PIN isolation. All traffic stays on the local office network, with no cloud.</p>
+  </div>
 </section>
 
-<section class="block" aria-labelledby="page-path">
-  <h2 id="page-path">What a page does</h2>
-  <p>Tap someone's circle, then tap a room. Every peer shows that room flashing in their color, with a wait timer, until Arrived. Their circle flashes too. An edge pill points at a paged room that has scrolled off the screen. The room does not jump in the order. You set the order by dragging, and that is the order that syncs.</p>
-  <p>Staff color is luminance-checked so the initial stays readable on the fill. Emergency ignores staff color: the screen is fixed <code>#C8161D</code>.</p>
-  <p>The single-window lock (<code>UIApplicationSupportsMultipleScenes = false</code>) matters here. Portrait, one scene. An emergency screen is the screen, not a window parked behind Split View.</p>
+<section class="block">
+  <div class="rail">
+    
+    <h2 id="outages">Internet, Wi-Fi, and power</h2>
+  </div>
+  <div class="block-body">
+<div class="table-scroll" tabindex="0" role="region" aria-label="Outage behaviour">
+  <table class="fit">
+    <caption>What keeps paging. Wi-Fi mode and Bluetooth mode are different.</caption>
+    <thead>
+      <tr><th scope="col">Condition</th><th scope="col">Wi-Fi mode</th><th scope="col">Bluetooth mode</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Internet out</th><td>Paging continues. Internet is not used.</td><td>Paging continues. Internet is not used.</td></tr>
+      <tr><th scope="row">Router off</th><td>Paging stops. There is no LAN to join.</td><td>Paging continues. Bluetooth does not use the router.</td></tr>
+      <tr><th scope="row">Building power out</th><td>Stops, unless the router has its own power.</td><td>Continues on device battery.</td></tr>
+      <tr><th scope="row">One device off</th><td>The rest of the mesh keeps going.</td><td>The rest of the mesh keeps going.</td></tr>
+    </tbody>
+  </table>
+</div>
+  </div>
 </section>
 
-<section class="block" aria-labelledby="not">
-  <h2 id="not">What it will not do</h2>
-  <ul>
-    <li>No macOS, Windows, Android, or web client.</li>
-    <li>No paging in from outside the office. No cloud relay.</li>
-    <li>No free-text chat.</li>
-    <li>No sync of several sites into one directory.</li>
-    <li>No repair of wired light panels or intercoms.</li>
-  </ul>
-  <p>Security properties are on the <a href="/security/">security page</a>. Short answers are on the <a href="/faq/">FAQ</a>.</p>
+<section class="block">
+  <div class="rail">
+    
+    <h2 id="sound">Sound, and when a room stays quiet</h2>
+  </div>
+  <div class="block-body">
+<p>Paging is visual and, when you want it, audible. NodePager ships 20 pager tones. Assign one to each person. Every device has its own Silence or Play Sounds control, so a treatment room can stay quiet while a desk plays the tone.</p>
+<p>Emergency does not use those tones. It plays a separate fixed alarm on every joined device, with a fixed full-screen red (<code>#C8161D</code>).</p>
+  </div>
 </section>
+
+<section class="block">
+  <div class="rail">
+    
+    <h2 id="pins">Join PIN and Admin PIN</h2>
+  </div>
+  <div class="block-body">
+<p>They are different secrets.</p>
+<dl class="spec">
+  <dt>Join PIN</dt><dd>Required to become a member. A device already in the office confirms the new one.</dd>
+  <dt>Admin PIN</dt><dd>Rename rooms, remove a device, reset a device. Paging does not ask for it. Reordering rooms does not ask for it.</dd>
+  <dt>Storage</dt><dd>Secrets live in the iOS Keychain. ChaChaPoly (CryptoKit) protects the Bluetooth frames and the join secrets. Benson Hunt Technologies never receives the PIN.</dd>
+</dl>
+<p>Write both PINs down and keep them in the office. If the Admin PIN is lost, read <a href="/support/#forgot-admin-pin">Forgot Admin PIN</a>. There is no reset email, because there is no account.</p>
+  </div>
+</section>
+
+<section class="block">
+  <div class="rail">
+    
+    <h2 id="hide">Hide a room</h2>
+  </div>
+  <div class="block-body">
+<p>Any device can hide its own room tile. Use Hide Room on that tile's menu, or open Settings and choose Hide this device's room.</p>
+<p>A reception desk, a hallway iPad, or a pocket phone can then watch the board and page people without showing up as a room. The hidden device is still on the mesh. It is just not a destination.</p>
+  </div>
+</section>
+
+<section class="block">
+  <div class="rail">
+    
+    <h2 id="isolate">Two offices, one building</h2>
+  </div>
+  <div class="block-body">
+<p>Each office creates its own network. Two suites on the same floor can share a Wi-Fi name and still be two meshes, because the Join PIN is the boundary. They do not see each other's rooms or people.</p>
+<p>There is no multi-location sync. A second site is a second network, on its own devices, with its own PINs.</p>
+  </div>
+</section>
+
+<section class="block">
+  <div class="rail">
+    
+    <h2 id="window">One iPad window</h2>
+  </div>
+  <div class="block-body">
+<p><code>UIApplicationSupportsMultipleScenes = false</code>. iPad is one window. Portrait is required on iPhone only. This page does not promise a landscape layout. The point of the single window is that Emergency is the screen, not a window parked behind another one.</p>
+<p>Staff colour is not restricted to a short palette. Red and orange are allowed. Only very light colours are filtered out so the letter on the circle stays readable.</p>
+  </div>
+</section>
+
+<section class="block">
+  <div class="rail">
+    
+    <h2 id="not">What it will not do</h2>
+  </div>
+  <div class="block-body">
+<ul>
+  <li>No Mac, Windows, Android, or web client.</li>
+  <li>No paging in from outside the office. No cloud relay.</li>
+  <li>No free-text chat.</li>
+  <li>No sync of several sites into one directory.</li>
+  <li>No repair of wired light panels.</li>
+</ul>
+<p>Security is on the <a href="/security/">security page</a>. Short answers are on the <a href="/faq/">FAQ</a>.</p>
+  </div>
+</section>
+
 
 </main>
 <footer class="site-footer">
   <div class="wrap">
     <nav class="foot-nav" aria-label="Footer">
-      <a href="/how-it-works/">How it works</a><a href="/security/">Security</a><a href="/faq/">FAQ</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="/replace-comlite-hardware/">Comlite dental light panels</a><a href="/comlite-alternative/">Comlite alternative</a><a href="https://apps.apple.com/ca/app/node-pager/id6759883083" rel="noopener noreferrer">App Store</a>
+      <a href="/how-it-works/">How it works</a><a href="/security/">Security</a><a href="/faq/">FAQ</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="/replace-comlite-hardware/">Failed Comlite panels</a><a href="/comlite-alternative/">Comlite alternative</a><a href="https://apps.apple.com/ca/app/nodepager/id6759883083" rel="noopener noreferrer">App Store</a>
     </nav>
-    <p class="built">Built by <a href="https://bensonhunt.com/" rel="noopener noreferrer">Benson Hunt</a></p>
+    <p class="built">Built by <a href="https://bensonhunt.com/" rel="noopener noreferrer">Benson Hunt Technologies</a></p>
     <p class="legal">© 2026 Benson Hunt Technologies (1912340 Alberta Inc.)</p>
   </div>
 </footer>
