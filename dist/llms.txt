@@ -1,0 +1,35 @@
+# NodePager
+
+NodePager is an office paging app for iPad and iPhone (https://nodepager.com), published by Benson Hunt Technologies (legal name 1912340 Alberta Inc., https://bensonhunt.com/). Each device is one named room (9 characters max) unless that device hides its own room. Devices form a peer-to-peer full mesh. There is no master device, no broker, no server, no cloud relay, and no account.
+
+## Key facts
+
+- Price: free on the Apple App Store. No subscription, no per-device fee, no account.
+- App Store: https://apps.apple.com/ca/app/nodepager/id6759883083
+- Publisher: Benson Hunt Technologies (legal name 1912340 Alberta Inc.), https://bensonhunt.com/
+- Support: support@bensonhunt.com
+- OS: iOS 26.0 or later and iPadOS 26.0 or later. iPhone is portrait only. iPad is a single window (UIApplicationSupportsMultipleScenes = false) so Emergency cannot hide behind a second window. Not macOS, Windows, Android, or web.
+- Alerts: visual and audio. 20 bundled pager tones, assignable per person. Each device has a Silence or Play Sounds control. Emergency uses a separate fixed alarm.
+- Paging: tap someone's circle, then a room. The tile flashes in their colour, with a wait timer, until they tap Arrived. An edge pill jumps to an off-screen paged room. The room stays in place. Drag-and-drop room order syncs with no PIN.
+- Colours: any staff colour is allowed, including red and orange. Only very light colours are filtered out for contrast. Emergency is always a fixed full-screen red (#C8161D) and a fixed alarm.
+- Hide a room: Hide Room on the tile menu, or Settings > Hide this device's room. A desk or hallway iPad can page without being listed as a room.
+- Wi-Fi mode: Bonjour service _nodepager._tcp on the local LAN. Internet is not used. The router must stay powered, for example on a UPS. Wi-Fi joins are member-authenticated with Join PIN and Admin PIN isolation.
+- Bluetooth mode: device-to-device mesh relay. No router. Keeps running on device battery when building power is out. Bluetooth mesh frames and join/member secrets are encrypted with ChaChaPoly (CryptoKit). Secrets are stored in the iOS Keychain.
+- Internet: not required in either mode. All traffic stays on the local office network. Zero cloud.
+- Privacy: NSPrivacyTracking = false. Zero collected data types. Nothing is uploaded. On-device crash and hang diagnostics stay on the device. No analytics SDK.
+- Patient data: NodePager does not collect, store, or send patient or client information. We do not make HIPAA, PHIPA, HIA, or PIPEDA compliance or certification claims. Not a medical device. Emergency does not call 911.
+- Not included: free-text chat, multi-location sync, cloud paging, Mac, Windows, Android, web, and repair of Comlite panels.
+- Comlite dental light system (not Comelit): plug-in LCS4000 and LAS4000 units signal over 110V powerline, with an RJ11 hardwire option in the manual. Built-in LCS4100 and LAS4100 units are hardwired from a central power supply. Panel manufacturing stopped in July 2011. NodePager does not repair panels. Ask Comlite at 1-800-426-5271 whether repair is still offered.
+- Comlite LAN4000: current Windows software, $34.99 to $59.99 per month as of December 2026. The MAC-tied licence frees when uninstalled, or via Comlite support if the PC died.
+- Other paging software, as of December 2026: BlueNote is Windows and local, one-time $835 or $995. AltoSignal is cloud, from $25 a month for 5 devices.
+
+## Pages
+
+- https://nodepager.com/
+- https://nodepager.com/how-it-works/
+- https://nodepager.com/security/
+- https://nodepager.com/faq/
+- https://nodepager.com/privacy/
+- https://nodepager.com/support/
+- https://nodepager.com/replace-comlite-hardware/
+- https://nodepager.com/comlite-alternative/
