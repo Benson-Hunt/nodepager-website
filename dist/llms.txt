@@ -1,0 +1,32 @@
+# NodePager
+
+NodePager is a silent office paging app for iPad and iPhone (https://nodepager.com). Each device is one named room or location (9 characters max). Devices form a peer-to-peer full mesh and page each other directly. There is no master node, no broker, no server, no cloud relay, and no account.
+
+## Key facts
+
+- Price: free on the Apple App Store. No subscription, no per-device fee, no account.
+- App Store: https://apps.apple.com/ca/app/node-pager/id6759883083
+- Publisher: Benson Hunt (legal name 1912340 Alberta Inc.), https://bensonhunt.com/
+- Support: support@bensonhunt.com
+- OS: iOS 26.0 or later and iPadOS 26.0 or later, portrait only. Not macOS, Windows, Android, or web.
+- Paging: tap someone's circle, then a room. The tile flashes in their color with a wait timer until they tap Arrived. An edge pill jumps to an off-screen paged room. Drag-and-drop room order syncs with no PIN.
+- Wi-Fi mode: Bonjour service _nodepager._tcp on the local LAN. Internet is not used. The Wi-Fi router must stay powered.
+- Bluetooth mode: device-to-device mesh relay. No router. Keeps running on device battery when building power is out.
+- Internet: not required in either mode.
+- Security: Join PIN (member-verified) and a separate Admin PIN. PIN hashes and secrets in the iOS Keychain. CryptoKit encrypts them on device. Bluetooth traffic uses the office key. No analytics or tracking SDKs.
+- Offices: each Join PIN is its own mesh, even on the same Wi-Fi.
+- Windowing: UIApplicationSupportsMultipleScenes = false, so Emergency cannot hide behind a split window. Staff colors are luminance-checked.
+- Emergency: fixed red #C8161D and a fixed alarm on joined devices. Internal only. Does not call 911. NodePager is not a medical device, not HIPAA certified, and not PHIPA compliant. No patient or client data is collected or sent.
+- Not included: chat, multi-location sync, cloud paging, Windows, Android, Mac, web, and repair of legacy light-panel wiring.
+- Comlite dental light system: hardware panels (LCS4000, LAS4000, LCS4100, LAS4100) stopped manufacturing in July 2011. 110V powerline signaling. NodePager does not repair those panels.
+
+## Pages
+
+- https://nodepager.com/
+- https://nodepager.com/how-it-works/
+- https://nodepager.com/security/
+- https://nodepager.com/faq/
+- https://nodepager.com/privacy/
+- https://nodepager.com/support/
+- https://nodepager.com/replace-comlite-hardware/
+- https://nodepager.com/comlite-alternative/
