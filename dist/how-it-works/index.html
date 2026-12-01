@@ -117,7 +117,7 @@
     <h2 id="mesh">Full mesh, no main device</h2>
   </div>
   <div class="block-body">
-<p>Any device already on the network can confirm a new member. There is no master device, no broker, and no PC that has to stay awake. If one iPad is off, the rest keep paging.</p>
+<p>Any device already on the network can confirm a new member. No PC has to stay awake, and if one iPad is off, the rest keep paging.</p>
 <figure class="diagram">
 <pre tabindex="0"><code>+--------+    +--------+
 | room A |----| room B |
@@ -133,7 +133,7 @@ master     none
 cloud      none</code></pre>
 <figcaption>Equal peers on Wi-Fi or Bluetooth. No master device and no cloud relay.</figcaption>
 </figure>
-<p>Room names are at most 9 characters, so <code>Room 1</code>, <code>Front</code>, and <code>Lab</code> fit on the tile. Drag tiles to reorder. The order syncs to every peer and does not ask for a PIN. A paged room stays where it is. An edge pill jumps to one that has scrolled off screen.</p>
+<p>Room names are at most 9 characters, so <code>Room 1</code>, <code>Front</code>, and <code>Lab</code> fit on the tile. Drag tiles to reorder. The order syncs to every peer, and reordering does not ask for a PIN. A paged room stays where it is, and an edge pill jumps to it if it has scrolled off screen.</p>
   </div>
 </section>
 
@@ -144,7 +144,7 @@ cloud      none</code></pre>
   </div>
   <div class="block-body">
 <p>Wi-Fi mode advertises DNS-SD service type <code>_nodepager._tcp</code>. Each device browses for that type and connects on the LAN. Traffic does not go to a vendor network, because there isn't one.</p>
-<p>This mode needs the local Wi-Fi router powered, for example on a UPS. The internet uplink can be unplugged. The access point cannot. Battery in an iPad does not replace the router.</p>
+<p>This mode needs the local Wi-Fi router powered, for example on a UPS. You can unplug the internet uplink, but not the access point. An iPad's battery does not stand in for the router.</p>
 <p>During Wi-Fi setup, iOS asks for Location permission only to read the SSID. Detail is on the <a href="/privacy/">privacy policy</a>.</p>
 <p>A neighbour on the same Wi-Fi can see that NodePager is running and can see the room names the service announces. They do not get page content unless they join with the Join PIN and a member confirms them. Wi-Fi connections are member-authenticated with the Join PIN and the Admin PIN.</p>
   </div>
@@ -156,9 +156,9 @@ cloud      none</code></pre>
     <h2 id="bt">Bluetooth mesh relay</h2>
   </div>
   <div class="block-body">
-<p>Bluetooth mode does not use the access point. Each iPad or iPhone relays to peers in radio range. No Wi-Fi, no router, no Ethernet.</p>
-<p>That is the power-outage path. Building power can be out, the router can be dark, and the devices keep paging on their own batteries.</p>
-<p>People nearby can see the Bluetooth office name. Page content stays on joined devices. Bluetooth mesh frames and join/member secrets are encrypted with ChaChaPoly (CryptoKit). Secrets are stored in the iOS Keychain. Wi-Fi connections are member-authenticated with Join PIN and Admin PIN isolation. All traffic stays on the local office network, with no cloud.</p>
+<p>Bluetooth mode does not use the access point. Each iPad or iPhone relays pages to peers in radio range, so it needs no Wi-Fi, router, or Ethernet.</p>
+<p>This is the mode for power outages. Building power can be out and the router can be dark, and the devices keep paging on their own batteries.</p>
+<p>People nearby can see the Bluetooth office name, but page content stays on joined devices. Bluetooth mesh frames and join/member secrets are encrypted with ChaChaPoly (CryptoKit), and secrets are stored in the iOS Keychain. Wi-Fi connections are member-authenticated with Join PIN and Admin PIN isolation. All traffic stays on the local office network, with no cloud.</p>
   </div>
 </section>
 
@@ -191,7 +191,7 @@ cloud      none</code></pre>
     <h2 id="sound">Sound, and when a room stays quiet</h2>
   </div>
   <div class="block-body">
-<p>Paging is visual and, when you want it, audible. NodePager ships 20 pager tones. Assign one to each person. Every device has its own Silence or Play Sounds control, so a treatment room can stay quiet while a desk plays the tone.</p>
+<p>Paging is visual, and audible when you want it to be. NodePager ships with 20 pager tones, and you can assign one to each person. Every device has its own Silence or Play Sounds control, so a treatment room can stay quiet while a desk plays the tone.</p>
 <p>Emergency does not use those tones. It plays a separate fixed alarm on every joined device, with a fixed full-screen red (<code>#C8161D</code>).</p>
   </div>
 </section>
@@ -219,7 +219,7 @@ cloud      none</code></pre>
   </div>
   <div class="block-body">
 <p>Any device can hide its own room tile. Use Hide Room on that tile's menu, or open Settings and choose Hide this device's room.</p>
-<p>A reception desk, a hallway iPad, or a pocket phone can then watch the board and page people without showing up as a room. The hidden device is still on the mesh. It is just not a destination.</p>
+<p>A reception desk, a hallway iPad, or a pocket phone can then watch the board and page people without showing up as a room. The hidden device stays on the mesh. It no longer shows up as a destination for pages.</p>
   </div>
 </section>
 
@@ -240,7 +240,7 @@ cloud      none</code></pre>
     <h2 id="window">One iPad window</h2>
   </div>
   <div class="block-body">
-<p><code>UIApplicationSupportsMultipleScenes = false</code>. iPad is one window. Portrait is required on iPhone only. This page does not promise a landscape layout. The point of the single window is that Emergency is the screen, not a window parked behind another one.</p>
+<p>NodePager sets <code>UIApplicationSupportsMultipleScenes = false</code>, so on iPad it always runs as a single window. That way an Emergency alert takes over the whole screen and can never be parked behind another window. Portrait is required on iPhone only, and this page does not promise a landscape layout.</p>
 <p>Staff colour is not restricted to a short palette. Red and orange are allowed. Only very light colours are filtered out so the letter on the circle stays readable.</p>
   </div>
 </section>
@@ -258,7 +258,7 @@ cloud      none</code></pre>
   <li>No sync of several sites into one directory.</li>
   <li>No repair of wired light panels.</li>
 </ul>
-<p>Security is on the <a href="/security/">security page</a>. Short answers are on the <a href="/faq/">FAQ</a>.</p>
+<p>Security details are on the <a href="/security/">security page</a>, and short answers are on the <a href="/faq/">FAQ</a>.</p>
   </div>
 </section>
 

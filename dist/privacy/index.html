@@ -138,7 +138,7 @@
     <h2 id="local">What stays on the devices</h2>
   </div>
   <div class="block-body">
-<p>Room names, people's names, colours, room order, and page state live on the joined devices. You remove them by leaving the network on those devices. We never receive a copy.</p>
+<p>Room names, people's names, colours, room order, and page state are stored on the joined devices. You remove them by leaving the network on those devices. We never receive a copy.</p>
 <ul>
   <li>Join PIN and Admin PIN hashes, and the office secrets, are stored in the iOS Keychain.</li>
   <li>Bluetooth mesh frames and join/member secrets are encrypted with ChaChaPoly (CryptoKit).</li>
@@ -175,7 +175,7 @@
     <h2 id="location">Why iOS asks for Location</h2>
   </div>
   <div class="block-body">
-<p>On Wi-Fi setup only, iOS asks for Location permission. NodePager uses it for one read: the name of the local Wi-Fi network, the SSID. Apple requires Location permission before an app can read that name.</p>
+<p>iOS asks for Location permission only during Wi-Fi setup. NodePager uses it for one read: the name of the local Wi-Fi network, the SSID. Apple requires Location permission before an app can read that name.</p>
 <p>The app does not read GPS coordinates, does not store a location, and does not send a location anywhere. Bluetooth setup does not need this permission.</p>
   </div>
 </section>
@@ -190,7 +190,7 @@
   <li>Devices on the same Wi-Fi can see that NodePager is running, and can see the room names it announces with Bonjour (<code>_nodepager._tcp</code>).</li>
   <li>People nearby can see a Bluetooth office's name.</li>
 </ul>
-<p>That is discovery, not a copy of your pages. Page content is not sent to Benson Hunt Technologies and not sent to a cloud. Joining still takes the Join PIN and a member confirm.</p>
+<p>That is discovery, not a copy of your pages. Page content is not sent to Benson Hunt Technologies and not sent to a cloud. Joining still takes the Join PIN and a confirmation from an existing member.</p>
   </div>
 </section>
 
