@@ -213,6 +213,7 @@ li p { margin: 0; }
 .fine,
 figcaption,
 caption,
+.table-note,
 .spec dt,
 .crumbs,
 .diagram figcaption {
@@ -232,11 +233,16 @@ caption,
 .byline,
 .fine,
 figcaption,
-caption {
+caption,
+.table-note {
   color: var(--secondary);
   font-size: 13px;
   line-height: 20px;
 }
+
+.table-note { margin: 0 0 14px; }
+
+.block-table .rail { margin-bottom: 12px; }
 
 .byline { margin: 0 0 16px; }
 
@@ -569,11 +575,14 @@ caption {
     padding: 56px 0;
   }
 
-  .block-body .table-scroll {
-    width: calc(100% + 328px);
-    margin-left: -328px;
-    max-width: none;
+  /* A full-bleed table used to slide left by the rail width (280px + 48px).
+     That painted the thead over the heading. Table blocks stack instead. */
+  .block-table {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
   }
+
+  .block-table .rail { margin-bottom: 0; }
 
   h1 {
     font-size: 40px;

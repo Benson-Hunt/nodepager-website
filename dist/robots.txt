@@ -22,4 +22,7 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
+User-agent: Bingbot
+Allow: /
+
 Sitemap: https://nodepager.com/sitemap.xml

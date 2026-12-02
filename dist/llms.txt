@@ -21,7 +21,9 @@ NodePager is an office paging app for iPad and iPhone (https://nodepager.com), p
 - Not included: free-text chat, multi-location sync, cloud paging, Mac, Windows, Android, web, and repair of Comlite panels.
 - Comlite dental light system (not Comelit): plug-in LCS4000 and LAS4000 units signal over 110V powerline, with an RJ11 hardwire option in the manual. Built-in LCS4100 and LAS4100 units are hardwired from a central power supply. Panel manufacturing stopped in July 2011. NodePager does not repair panels. Ask Comlite at 1-800-426-5271 whether repair is still offered.
 - Comlite LAN4000: current Windows software, $34.99 to $59.99 per month as of December 2026. The MAC-tied licence frees when uninstalled, or via Comlite support if the PC died.
-- Other paging software, as of December 2026: BlueNote is Windows and local, one-time $835 or $995. AltoSignal is cloud, from $25 a month for 5 devices.
+- BlueNote Communicator: Windows software on the office LAN, serverless, no cloud required, no subscriptions, perpetual Core or Plus licence. Remote View is a browser on the office network, not a native iOS app. It does not run over Bluetooth when Wi-Fi or the LAN is down. Exact pricing is not on the home page. Checked 1 December 2026. https://www.bluenotesoftware.com/
+- AltoSignal: paid cloud service with an account. Native apps for iPhone, iPad, Android, Fire, Windows, Mac, and Linux, plus a web browser. Local delivery over the office network during an internet outage (browser version excluded). Public price: $25 a month for 5 devices, then a graduated per-device price, with a 30-day free trial and no card required. Checked 1 December 2026. https://altosignal.com/
+- Long reference: https://nodepager.com/llms-full.txt
 
 ## Pages
 
@@ -33,3 +35,5 @@ NodePager is an office paging app for iPad and iPhone (https://nodepager.com), p
 - https://nodepager.com/support/
 - https://nodepager.com/replace-comlite-hardware/
 - https://nodepager.com/comlite-alternative/
+- https://nodepager.com/bluenote-alternative/
+- https://nodepager.com/vs-altosignal/
