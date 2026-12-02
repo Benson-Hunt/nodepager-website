@@ -1,0 +1,251 @@
+# NodePager
+
+NodePager is a free office paging app for iPad and iPhone, version 12.3.5, published by Benson Hunt Technologies (legal name 1912340 Alberta Inc., https://bensonhunt.com/). Each device is one named room (9 characters maximum) unless that device hides its own room. Devices form a peer-to-peer full mesh. There is no master device, no broker, no server, no cloud relay, and no account.
+
+This file is a plain-text reference for https://nodepager.com/. It restates the public site. It does not add product claims beyond those pages.
+
+## Verified product facts
+
+- Price: free on the Apple App Store. No subscription, no per-device fee, and no account. Offer currency in the site schema is CAD, price 0.
+- App Store: https://apps.apple.com/ca/app/nodepager/id6759883083
+- Publisher: Benson Hunt Technologies (legal name 1912340 Alberta Inc.). Support: support@bensonhunt.com
+- Version: 12.3.5
+- OS: iOS 26.0 or later and iPadOS 26.0 or later. iPhone is portrait only. iPad is a single window (UIApplicationSupportsMultipleScenes = false) so Emergency cannot hide behind a second window. Not macOS, Windows, Android, or the web.
+- Alerts: visual and audio. 20 bundled pager tones, assignable per person. Each device has a Silence or Play Sounds control. Emergency uses a separate fixed alarm.
+- Paging: tap someone's circle, then a room. The tile flashes in their colour, with a wait timer, until they tap Arrived. An edge pill jumps to an off-screen paged room. The room stays in place. Drag-and-drop room order syncs with no PIN.
+- Colours: any staff colour is allowed, including red and orange. Only very light colours are filtered out for contrast. Emergency is always a fixed full-screen red (#C8161D) and a fixed alarm.
+- Hide a room: Hide Room on the tile menu, or Settings > Hide this device's room. A desk or hallway iPad can page without being listed as a room.
+- Not included: free-text chat, multi-location sync, cloud paging, Mac, Windows, Android, web, floor plans, and repair of Comlite panels.
+- Not a medical device. Emergency does not call 911. It is an in-office alarm only.
+
+## Architecture
+
+### Local Wi-Fi (Bonjour)
+
+Wi-Fi mode uses Bonjour service `_nodepager._tcp` on the office LAN. Internet is not used. The router must stay powered, for example on a UPS, because device battery does not replace the access point. If the internet uplink dies and the access point stays up, paging continues. Joins are member-authenticated with a Join PIN and Admin PIN isolation. Do not describe Wi-Fi TCP as end-to-end encrypted. Page content is not part of the Bonjour announcement. Room names are.
+
+### Bluetooth ChaChaPoly mesh
+
+Bluetooth mode is a device-to-device mesh relay. It needs no router. It keeps running on device battery when building power is out. Bluetooth mesh frames and join/member secrets are encrypted with ChaChaPoly (CryptoKit). Secrets are stored in the iOS Keychain. A nearby Bluetooth observer can see the office name. Page content and people's names are not that announcement.
+
+### What an outage does
+
+- Internet down, Wi-Fi router up: both modes keep paging. Neither mode uses the internet.
+- Wi-Fi or router down: Bluetooth mode keeps paging on battery. Wi-Fi mode has nothing to join.
+- One device off: the others keep paging. There is no master device.
+- Two offices in one building stay separate when their Join PINs differ, even on the same Wi-Fi name.
+
+## Security and privacy
+
+- A Join PIN is required, and a member already on the mesh confirms the new device.
+- A separate Admin PIN is required to rename rooms, remove a device, or reset a device. Reordering rooms does not ask for a PIN.
+- Benson Hunt Technologies cannot reset a forgotten Admin PIN. There is no account, and the PIN never leaves the office. Email support@bensonhunt.com and do not send patient information.
+- NSPrivacyTracking = false. Zero collected data types. Nothing is uploaded. On-device crash and hang diagnostics stay on the device. No analytics SDK. No push service on the paging path.
+- iOS asks for Location only during Wi-Fi setup, and only so the app can read the Wi-Fi name (SSID). Apple requires that permission for the SSID read. NodePager does not read a map position, store a location, or send one. Bluetooth setup does not need the permission.
+- NodePager does not collect, store, or send patient or client information. We do not make HIPAA, PHIPA, HIA, or PIPEDA compliance or certification claims.
+- This website is static files. It is not on the paging path. The app does not send office data to it.
+
+## FAQ
+
+### What is NodePager?
+
+NodePager is a free office paging app for iPad and iPhone from Benson Hunt Technologies. Each device is a room. Tap someone's circle, then a room. The room flashes in their colour, and a pager tone can play, until they tap Arrived. Devices talk over local Wi-Fi or Bluetooth, with no server, no cloud, and no account.
+
+### Does NodePager need the internet?
+
+No. The office picks Wi-Fi or Bluetooth at setup. Wi-Fi uses Bonjour (_nodepager._tcp) and stays on the LAN. Bluetooth is a device-to-device mesh. An internet outage does not stop paging, because the internet is not on the path.
+
+### Does it work in a power outage?
+
+In Bluetooth mode, yes. Phones and iPads keep paging on battery, with no router. In Wi-Fi mode the router has to stay powered, for example on a UPS. The devices can be on battery, but Wi-Fi mode has nothing to join if the router is off.
+
+### Is there a server or a main device?
+
+No. Every iPad and iPhone is an equal peer. There is no master device, no broker, and no cloud relay. A device already on the network confirms a new member. If one device is off, the others keep paging.
+
+### What is the difference between Wi-Fi and Bluetooth?
+
+Both stay in the office. Wi-Fi uses Bonjour (_nodepager._tcp) and needs the router powered. Bluetooth relays from device to device, needs no router, and keeps running on battery in a power cut. Neither mode uses an account, a server, or the internet.
+
+### How much does NodePager cost?
+
+Nothing. It is free on the Apple App Store. There is no subscription, no per-device fee, and no account. Benson Hunt Technologies (1912340 Alberta Inc.) publishes it. You supply the iPads or iPhones.
+
+### Which devices does it run on?
+
+iPhone and iPad, on iOS 26.0 or later and iPadOS 26.0 or later. iPhone is portrait only. iPad uses one window, so an Emergency alert cannot hide behind a second window. There is no Mac, Windows, Android, or web client.
+
+### How do you page someone?
+
+Tap their circle, then tap the room. Room names can be up to 9 characters, such as Room 1, Front, or Lab. The tile and their circle flash in their colour, with a wait timer, until they tap Arrived. If the paged room is off screen, an edge pill jumps to it. The room stays in place.
+
+### What do the room states mean?
+
+Ready is a plain tile. Paged flashes in the person's colour. Occupied or Arrived is a solid fill once the person taps Arrived. A room that is on, with nobody in it, is amber. Hold is its own state. A room timer counts down on the tile. Emergency replaces the screen with a fixed red alert and a fixed alarm.
+
+### What does Emergency do?
+
+Press and hold Emergency. Every joined device shows a fixed red screen and plays a fixed alarm, separate from the pager tones. Silence and I'm Responding are on that screen. The alert stays in the office. It does not call 911. NodePager is not a medical device.
+
+### Does NodePager make a sound?
+
+Yes, when you want it to. There are 20 bundled pager tones, and each person can have their own. Every device has a Silence or Play Sounds control, so a room or desk can stay quiet. Emergency uses a separate fixed alarm.
+
+### Which colours can a person use?
+
+A person is a name and a colour. Any colour is allowed, including red and orange. Only very light colours are filtered out so the initial stays readable. Emergency does not use a staff colour. It always uses its own fixed red screen and fixed alarm.
+
+### Can a reception desk page rooms without being listed as a room?
+
+Yes. Any device can hide its own room tile. Use Hide Room on that tile's menu, or open Settings and choose Hide this device's room. A desk or hallway iPad can then watch the board and page people without appearing as a room.
+
+### Does any patient or client information leave the office?
+
+No. NodePager does not collect, store, or send patient or client information. We do not make HIPAA, PHIPA, HIA, or PIPEDA compliance or certification claims. There is no account and no analytics. Names, rooms, and pages stay on the joined devices.
+
+### How is an office secured?
+
+A Join PIN is required, and a member confirms the new device. A separate Admin PIN renames rooms, removes a device, or resets a device. Bluetooth frames and join secrets are encrypted with ChaChaPoly (CryptoKit). Secrets are stored in the iOS Keychain. Wi-Fi joins are member-authenticated. Traffic stays on the local network, with no cloud.
+
+### Why does iOS ask for Location?
+
+Only during Wi-Fi setup, and only to read the Wi-Fi name (the SSID). Apple requires Location permission for that read. NodePager does not read a map position, store a location, or send one anywhere. Bluetooth setup does not need the permission.
+
+### Can two offices in one building use it?
+
+Yes. Each office has its own Join PIN and Admin PIN. The same building, even the same Wi-Fi name, does not merge them. A different Join PIN is a different mesh.
+
+### Can it replace a hardware light panel?
+
+It replaces the room signal, not the wiring. Mount an iPad or iPhone and page over Wi-Fi or Bluetooth. NodePager does not repair Comlite panels, and Benson Hunt Technologies does not do that work. Pages are room signals only, with no free-text chat. See Failed Comlite panels.
+
+### Does it run on Windows, Android, Mac, or the web?
+
+No. iPhone and iPad only, on iOS 26.0 or later and iPadOS 26.0 or later.
+
+### Is there messaging or chat?
+
+No. You page someone to a room with a visual alert and, if sound is on, a pager tone. There is no free-text message and no chat thread.
+
+### What if we forget the Admin PIN?
+
+Benson Hunt Technologies cannot reset the Admin PIN. There is no account. The PIN never leaves the office. Paging does not need it. You need it to rename a room, remove or reset a device. If someone in the office knows it, enter it on a joined device. If not, email support@bensonhunt.com. Do not send patient information.
+
+## Comparison: Comlite LAN4000
+
+Comlite's current software, LAN4000, runs on Windows PCs. Public pricing checked in December 2026 is $34.99 to $59.99 a month (https://comliteinfo.com/free-trial). The support page (https://comliteinfo.com/support) says the MAC-tied licence frees when you uninstall it from the old PC, or through Comlite support if that PC has died. NodePager is free, has no licence to move, and does not run on Windows.
+
+Failed wall panels are a different topic from current software. Plug-in LCS4000 and LAS4000 units signal over 110V powerline, with an RJ11 hardwire option in the manual. Built-in LCS4100 and LAS4100 units are hardwired from a central power supply. Panel manufacturing stopped in July 2011. NodePager does not repair panels or wiring. Ask Comlite at 1-800-426-5271 whether repair is still offered. On this site, Comlite means the Comlite dental light system. It is not Comelit.
+
+Comlite LAN4000 may still suit an office that wants Windows PCs in the rooms and is willing to pay the monthly software fee.
+
+### Questions
+
+### Is NodePager a Comlite LAN4000 alternative?
+
+For room paging on iPad and iPhone, yes. Comlite LAN4000 runs on Windows for $34.99 to $59.99 a month, checked December 2026. NodePager is free, with no cloud and no account. It does not run on Windows.
+
+### What happens to a Comlite licence if a PC is replaced?
+
+Comlite's support page says the MAC-tied licence frees up when you uninstall it from the old PC, or through Comlite support if that PC has died. NodePager has no licence and no account to move.
+
+### What happens when the internet is down?
+
+NodePager keeps paging, because it does not use the internet. Wi-Fi mode still needs the local router powered. Bluetooth mode runs on device battery. Confirm current network needs for Comlite LAN4000, BlueNote, and AltoSignal with those vendors.
+
+### When would another product fit better?
+
+Choose Comlite LAN4000 or BlueNote when the rooms are Windows PCs and should stay that way. Choose AltoSignal when you need a cloud account, Android, or more than one site. NodePager is one office, on iPhone and iPad, with no chat.
+
+### Where are the failed wall panels covered?
+
+On the failed Comlite panels page. Plug-in LCS4000 and LAS4000 behaviour is different from built-in LCS4100 and LAS4100. This page compares current software.
+
+### Does NodePager call 911?
+
+No. Emergency is a red screen and a fixed alarm on the devices that joined the office. It is not a medical device. Do not assume another product dials out. Check with that vendor.
+
+## Comparison: BlueNote Communicator
+
+Checked 1 December 2026 on https://www.bluenotesoftware.com/. Do not add claims from memory.
+
+- BlueNote Communicator runs on Windows PCs on the internal office LAN. It is serverless, and the home page says "No Cloud Required".
+- Remote View lets an iPad, Chromebook, or phone browser on the office network act as a remote, for up to 30 lights. That is not a native iOS or iPadOS app.
+- The home page says "No Subscriptions". The licence is a perpetual Core or Plus licence. Exact pricing is not published on the home page. Check with BlueNote.
+- It requires Windows PCs on the LAN. It does not run over Bluetooth when Wi-Fi or the LAN is down.
+- It may still suit offices standardized on Windows PCs in every room, and teams that already own BlueNote licences or rely on the broader Windows desktop feature set.
+- NodePager is the free native iPad and iPhone app for offices that want no cloud, with Bluetooth mesh relay when Wi-Fi is down.
+
+BlueNote Communicator is a trademark of its owner. Benson Hunt Technologies is not affiliated with BlueNote.
+
+### Questions
+
+### Is NodePager a BlueNote Communicator alternative?
+
+For room paging on iPad and iPhone, yes. BlueNote Communicator runs on Windows PCs on the office LAN and offers a browser Remote View. NodePager is a free native iPad and iPhone app with no cloud and no account. It does not run on Windows.
+
+### Is BlueNote Remote View a native iPad app?
+
+No. Remote View lets an iPad, Chromebook, or phone browser on the office network act as a remote, for up to 30 lights. It is not a native iOS or iPadOS app. NodePager is installed from the App Store and runs on the device itself.
+
+### What happens when Wi-Fi or the LAN is down?
+
+NodePager can relay pages over Bluetooth on device battery, so paging continues when Wi-Fi is down. Wi-Fi mode still needs the router powered. BlueNote Communicator needs Windows PCs on the LAN and does not run over Bluetooth when Wi-Fi or the LAN is down.
+
+### How much does BlueNote Communicator cost?
+
+The BlueNote home page does not publish exact pricing. It offers a perpetual Core or Plus licence and says there are no subscriptions, so check with BlueNote. NodePager is free on the Apple App Store, with no subscription and no account.
+
+### When does BlueNote Communicator fit better?
+
+Choose BlueNote Communicator when the rooms are Windows PCs and the office wants them to stay that way, or when the team already owns BlueNote licences and relies on the broader Windows desktop feature set. NodePager will not run on those PCs.
+
+## Comparison: AltoSignal
+
+Checked 1 December 2026 on https://altosignal.com/ and https://altosignal.com/comlite-alternative. Do not add claims from memory.
+
+- AltoSignal has native apps for iPhone, iPad, Android, Fire, Windows, Mac, and Linux, plus a web browser.
+- It is a paid cloud service. It can deliver locally over the office network during an internet outage. The browser version is excluded from that fallback. An account is required.
+- Public pricing: $25 a month for 5 devices, then a graduated per-device price, with a 30-day free trial and no card required.
+- AltoSignal's own Comlite page says: "If a setup with no cloud component at all is a hard requirement, Comlite may still fit you better." NodePager is the native iPad and iPhone option for offices with that exact no-cloud requirement.
+- AltoSignal may still suit multi-location clinics, mixed fleets that need Android, Windows, Mac, Linux, or a web browser, and offices that want built-in chat and floor plans. Confirm the current feature list with AltoSignal.
+- NodePager has no cloud component, no account, no fee, and no free-text chat. It runs on iPhone and iPad only and can relay over Bluetooth when Wi-Fi is down.
+
+AltoSignal is a trademark of its owner. Benson Hunt Technologies is not affiliated with AltoSignal.
+
+### Questions
+
+### How does NodePager differ from AltoSignal?
+
+AltoSignal is a paid cloud paging service with an account and local delivery on the office network if the internet fails. NodePager has no cloud component, no account, and no fee. It is a native iPad and iPhone app and can relay over Bluetooth when Wi-Fi is down.
+
+### Does AltoSignal keep working if the internet is down?
+
+AltoSignal's apps keep local delivery over the office network during an internet outage, and the browser version is excluded from that fallback. An account is still required. NodePager never uses the internet. Its Bluetooth mesh also pages when Wi-Fi itself is down.
+
+### What does AltoSignal cost?
+
+AltoSignal's public price is $25 a month for 5 devices, then a graduated price per device, with a 30-day free trial and no card required. NodePager is free on the Apple App Store. There is no subscription and no per-device fee.
+
+### Which devices can run each product?
+
+AltoSignal has native apps for iPhone, iPad, Android, Fire, Windows, Mac, and Linux, plus a web browser. NodePager runs on iPhone and iPad only, on iOS 26.0 or iPadOS 26.0 or later. There is no Mac, Windows, Android, or web client.
+
+### When does AltoSignal fit better?
+
+Choose AltoSignal for multi-location clinics, for a mixed fleet that needs Android, Windows, Mac, Linux, or a browser, or when you want built-in chat and floor plans. NodePager is one office on iPad and iPhone, with no cloud and no chat.
+
+## Pages
+
+- https://nodepager.com/
+- https://nodepager.com/how-it-works/
+- https://nodepager.com/security/
+- https://nodepager.com/faq/
+- https://nodepager.com/privacy/
+- https://nodepager.com/support/
+- https://nodepager.com/replace-comlite-hardware/
+- https://nodepager.com/comlite-alternative/
+- https://nodepager.com/bluenote-alternative/
+- https://nodepager.com/vs-altosignal/
+- https://nodepager.com/llms.txt
+- https://nodepager.com/llms-full.txt
