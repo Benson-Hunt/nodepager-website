@@ -317,7 +317,8 @@ def shot(stem: str, width: int, height: int, alt: str, caption: str, eager: bool
 def block(num: str, title: str, body: str, anchor: str = "") -> str:
     hid = f' id="{escape(anchor)}"' if anchor else ""
     label = f'<p class="idx">{escape(num)}</p>' if num else ""
-    return f"""<section class="block">
+    kind = " block-table" if "table-scroll" in body else ""
+    return f"""<section class="block{kind}">
   <div class="rail">
     {label}
     <h2{hid}>{title}</h2>
@@ -645,9 +646,9 @@ def how_it_works() -> str:
     bt = """<p>Bluetooth mode does not use the access point. Each iPad or iPhone relays pages to peers in radio range, so it needs no Wi-Fi, router, or Ethernet.</p>
 <p>This is the mode for power outages. Building power can be out and the router can be dark, and the devices keep paging on their own batteries.</p>
 <p>People nearby can see the Bluetooth office name, but page content stays on joined devices. Bluetooth mesh frames and join/member secrets are encrypted with ChaChaPoly (CryptoKit), and secrets are stored in the iOS Keychain. Wi-Fi connections are member-authenticated with Join PIN and Admin PIN isolation. All traffic stays on the local office network, with no cloud.</p>"""
-    outage = """<div class="table-scroll" tabindex="0" role="region" aria-label="Outage behaviour">
+    outage = """<p class="table-note">What keeps paging. Wi-Fi mode and Bluetooth mode are different.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Outage behaviour">
   <table class="fit">
-    <caption>What keeps paging. Wi-Fi mode and Bluetooth mode are different.</caption>
     <thead>
       <tr><th scope="col">Condition</th><th scope="col">Wi-Fi mode</th><th scope="col">Bluetooth mode</th></tr>
     </thead>
@@ -933,9 +934,9 @@ no panel, no powerline, no RJ11</code></pre>
 
 def compare() -> str:
     trail = crumbs_html([("/", "Home"), ("/comlite-alternative/", "Comlite alternative")])
-    table = """<div class="table-scroll" tabindex="0" role="region" aria-label="Paging software comparison">
+    table = """<p class="table-note">Office paging software as of December 2026. Confirm current terms with each vendor.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Paging software comparison">
   <table class="vendors">
-    <caption>Office paging software as of December 2026. Confirm current terms with each vendor.</caption>
     <colgroup><col class="c-label"><col><col><col><col></colgroup>
     <thead>
       <tr>
@@ -1109,9 +1110,9 @@ ALTO_FAQ: list[tuple[str, str, str]] = [
 
 def bluenote() -> str:
     trail = crumbs_html([("/", "Home"), ("/bluenote-alternative/", "BlueNote alternative")])
-    table = """<div class="table-scroll" tabindex="0" role="region" aria-label="BlueNote Communicator comparison">
+    table = """<p class="table-note">Checked 1 December 2026 on the BlueNote home page. Confirm current terms with BlueNote.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="BlueNote Communicator comparison">
   <table class="vendors">
-    <caption>Checked 1 December 2026 on the BlueNote home page. Confirm current terms with BlueNote.</caption>
     <colgroup><col class="c-label"><col><col></colgroup>
     <thead>
       <tr>
@@ -1188,9 +1189,9 @@ def bluenote() -> str:
 
 def altosignal() -> str:
     trail = crumbs_html([("/", "Home"), ("/vs-altosignal/", "AltoSignal comparison")])
-    table = """<div class="table-scroll" tabindex="0" role="region" aria-label="AltoSignal comparison">
+    table = """<p class="table-note">Checked 1 December 2026 on altosignal.com. Confirm current terms with AltoSignal.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="AltoSignal comparison">
   <table class="vendors">
-    <caption>Checked 1 December 2026 on altosignal.com. Confirm current terms with AltoSignal.</caption>
     <colgroup><col class="c-label"><col><col></colgroup>
     <thead>
       <tr>
