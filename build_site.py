@@ -173,8 +173,9 @@ def slot(aria: str, phone: bool = False) -> str:
     kind = "phone" if phone else "ipad"
     return (
         '<figure class="device-panel" data-skip-words>'
-        f'<div class="bezel {kind}" role="img" aria-label="{escape(aria)}">'
-        '<div class="screen"><span>Screenshot coming</span></div></div></figure>'
+        f'<div class="bezel {kind}">'
+        f'<div class="screen">{img("room-states.svg", aria, 1200, 400)}</div>'
+        "</div></figure>"
     )
 
 
@@ -221,6 +222,8 @@ def hero(h1: str, lead: str, nxt: str, nxt_label: str, trail: str = "") -> str:
 def end() -> str:
     return (
         '<section class="band end"><div class="wrap"><div class="panel">'
+        "<h2>Try it in your office today.</h2>"
+        "<p>Free on the App Store. Works on iPhone and iPad with iOS 26 or later.</p>"
         f"{store_btn()}</div></div></section>"
     )
 
@@ -246,7 +249,6 @@ def demo() -> str:
             f'<label class="pp {tone}" for="{pid}"><i>{initial}</i><span>{escape(name)}</span></label>'
         )
     tones = ["teal", "blue", "violet"]
-    names = ["Ann", "Raj", "Mei"]
     checked_at = {1: 5, 2: 3, 3: 1, 4: 1}
     low = escape(SOLID.lower())
     rooms = []
@@ -274,12 +276,12 @@ def demo() -> str:
         for tone, radio in zip(tones, (5, 6, 7)):
             labels.append(
                 f'<label class="c-{tone} is-paged" for="r{n}-{radio}">'
-                f"<b>Room {n}</b><span>On the way<small>Tap when {low}</small></span></label>"
+                f"<b>Room {n}</b><span>Paged</span></label>"
             )
         for tone in tones:
             labels.append(
                 f'<label class="a-{tone} is-solid" for="r{n}-1">'
-                f"<b>Room {n}</b><span>{escape(SOLID)}<small>Tap to clear</small></span></label>"
+                f"<b>Room {n}</b><span>{escape(SOLID)}</span></label>"
             )
         rooms.append(
             f'<div class="room" role="radiogroup" aria-label="Room {n}">'
@@ -296,7 +298,7 @@ def demo() -> str:
         f"<li><b>3</b>Tap again for {low}. The tile stays solid.</li>"
         "<li><b>4</b>Tap once more to clear it.</li>"
         "</ol></div>"
-        f'<fieldset><legend class="label">Rooms</legend><div class="board">{"".join(rooms)}</div></fieldset>'
+        f'<fieldset class="rooms-set"><legend class="label">Rooms</legend><div class="board">{"".join(rooms)}</div></fieldset>'
         "</div>"
     )
 
@@ -400,19 +402,25 @@ def faq_node(url: str, pairs: list[tuple[str, str, str]]) -> dict:
     }
 
 
-def header(active: str) -> str:
+def nav_links(active: str) -> str:
     links = []
     for href, name in NAV:
         current = ' aria-current="page"' if href == active else ""
         links.append(f'<a href="{href}"{current}>{escape(name)}</a>')
     links.append(store_btn())
+    return "".join(links)
+
+
+def header(active: str) -> str:
+    links = nav_links(active)
     return f"""<a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap bar">
   <a class="brand" href="/"><img src="/img/icon-64.png" width="28" height="28" alt=""><span>NodePager</span></a>
+  <nav class="nav-desk" aria-label="Primary">{links}</nav>
   {store_btn("Get the app", small=True)}
   <details class="menu">
     <summary>Menu</summary>
-    <nav aria-label="Primary">{"".join(links)}</nav>
+    <nav aria-label="Mobile">{links}</nav>
   </details>
 </div></header>"""
 
@@ -850,7 +858,7 @@ def home_body() -> str:
     <p class="lead">{escape(lead)}</p>
     <div class="cta">{store_btn()}{a("/how-it-works/", "How it works", "textlink")}</div>
   </div>
-  {slot("Placeholder for a landscape iPad screenshot of the NodePager room board in a neutral office.")}
+  {slot("Four room tiles: plain, flashing, solid, and hold with an orange hand.")}
 </div>
 <div class="wrap">
   <p class="label block">Room states</p>
@@ -908,9 +916,9 @@ def home_body() -> str:
         f"""<div class="cards cols-3">
   <a class="card" href="/dental-office-paging/">{icon("icon-tooth.svg")}<h3>Dental office</h3></a>
   <a class="card" href="/medical-office-paging/">{icon("icon-clinic.svg")}<h3>Medical office</h3></a>
-  <a class="card" href="/scenarios/"><span class="tile paged mark-tile" aria-hidden="true"></span><h3>Scenarios</h3></a>
+  <a class="card" href="/scenarios/"><h3>Scenarios</h3></a>
   <a class="card" href="/setup/">{icon("icon-join.svg")}<h3>Setup</h3></a>
-  <a class="card" href="/alternatives/"><span class="tile idle mark-tile" aria-hidden="true"></span><h3>Compare</h3></a>
+  <a class="card" href="/alternatives/"><h3>Compare</h3></a>
 </div>""",
         "next",
     )
@@ -1027,7 +1035,7 @@ def features_body() -> str:
     people = section(
         "People, names and colours",
         "<p>Any colour is allowed, including red and orange. A display name such as Dr. Anh works.</p>"
-        + slot("Placeholder for a screenshot of people, colours and the room board."),
+        + slot("Four room tiles: plain, flashing, solid, and hold with an orange hand."),
         "people",
     )
     rooms = section(
@@ -1083,7 +1091,7 @@ def scenarios_body() -> str:
         (
             "A busy room needs Ann",
             "busy",
-            '<span class="tile paged mark-tile" aria-hidden="true"></span>',
+            "",
             f"Someone in Room 3 taps Ann, then the room. Her colour flashes on every device until she taps {SOLID} and the tile goes solid.",
         ),
         (
@@ -1143,7 +1151,7 @@ def setup_body() -> str:
         "Before you start",
         "<p>iPhone is portrait. iPad works in portrait or landscape. You need one device per room, on iOS or iPadOS 26 or later. The office supplies the devices.</p>"
         + faq_html(SETUP_FAQ[:1])
-        + slot("Placeholder for a screenshot of creating an office in NodePager."),
+        + slot("Four room tiles: plain, flashing, solid, and hold with an orange hand."),
         "before",
     )
     steps = []
@@ -1247,7 +1255,7 @@ def dental_body() -> str:
     day = section(
         "A day in the operatory",
         f"<p>A hygienist taps the dentist, then the room. The tile flashes in the dentist's colour on every device until they tap {escape(SOLID)}.</p>"
-        + slot("Placeholder for a screenshot of a dental room board on iPad.")
+        + slot("Four room tiles: plain, flashing, solid, and hold with an orange hand.")
         + faq_html(DENTAL_FAQ[1:2]),
         "day",
     )
@@ -1298,7 +1306,7 @@ def medical_body() -> str:
     desk = section(
         "Front desk to exam room",
         f"<p>Tap a person, then the exam room. The tile flashes until they tap {escape(SOLID)}. Hide the desk device if it should not be a room.</p>"
-        + slot("Placeholder for a screenshot of exam rooms on the NodePager board."),
+        + slot("Four room tiles: plain, flashing, solid, and hold with an orange hand."),
         "desk",
     )
     colours = section(

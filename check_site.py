@@ -339,6 +339,8 @@ def run() -> int:
                 notes.append(f"lead {lead}")
         h2 = [re.sub(r"\s+", " ", item).strip() for item in parser.h2]
         expect = H2S.get(rel)
+        if expect is not None:
+            expect = expect + ["Try it in your office today."]
         if expect is not None and h2 != expect:
             problems.append(f"{rel} H2s {h2} != {expect}")
             notes.append("H2")

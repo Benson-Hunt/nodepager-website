@@ -197,7 +197,6 @@ def alternatives_body() -> str:
                 ["DOC", "iPhone beta", "Uses a server", "Not set"],
             ],
         )
-        + "<p class=\"note\">Prices are what each vendor published. Confirm before you buy.</p>"
         + s.faq_html(s.ALT_FAQ[1:2]),
         "table",
     )
@@ -218,7 +217,7 @@ def alternatives_body() -> str:
     )
     wrong = s.section(
         "Where NodePager is the wrong choice",
-        "<p>Choose something else if you need Android, Windows, a browser, several locations on one account, voice, chat, or fixed hardware with no iPad. NodePager is iPhone and iPad only, one office per Join PIN, with no chat.</p>",
+        "<p>Choose something else for Android, Windows, a browser, several locations, voice, chat, or fixed hardware. NodePager is one office on iPhone and iPad.</p>",
         "wrong",
     )
     sources = s.section(
@@ -269,7 +268,7 @@ def hardware_body() -> str:
     instead = s.section(
         "Paging without rewiring",
         f"<p>An iPad or iPhone becomes the room signal. The app is free. Devices page over Wi-Fi or Bluetooth. Nothing connects to the old panel. {s.a('/how-it-works/', 'How it works')} and {s.a('/setup/', 'setup')}.</p>"
-        + s.slot("Placeholder for a screenshot of room paging on iPad, with no clinic name."),
+        + s.slot("Four room tiles: plain, flashing, solid, and hold with an orange hand."),
         "instead",
     )
     better = s.section(
