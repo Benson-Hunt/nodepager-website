@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="320" viewBox="0 90 1600 320">
+
+<circle cx="200" cy="250" r="110.0" fill="#0F766E"/><circle cx="200" cy="224" r="30" fill="#FFFFFF"/><path d="M140 324 A60 60 0 0 1 260 324 Z" fill="#FFFFFF"/><rect x="490" y="140" width="220" height="220" rx="41.8" fill="#FFFFFF" stroke="#D1D1D6" stroke-width="2"/><rect x="874" y="124" width="252" height="252" rx="47.88" fill="none" stroke="#0F766E" stroke-opacity="0.3" stroke-width="6"/>
+<rect x="858" y="108" width="284" height="284" rx="53.96" fill="none" stroke="#0F766E" stroke-opacity="0.14" stroke-width="6"/>
+<rect x="890" y="140" width="220" height="220" rx="41.8" fill="#0F766E"/><rect x="1290" y="140" width="220" height="220" rx="41.8" fill="#0F766E"/><path d="M391.0 228 L413.0 250 L391.0 272" fill="none" stroke="#AEAEB2" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M791.0 228 L813.0 250 L791.0 272" fill="none" stroke="#AEAEB2" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M1191.0 228 L1213.0 250 L1191.0 272" fill="none" stroke="#AEAEB2" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
