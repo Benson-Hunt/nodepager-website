@@ -738,28 +738,35 @@ a.card:hover h3 { color: var(--accent); }
 .mode-frame,
 .card-visual {
   aspect-ratio: 16 / 9;
-  display: grid;
-  place-items: center;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
   background: var(--board);
   border-radius: 16px;
   overflow: hidden;
 }
 
-.card-visual { width: 100%; margin-bottom: 12px; }
+.card-visual { margin-bottom: 12px; }
 
+.mode-frame img,
 .card-visual img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: contain;
-  margin: 0;
+  object-position: center;
   border-radius: 16px;
 }
 
-.mode-frame img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  border-radius: 16px;
+.card-visual img.icon {
+  position: static;
+  width: 64px;
+  height: 64px;
+  max-width: 64px;
+  max-height: 64px;
 }
 
 .split-2 { display: grid; gap: 24px; }
@@ -908,16 +915,14 @@ a.card:hover h3 { color: var(--accent); }
 
 /* Device placeholder */
 .device-panel {
-  background: var(--panel);
+  background: transparent;
   border-radius: var(--r-panel);
-  padding: 24px;
+  padding: 0;
   margin: 0;
   display: grid;
   place-items: center;
   width: 100%;
 }
-
-.hero .device-panel { padding: 0; background: transparent; }
 
 .bezel {
   background: var(--ink);
