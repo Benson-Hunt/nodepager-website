@@ -366,7 +366,6 @@ def org_node() -> dict:
         "@type": "Organization",
         "@id": f"{ORIGIN}/#org",
         "name": "Benson Hunt Technologies",
-        "legalName": "1912340 Alberta Inc.",
         "url": BH,
         "email": "support@bensonhunt.com",
         "sameAs": [DEV],
@@ -492,7 +491,7 @@ def footer() -> str:
         cols.append(f'<div><p class="label">{escape(title)}</p><ul>{items}</ul></div>')
     return f"""<footer class="site-footer"><div class="wrap">
   <div class="foot-grid">{"".join(cols)}</div>
-  <p class="legal">© 2026 Benson Hunt Technologies (1912340 Alberta Inc.)</p>
+  <p class="legal">© 2026 Benson Hunt Technologies</p>
 </div></footer>"""
 
 

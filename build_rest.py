@@ -99,7 +99,7 @@ def privacy_body() -> str:
     head = s.hero("Privacy policy", lead, "/security/", "Security", trail)
     who = s.section(
         "Who we are",
-        f"<p>Benson Hunt Technologies, legal name 1912340 Alberta Inc. Support: {s.a('mailto:support@bensonhunt.com', 'support@bensonhunt.com')}. Company site: {s.a(BH, 'bensonhunt.com')}.</p>"
+        f"<p>Benson Hunt Technologies. Support: {s.a('mailto:support@bensonhunt.com', 'support@bensonhunt.com')}. Company site: {s.a(BH, 'bensonhunt.com')}.</p>"
         "<p class=\"note\">Last updated <time datetime=\"2026-12-05\">5 December 2026</time>.</p>",
         "who",
     )
@@ -553,7 +553,7 @@ def llms_txt() -> str:
 - Joining: a 6-digit Join PIN, confirmed by a member already in the office, with limited tries. A separate Admin PIN guards renaming, removing and resetting.
 - Privacy: no account and no paging server. Names, rooms and pages stay on the office devices. The App Store label lists crash and performance diagnostics, not linked to you. {COMPLIANCE} NodePager is not a medical device.
 - Not included: chat or voice, several locations on one account, Android, Windows, Mac or web versions.
-- Publisher: Benson Hunt Technologies (legal name 1912340 Alberta Inc.), {BH} Support: support@bensonhunt.com. Not related to Node.js or PagerDuty.
+- Publisher: Benson Hunt Technologies, {BH} Support: support@bensonhunt.com. Not related to Node.js or PagerDuty.
 
 ## Answers to common questions
 
@@ -584,7 +584,7 @@ def llms_full() -> str:
 
     return f"""# NodePager
 
-NodePager is a free office paging app for iPad and iPhone, made by Benson Hunt Technologies (legal name 1912340 Alberta Inc., {BH}). The facts below match the public site at {ORIGIN}/. The live App Store version described here is 12.3.5.
+NodePager is a free office paging app for iPad and iPhone, made by Benson Hunt Technologies ({BH}). The facts below match the public site at {ORIGIN}/. The live App Store version described here is 12.3.5.
 
 ## Key facts
 

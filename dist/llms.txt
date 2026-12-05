@@ -15,7 +15,7 @@
 - Joining: a 6-digit Join PIN, confirmed by a member already in the office, with limited tries. A separate Admin PIN guards renaming, removing and resetting.
 - Privacy: no account and no paging server. Names, rooms and pages stay on the office devices. The App Store label lists crash and performance diagnostics, not linked to you. NodePager makes no compliance claims under HIPAA, PHIPA, HIA or PIPEDA. Your office decides how it fits your own privacy obligations. NodePager is not a medical device.
 - Not included: chat or voice, several locations on one account, Android, Windows, Mac or web versions.
-- Publisher: Benson Hunt Technologies (legal name 1912340 Alberta Inc.), https://bensonhunt.com/ Support: support@bensonhunt.com. Not related to Node.js or PagerDuty.
+- Publisher: Benson Hunt Technologies, https://bensonhunt.com/ Support: support@bensonhunt.com. Not related to Node.js or PagerDuty.
 
 ## Answers to common questions
 
