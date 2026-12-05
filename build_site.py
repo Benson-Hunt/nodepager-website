@@ -174,7 +174,6 @@ def shot(name: str, alt: str, eager: bool = False) -> str:
     size = {
         "ipad-board": (1200, 1448, "ipad"),
         "ipad-paging": (1200, 1448, "ipad"),
-        "ipad-emergency": (1200, 1448, "ipad"),
         "iphone-board": (800, 1739, "phone"),
         "iphone-paging": (800, 1739, "phone"),
         "iphone-emergency": (800, 1739, "phone"),
@@ -337,7 +336,7 @@ def demo() -> str:
         "<li><b>4</b>Tap once more. Finished clears it.</li>"
         "</ol></div>"
         f'<fieldset class="rooms-set"><legend class="label">Rooms</legend><div class="board">{"".join(rooms)}</div></fieldset>'
-        "<p class=\"note\">Keyboard: Tab to a room, then the arrow keys. They step Ready, Paged, Occupied for Ann first, not the person you picked. Space and Enter do not move a room.</p>"
+        "<p class=\"note\">Keyboard: Tab to a room, then use the arrow keys.</p>"
         "</div>"
     )
 
@@ -1012,8 +1011,8 @@ def how_body() -> str:
     modes = section(
         "Wi-Fi or Bluetooth",
         f"""<div class="cards cols-2">
-  <article class="card"><p class="label">Wi-Fi</p>{img("wifi-mode.svg", "Phones and tablets linked to a router in the centre.", 800, 480)}<p>Devices talk over the office network. The router must stay powered.</p></article>
-  <article class="card"><p class="label">Bluetooth</p>{img("bluetooth-mode.svg", "Phones and tablets linked in a chain, with no router.", 800, 200)}<p>Devices relay about 10 metres per hop, up to 7 hops. No router.</p></article>
+  <article class="card"><p class="label">Wi-Fi</p><div class="mode-frame">{img("wifi-mode.svg", "Phones and tablets linked to a router in the centre.", 800, 480)}</div><p>Devices talk over the office network. The router must stay powered.</p></article>
+  <article class="card"><p class="label">Bluetooth</p><div class="mode-frame">{img("bluetooth-mode.svg", "Phones and tablets linked in a chain, with no router.", 800, 200)}</div><p>Devices relay about 10 metres per hop, up to 7 hops. No router.</p></article>
 </div>
 {faq_html(HOW_FAQ[1:2])}""",
         "modes",
@@ -1281,17 +1280,13 @@ def emergency_body() -> str:
         "Setup",
         trail,
         aside=shot(
-            "ipad-emergency",
-            "NodePager emergency alert on iPad, a red screen in the demo office.",
+            "iphone-emergency",
+            "NodePager emergency alert on iPhone, a red screen that says you sent this alert, demo office.",
         ),
     )
     happens = section(
         "What happens when someone holds Emergency",
-        shot(
-            "iphone-emergency",
-            "NodePager emergency alert on iPhone, a red screen that says you sent this alert, demo office.",
-        )
-        + "<p>Hold the button for a full-screen red alarm on every joined device. The alarm is separate from page sounds.</p>"
+        "<p>Hold the button for a full-screen red alarm on every joined device. The alarm is separate from page sounds.</p>"
         + faq_html(EMERG_FAQ[:1]),
         "happens",
     )

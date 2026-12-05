@@ -337,11 +337,12 @@ a.card:hover h3 { color: var(--accent); }
 
 @media (min-width: 1024px) {
   .hero-grid {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 480px);
-    gap: 64px;
+    grid-template-columns: minmax(0, 1fr) 440px;
+    gap: 40px;
   }
   .hero-grid .copy,
   .hero-grid .device-panel { grid-column: auto; }
+  .hero-grid .bezel { width: min(100%, 440px); }
 }
 
 .eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
@@ -688,12 +689,34 @@ a.card:hover h3 { color: var(--accent); }
 
 .graphic { margin: 0; }
 
+.graphic,
+.card > img:not(.icon),
+.mode-frame {
+  margin-bottom: 12px;
+}
+
 .graphic img,
 .card > img:not(.icon) {
   display: block;
   width: 100%;
   height: auto;
   background: var(--board);
+  border-radius: 16px;
+}
+
+.mode-frame {
+  aspect-ratio: 800 / 420;
+  display: grid;
+  place-items: center;
+  background: var(--board);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.mode-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
   border-radius: 16px;
 }
 
@@ -855,7 +878,7 @@ a.card:hover h3 { color: var(--accent); }
   padding: 12px;
   border-radius: 28px;
   box-shadow: 0 24px 48px -24px rgba(20, 20, 20, 0.35);
-  width: min(100%, 480px);
+  width: min(100%, 400px);
 }
 
 .bezel img {
@@ -865,7 +888,7 @@ a.card:hover h3 { color: var(--accent); }
   border-radius: 16px;
 }
 
-.bezel.phone { width: min(100%, 240px); padding: 8px; border-radius: 36px; }
+.bezel.phone { width: min(100%, 300px); padding: 8px; border-radius: 36px; }
 
 .screen {
   background: var(--board);
@@ -1091,8 +1114,8 @@ details.fold { margin-top: 24px; }
   .hero-split,
   .split-graphic {
     display: grid;
-    grid-template-columns: minmax(0, 42.5rem) minmax(0, 1fr);
-    gap: 64px;
+    grid-template-columns: minmax(0, 42.5rem) minmax(0, 400px);
+    gap: 40px;
     align-items: start;
   }
   .hero-split { align-items: center; }
