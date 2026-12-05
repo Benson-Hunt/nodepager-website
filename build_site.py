@@ -16,6 +16,9 @@ BH = "https://bensonhunt.com/"
 DEV = "https://apps.apple.com/ca/developer/benson-hunt-technologies/id6779004906"
 STAMP = "2026-12-05"
 
+# Replaced in prepare_assets with /css/site.<hash>.css before pages are written.
+CSS_HREF = "/css/site.css"
+
 # Solid room state. Arrived is only the button staff tap. Finished clears a room.
 SOLID = "Occupied"
 
@@ -522,7 +525,7 @@ def write_page(path: str, title: str, description: str, body: str, graph: list[d
   <link rel="icon" type="image/png" sizes="32x32" href="/img/icon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/img/icon-192.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="{CSS_HREF}">
   <script type="application/ld+json">
 {dumps(payload)}
   </script>
