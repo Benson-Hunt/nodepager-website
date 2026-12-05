@@ -924,6 +924,12 @@ a.card:hover h3 { color: var(--accent); }
   width: 100%;
 }
 
+.band:not(.hero) .device-panel { margin-top: 24px; }
+
+@media (min-width: 640px) {
+  .band:not(.hero) .device-panel { margin-top: 32px; }
+}
+
 .bezel {
   background: var(--ink);
   padding: 12px;

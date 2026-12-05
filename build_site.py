@@ -155,8 +155,13 @@ def table(caption: str, headers: list[str], rows: list[list[str]]) -> str:
     )
 
 
-def img(name: str, alt: str, w: int, h: int, eager: bool = False) -> str:
-    extra = ' fetchpriority="high"' if eager else ' loading="lazy"'
+def img(name: str, alt: str, w: int, h: int, eager: bool = False, fold: bool = False) -> str:
+    if eager:
+        extra = ' fetchpriority="high"'
+    elif fold:
+        extra = ""
+    else:
+        extra = ' loading="lazy"'
     return (
         f'<img src="/img/{name}" width="{w}" height="{h}" alt="{escape(alt)}"{extra}>'
     )
@@ -178,6 +183,9 @@ def shot(name: str, alt: str, eager: bool = False, fold: bool = False) -> str:
     else:
         w, h, kind = 600, 724, "ipad"
         sizes = "(min-width: 1024px) 440px, 92vw" if eager else "(min-width: 900px) 400px, 92vw"
+    srcset = f"/img/{name}-400.webp 400w, /img/{name}-600.webp 600w"
+    if not phone:
+        srcset += f", /img/{name}-700.webp 700w"
     if eager:
         extra = ' fetchpriority="high"'
     elif fold:
@@ -187,7 +195,7 @@ def shot(name: str, alt: str, eager: bool = False, fold: bool = False) -> str:
     return (
         '<figure class="device-panel"><div class="bezel '
         f'{kind}"><img src="/img/{name}-600.webp" '
-        f'srcset="/img/{name}-400.webp 400w, /img/{name}-600.webp 600w" '
+        f'srcset="{srcset}" '
         f'sizes="{sizes}" width="{w}" height="{h}" alt="{escape(alt)}"{extra}>'
         "</div></figure>"
     )
@@ -1162,13 +1170,14 @@ def scenarios_body() -> str:
                 "Four steps shown as shapes: a person, an empty room tile, a flashing teal tile, and a solid teal tile.",
                 1600,
                 320,
+                fold=True,
             ),
             "Someone in Room 3 taps Ann, then the room. Her colour flashes on every device until she taps Arrived and the room is Occupied.",
         ),
         (
             "The internet goes down at 9:10",
             "net",
-            img("internet-down.svg", "A crossed cloud above devices that stay linked.", 800, 460),
+            img("internet-down.svg", "A crossed cloud above devices that stay linked.", 800, 460, fold=True),
             "The office line drops. Paging carries on, because the devices never used the internet.",
         ),
         (

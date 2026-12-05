@@ -718,6 +718,8 @@ def prepare_assets() -> None:
         quality = shot_quality(name)
         write_shot(src, img / f"{name}-600.webp", 600, quality)
         write_shot(src, img / f"{name}-400.webp", 400, quality)
+        if not name.startswith("iphone"):
+            write_shot(src, img / f"{name}-700.webp", 700, 64)
         full = img / f"{name}.webp"
         if full.is_file():
             full.unlink()
