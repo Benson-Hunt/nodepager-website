@@ -170,29 +170,35 @@ def icon(name: str) -> str:
     return f'<img class="icon" src="/img/{name}" width="160" height="160" alt="">'
 
 
-def shot(name: str, alt: str, eager: bool = False) -> str:
-    size = {
-        "ipad-board": (1200, 1448, "ipad"),
-        "ipad-paging": (1200, 1448, "ipad"),
-        "iphone-board": (800, 1739, "phone"),
-        "iphone-paging": (800, 1739, "phone"),
-        "iphone-emergency": (800, 1739, "phone"),
-    }[name]
-    w, h, kind = size
-    extra = ' fetchpriority="high"' if eager else ' loading="lazy"'
+def shot(name: str, alt: str, eager: bool = False, fold: bool = False) -> str:
+    phone = name.startswith("iphone")
+    if phone:
+        w, h, kind = 600, 1304, "phone"
+        sizes = "(min-width: 900px) 300px, 78vw"
+    else:
+        w, h, kind = 600, 724, "ipad"
+        sizes = "(min-width: 1024px) 440px, 92vw" if eager else "(min-width: 900px) 400px, 92vw"
+    if eager:
+        extra = ' fetchpriority="high"'
+    elif fold:
+        extra = ""
+    else:
+        extra = ' loading="lazy"'
     return (
         '<figure class="device-panel"><div class="bezel '
-        f'{kind}"><img src="/img/{name}.webp" width="{w}" height="{h}" '
-        f'alt="{escape(alt)}"{extra}></div></figure>'
+        f'{kind}"><img src="/img/{name}-600.webp" '
+        f'srcset="/img/{name}-400.webp 400w, /img/{name}-600.webp 600w" '
+        f'sizes="{sizes}" width="{w}" height="{h}" alt="{escape(alt)}"{extra}>'
+        "</div></figure>"
     )
+
+
+def visual(inner: str) -> str:
+    return f'<div class="card-visual">{inner}</div>'
 
 
 def state_minis() -> str:
-    return (
-        '<p class="eyebrow label"><span class="mini" aria-hidden="true">'
-        '<i class="m-ready"></i><i class="m-paged"></i><i class="m-occ"></i><i class="m-em"></i>'
-        "</span>Ready, Paged, Occupied, Emergency</p>"
-    )
+    return '<span class="mini" aria-hidden="true"><i></i><i></i><i></i><i></i></span>'
 
 
 def chips() -> str:
@@ -231,7 +237,7 @@ def faq_html(items: list[tuple[str, str, str]]) -> str:
     return "\n".join(blocks)
 
 
-def crumbs(items: list[tuple[str, str]]) -> str:
+def crumbs(items: list[tuple[str, str]], minis: bool = False) -> str:
     parts = ['<nav class="crumbs" aria-label="Breadcrumb" data-skip-words><ol>']
     for i, (href, name) in enumerate(items):
         if i == len(items) - 1:
@@ -239,7 +245,10 @@ def crumbs(items: list[tuple[str, str]]) -> str:
         else:
             parts.append(f"<li>{a(href, name)}</li>")
     parts.append("</ol></nav>")
-    return "".join(parts)
+    nav = "".join(parts)
+    if not minis:
+        return nav
+    return f'<div class="crumb-row">{nav}{state_minis()}</div>'
 
 
 def hero(h1: str, lead: str, nxt: str, nxt_label: str, trail: str = "", aside: str = "") -> str:
@@ -526,7 +535,7 @@ def write_page(path: str, title: str, description: str, body: str, graph: list[d
     else:
         dest = DIST / path.strip("/") / "index.html"
     dest.parent.mkdir(parents=True, exist_ok=True)
-    dest.write_text(html, encoding="utf-8")
+    dest.write_text(html.replace("Wi-Fi", "Wi\u2011Fi"), encoding="utf-8")
 
 
 def write_inner(
@@ -915,8 +924,8 @@ def home_body() -> str:
     fails = section(
         "When the internet or power fails",
         f"""<div class="cards cols-2">
-  <article class="card">{img("internet-down.svg", "A cloud with a line through it, and devices below it still linked.", 800, 460)}<h3>Internet down</h3><p>Paging continues. The internet is not used.</p></article>
-  <article class="card">{img("power-cut.svg", "A grey router with the power mark off, and devices below it still linked.", 800, 430)}<h3>Power cut</h3><p>Bluetooth keeps paging on battery. Wi-Fi needs the router powered.</p></article>
+  <article class="card">{visual(img("internet-down.svg", "A cloud with a line through it, and devices below it still linked.", 800, 460))}<h3>Internet down</h3><p>Paging continues. The internet is not used.</p></article>
+  <article class="card">{visual(img("power-cut.svg", "A grey router with the power mark off, and devices below it still linked.", 800, 430))}<h3>Power cut</h3><p>Bluetooth keeps paging on battery. Wi-Fi needs the router powered.</p></article>
 </div>
 <p>{a("/how-it-works/", "How it works")}</p>""",
         "fails",
@@ -994,6 +1003,7 @@ def how_body() -> str:
         aside=shot(
             "iphone-paging",
             "NodePager on iPhone while a staff member is being paged, demo office.",
+            fold=True,
         ),
     )
     short = section(
@@ -1085,6 +1095,7 @@ def features_body() -> str:
         aside=shot(
             "ipad-paging",
             "NodePager on iPad while paging a staff member, with the prompt to tap a room, demo office.",
+            fold=True,
         ),
     )
     people = section(
@@ -1186,8 +1197,10 @@ def scenarios_body() -> str:
         ),
     ]
     cards = []
-    for title, _anchor, visual, text in stories:
-        cards.append(f'<article class="card"><h2>{escape(title)}</h2>{visual}<p>{escape(text)}</p></article>')
+    for title, _anchor, picture, text in stories:
+        cards.append(
+            f'<article class="card"><h2>{escape(title)}</h2>{visual(picture)}<p>{escape(text)}</p></article>'
+        )
     blocks = [
         head,
         '<section class="band"><div class="wrap"><div class="cards cols-2">'
@@ -1218,7 +1231,11 @@ def setup_body() -> str:
         "/how-it-works/",
         "How it works",
         trail,
-        aside=shot("iphone-board", "NodePager board on iPhone with rooms and staff, demo office."),
+        aside=shot(
+            "iphone-board",
+            "NodePager board on iPhone with rooms and staff, demo office.",
+            fold=True,
+        ),
     )
     before = section(
         "Before you start",
@@ -1282,6 +1299,7 @@ def emergency_body() -> str:
         aside=shot(
             "iphone-emergency",
             "NodePager emergency alert on iPhone, a red screen that says you sent this alert, demo office.",
+            fold=True,
         ),
     )
     happens = section(
@@ -1330,6 +1348,7 @@ def dental_body() -> str:
         aside=shot(
             "ipad-board",
             "NodePager board on iPad with six rooms and six staff, demo office.",
+            fold=True,
         ),
     )
     day = section(
@@ -1381,7 +1400,11 @@ def medical_body() -> str:
         "/setup/",
         "Setup",
         trail,
-        aside=shot("iphone-board", "NodePager board on iPhone with rooms and staff, demo office."),
+        aside=shot(
+            "iphone-board",
+            "NodePager board on iPhone with rooms and staff, demo office.",
+            fold=True,
+        ),
     )
     desk = section(
         "Front desk to exam room",

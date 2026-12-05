@@ -337,7 +337,7 @@ def run() -> int:
             elif not 40 <= lead <= 60:
                 problems.append(f"{rel} lead is {lead} words")
                 notes.append(f"lead {lead}")
-        h2 = [re.sub(r"\s+", " ", item).strip() for item in parser.h2]
+        h2 = [re.sub(r"\s+", " ", item).replace("\u2011", "-").strip() for item in parser.h2]
         expect = H2S.get(rel)
         if expect is not None:
             expect = expect + ["Try it in your office today."]

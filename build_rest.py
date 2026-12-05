@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import shutil
+import subprocess
 from pathlib import Path
 
 import build_site as s
@@ -18,13 +19,12 @@ COMPLIANCE = s.COMPLIANCE
 
 
 def security_body() -> str:
-    trail = s.crumbs([("/", "Home"), ("/security/", "Security")])
     lead = (
         "Names, rooms and pages stay on your office devices, because NodePager has no server and no account. "
         "Joining needs a 6-digit Join PIN that a member confirms, with limited tries, and a separate Admin PIN "
         "guards changes. The App Store label lists crash and performance diagnostics, not linked to you."
     )
-    head = s.hero("What stays in your office", lead, "/privacy/", "Privacy policy", trail, aside=s.state_minis())
+    head = s.hero("What stays in your office", lead, "/privacy/", "Privacy policy", s.crumbs([("/", "Home"), ("/security/", "Security")], minis=True))
     local = s.section(
         "Local only",
         "<p>There is no server and no account. Bluetooth frames and join secrets are encrypted with ChaChaPoly. Keys stay in the iOS Keychain. Local Wi-Fi is member-authenticated.</p>",
@@ -56,13 +56,18 @@ def security_body() -> str:
 
 
 def faq_body() -> str:
-    trail = s.crumbs([("/", "Home"), ("/faq/", "FAQ")])
     lead = (
         "NodePager is a free office paging app for iPad and iPhone. Each device is a room. You tap someone, "
         "then a room, and it flashes on every device. These answers cover price, devices, the internet, power cuts, "
         "sound, Emergency, PINs and privacy, each in a few plain sentences."
     )
-    head = s.hero("NodePager questions, answered", lead, "/setup/", "Setup", trail, aside=s.state_minis())
+    head = s.hero(
+        "NodePager questions, answered",
+        lead,
+        "/setup/",
+        "Setup",
+        s.crumbs([("/", "Home"), ("/faq/", "FAQ")], minis=True),
+    )
     groups = [
         ("Basics", "basics", s.PAGE_FAQ[0:3]),
         ("Internet, Wi-Fi and power", "net", s.PAGE_FAQ[3:6]),
@@ -169,13 +174,18 @@ def support_body() -> str:
 
 
 def alternatives_body() -> str:
-    trail = s.crumbs([("/", "Home"), ("/alternatives/", "Compare")])
     lead = (
         "Office paging systems come in four kinds: wall light panels, software on Windows PCs, cloud apps, and local "
         "apps on iPads. This page compares Comlite, BlueNote, Venga, VisiCom, AltoSignal, Dental Signal, DOC and "
         "NodePager using what each one publishes, dated 5 December 2026, and says where each fits better."
     )
-    head = s.hero("Office paging systems compared", lead, "/comlite-alternative/", "Comlite alternative", trail, aside=s.state_minis())
+    head = s.hero(
+        "Office paging systems compared",
+        lead,
+        "/comlite-alternative/",
+        "Comlite alternative",
+        s.crumbs([("/", "Home"), ("/alternatives/", "Compare")], minis=True),
+    )
     kinds = s.section(
         "Four kinds of system",
         s.faq_html(s.ALT_FAQ[:1]),
@@ -658,6 +668,44 @@ SECURITY_HEADERS = """  X-Content-Type-Options: nosniff
 """
 
 
+SHOTS = (
+    "ipad-board",
+    "ipad-paging",
+    "iphone-board",
+    "iphone-paging",
+    "iphone-emergency",
+)
+
+
+def shot_quality(name: str) -> int:
+    if name in ("iphone-board", "iphone-paging"):
+        return 36
+    if name == "iphone-emergency":
+        return 62
+    return 72
+
+
+def write_shot(src: Path, dest: Path, width: int, quality: int) -> None:
+    subprocess.run(
+        [
+            "ffmpeg",
+            "-y",
+            "-loglevel",
+            "error",
+            "-i",
+            str(src),
+            "-vf",
+            f"scale={width}:-2:flags=lanczos",
+            "-c:v",
+            "libwebp",
+            "-quality",
+            str(quality),
+            str(dest),
+        ],
+        check=True,
+    )
+
+
 def prepare_assets() -> None:
     img = DIST / "img"
     img.mkdir(parents=True, exist_ok=True)
@@ -665,8 +713,14 @@ def prepare_assets() -> None:
     shutil.copy(ROOT / "site.css", DIST / "css" / "site.css")
     for src in (ROOT / "assets" / "img").glob("*.svg"):
         shutil.copy(src, img / src.name)
-    for src in (ROOT / "assets" / "screens").glob("*.webp"):
-        shutil.copy(src, img / src.name)
+    for name in SHOTS:
+        src = ROOT / "assets" / "screens" / f"{name}.webp"
+        quality = shot_quality(name)
+        write_shot(src, img / f"{name}-600.webp", 600, quality)
+        write_shot(src, img / f"{name}-400.webp", 400, quality)
+        full = img / f"{name}.webp"
+        if full.is_file():
+            full.unlink()
     folder = s.uploads()
     og = folder / "social-card-with-icon_4673.png"
     if og.is_file():
