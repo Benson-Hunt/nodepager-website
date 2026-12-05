@@ -17,8 +17,19 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 DIST = ROOT / "dist"
-CSS = DIST / "css" / "site.css"
 LIMIT = 60 * 1024
+
+
+def stylesheet() -> Path:
+    """The content-hashed file pages actually link. site.css is an unlinked copy."""
+    for page in DIST.rglob("*.html"):
+        match = re.search(r'href="(/css/site\.[0-9a-f]+\.css)"', page.read_text(encoding="utf-8"))
+        if match:
+            return DIST / match.group(1).lstrip("/")
+    hashed = sorted((DIST / "css").glob("site.*.css"))
+    if hashed:
+        return hashed[0]
+    return DIST / "css" / "site.css"
 
 BUDGETS = {
     "/": 300,
@@ -308,14 +319,17 @@ def lead_words(html: str) -> int | None:
 
 def run() -> int:
     problems: list[str] = []
-    css_size = CSS.stat().st_size if CSS.is_file() else 0
+    css_path = stylesheet()
+    css_size = css_path.stat().st_size if css_path.is_file() else 0
     print("NodePager copy check")
-    print(f"CSS {css_size} bytes")
+    print(f"CSS {css_path.name} {css_size} bytes")
     print(f"{'page':<32} {'words':>5} {'budget':>6} {'html':>7} {'html+css':>8}  notes")
 
     html_pages = sorted(DIST.rglob("*.html"))
     for path in html_pages:
         raw = path.read_text(encoding="utf-8")
+        if 'href="/css/site.css"' in raw:
+            problems.append(f"{page_path(path)} links unhashed /css/site.css")
         rel = page_path(path)
         parser = Extract()
         parser.feed(raw)
