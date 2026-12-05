@@ -3,46 +3,41 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>NodePager Security: Local Only, No Cloud</title>
-  <meta name="description" content="Local paging only. Join PIN, Admin PIN, Keychain, and ChaChaPoly on Bluetooth. No cloud, no account, no analytics, and no patient data.">
+  <title>NodePager Security: Office Paging That Stays Local</title>
+  <meta name="description" content="NodePager has no server and no account. Names, rooms and pages stay on your office devices. Join PIN, Admin PIN, and what a neighbour on your network can see.">
   <link rel="canonical" href="https://nodepager.com/security/">
   <meta name="apple-itunes-app" content="app-id=6759883083">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="NodePager">
   <meta property="og:locale" content="en_CA">
-  <meta property="og:title" content="NodePager Security: Local Only, No Cloud">
-  <meta property="og:description" content="Local paging only. Join PIN, Admin PIN, Keychain, and ChaChaPoly on Bluetooth. No cloud, no account, no analytics, and no patient data.">
+  <meta property="og:title" content="NodePager Security: Office Paging That Stays Local">
+  <meta property="og:description" content="NodePager has no server and no account. Names, rooms and pages stay on your office devices. Join PIN, Admin PIN, and what a neighbour on your network can see.">
   <meta property="og:url" content="https://nodepager.com/security/">
   <meta property="og:image" content="https://nodepager.com/img/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="NodePager Security: Local Only, No Cloud">
-  <meta name="twitter:description" content="Local paging only. Join PIN, Admin PIN, Keychain, and ChaChaPoly on Bluetooth. No cloud, no account, no analytics, and no patient data.">
+  <meta name="twitter:title" content="NodePager Security: Office Paging That Stays Local">
+  <meta name="twitter:description" content="NodePager has no server and no account. Names, rooms and pages stay on your office devices. Join PIN, Admin PIN, and what a neighbour on your network can see.">
   <meta name="twitter:image" content="https://nodepager.com/img/og.png">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/img/icon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/img/icon-192.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="/css/site.css">
-  
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "Organization",
-      "@id": "https://bensonhunt.com/#bh-organization",
+      "@id": "https://nodepager.com/#org",
       "name": "Benson Hunt Technologies",
       "legalName": "1912340 Alberta Inc.",
       "url": "https://bensonhunt.com/",
       "email": "support@bensonhunt.com",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://nodepager.com/img/icon-512.png"
-      },
       "sameAs": [
-        "https://apps.apple.com/developer/benson-hunt-technologies/id6779004906"
+        "https://apps.apple.com/ca/developer/benson-hunt-technologies/id6779004906"
       ],
       "contactPoint": {
         "@type": "ContactPoint",
@@ -52,21 +47,41 @@
       }
     },
     {
+      "@type": "WebSite",
+      "@id": "https://nodepager.com/#website",
+      "url": "https://nodepager.com/",
+      "name": "NodePager",
+      "publisher": {
+        "@id": "https://nodepager.com/#org"
+      },
+      "inLanguage": "en-CA"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://nodepager.com/#app",
+      "name": "NodePager",
+      "url": "https://nodepager.com/",
+      "operatingSystem": "iOS 26.0 or later, iPadOS 26.0 or later",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "CAD",
+        "url": "https://apps.apple.com/ca/app/nodepager/id6759883083"
+      }
+    },
+    {
       "@type": "WebPage",
       "@id": "https://nodepager.com/security/#webpage",
       "url": "https://nodepager.com/security/",
-      "name": "NodePager Security: Local Only, No Cloud",
-      "description": "Local paging only. Join PIN, Admin PIN, Keychain, and ChaChaPoly on Bluetooth. No cloud, no account, no analytics, and no patient data.",
+      "name": "NodePager Security: Office Paging That Stays Local",
+      "description": "NodePager has no server and no account. Names, rooms and pages stay on your office devices. Join PIN, Admin PIN, and what a neighbour on your network can see.",
       "isPartOf": {
         "@id": "https://nodepager.com/#website"
       },
       "about": {
         "@id": "https://nodepager.com/#app"
       },
-      "inLanguage": "en-CA",
-      "publisher": {
-        "@id": "https://bensonhunt.com/#bh-organization"
-      }
+      "inLanguage": "en-CA"
     },
     {
       "@type": "BreadcrumbList",
@@ -85,6 +100,37 @@
           "item": "https://nodepager.com/security/"
         }
       ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://nodepager.com/security/#faq",
+      "url": "https://nodepager.com/security/",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can someone on my Wi-Fi join my office?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not without the Join PIN and confirmation from a member. They can see that NodePager is running and the room names it announces."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does NodePager collect patient or client information?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It has no server to send it to and is not built to hold it. Staff names, rooms and pages stay on your devices."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is NodePager HIPAA, PHIPA, HIA or PIPEDA compliant?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "NodePager makes no compliance claims under HIPAA, PHIPA, HIA or PIPEDA. Your office decides how it fits your own privacy obligations."
+          }
+        }
+      ]
     }
   ]
 }
@@ -92,118 +138,20 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site-header">
-  <div class="wrap mast">
-    <a class="brand" href="/">
-      <img src="/img/icon-64.png" width="28" height="28" alt="">
-      <span>NodePager</span>
-    </a>
-    <a class="nav-store" href="https://apps.apple.com/ca/app/nodepager/id6759883083" rel="noopener noreferrer">App Store</a>
-    <nav class="nav" aria-label="Primary">
-      <a href="/how-it-works/">How it works</a><a href="/security/" aria-current="page">Security</a><a href="/faq/">FAQ</a><a href="/support/">Support</a><a class="cta" href="https://apps.apple.com/ca/app/nodepager/id6759883083" rel="noopener noreferrer">Free on the App Store</a>
-    </nav>
-  </div>
-</header>
-<main id="main" class="wrap">
-
-<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><span aria-current="page">Security</span></li></ol></nav>
-<header class="page-head">
-  <h1>What stays in your office</h1>
-  <p>All of it. NodePager is an office paging app with no server on the path. The mesh is the office's own iPads and iPhones. A page is not uploaded, because there is nowhere to upload it.</p>
-</header>
-<section class="block">
-  <div class="rail">
-    
-    <h2 id="arch">Local only</h2>
-  </div>
-  <div class="block-body">
-<figure class="diagram">
-<pre tabindex="0"><code>device &lt;-&gt; device &lt;-&gt; device
-
-Wi-Fi:     Bonjour _nodepager._tcp
-Bluetooth: ChaChaPoly mesh frames
-cloud hop: none
-account:   none
-analytics: none</code></pre>
-<figcaption>Local peers only. Wi-Fi uses Bonjour, Bluetooth frames use ChaChaPoly, and nothing is uploaded.</figcaption>
-</figure>
-<p>This website is a set of static files. It is not on the paging path, and the app does not send office data to it.</p>
-  </div>
-</section>
-
-<section class="block">
-  <div class="rail">
-    
-    <h2 id="keys">PINs, Keychain, ChaChaPoly</h2>
-  </div>
-  <div class="block-body">
-<ul>
-  <li>Join PIN and Admin PIN are different secrets. An existing member confirms each join, and the Admin PIN is for renaming rooms, removing a device, and resetting a device.</li>
-  <li>Bluetooth mesh frames and join/member secrets are encrypted with ChaChaPoly (CryptoKit). Secrets are stored in the iOS Keychain. Wi-Fi connections are member-authenticated with Join PIN and Admin PIN isolation. All traffic stays on the local office network, with no cloud.</li>
-  <li>Benson Hunt Technologies does not receive the PIN, the rooms, or the pages. There is no account that could hold them.</li>
-</ul>
-<p>Room order syncs by drag and drop with no PIN, because reordering is not an admin action.</p>
-  </div>
-</section>
-
-<section class="block">
-  <div class="rail">
-    
-    <h2 id="observe">What a neighbour can see</h2>
-  </div>
-  <div class="block-body">
-<ul>
-  <li>On Wi-Fi, other machines on the LAN can see that the app is running and can see the room names announced over Bonjour (<code>_nodepager._tcp</code>).</li>
-  <li>Nearby, a Bluetooth observer can see the office name.</li>
-</ul>
-<p>Page content and people's names are not part of that announcement. They stay on devices that joined with the Join PIN, and none of it is sent to Benson Hunt Technologies.</p>
-  </div>
-</section>
-
-<section class="block">
-  <div class="rail">
-    
-    <h2 id="collect">What is not collected</h2>
-  </div>
-  <div class="block-body">
-<p>There is no account, no email signup in the app, no analytics SDK, and no tracking SDK. <code>NSPrivacyTracking = false</code>, and the privacy nutrition label lists zero collected data types. Nothing is uploaded. Crash and hang diagnostics stay on the device. Alerts are generated on the device, and there is no push service on the path.</p>
-<p>NodePager does not collect, store, or send patient or client information. We do not make HIPAA, PHIPA, HIA, or PIPEDA compliance or certification claims.</p>
-<p>NodePager is not a medical device. Emergency does not contact 911.</p>
-  </div>
-</section>
-
-<section class="block">
-  <div class="rail">
-    
-    <h2 id="readability">Colour, sound, and one window</h2>
-  </div>
-  <div class="block-body">
-<p>A person picks any colour, including red and orange. Only very light colours are filtered out so the initial stays readable. Emergency does not borrow a staff colour. The screen is a fixed red and the alarm is fixed, separate from the 20 pager tones.</p>
-<p><code>UIApplicationSupportsMultipleScenes = false</code>, so iPad runs one window. iPhone is portrait only. Silence and I'm Responding are on the alert itself.</p>
-  </div>
-</section>
-
-<section class="block">
-  <div class="rail">
-    
-    <h2 id="isolate">Offices do not share a mesh by accident</h2>
-  </div>
-  <div class="block-body">
-<p>Isolation is the Join PIN. Two suites in one building, even on one Wi-Fi name, stay apart when the PINs differ. There is no directory of offices at Benson Hunt Technologies that could merge them.</p>
-<p>The full wording is in the <a href="/privacy/">privacy policy</a>. Outage behaviour is covered on <a href="/how-it-works/">how it works</a>.</p>
-  </div>
-</section>
-
-
+<header class="site-header"><div class="wrap bar">
+  <a class="brand" href="/"><img src="/img/icon-64.png" width="28" height="28" alt=""><span>NodePager</span></a>
+  <a class="btn btn-sm show-sm" href="https://apps.apple.com/ca/app/nodepager/id6759883083" rel="noopener noreferrer">Get the app</a>
+  <details class="menu">
+    <summary>Menu</summary>
+    <nav aria-label="Primary"><a href="/how-it-works/">How it works</a><a href="/features/">Features</a><a href="/scenarios/">Scenarios</a><a href="/alternatives/">Compare</a><a href="/faq/">FAQ</a><a href="/support/">Support</a><a class="btn" href="https://apps.apple.com/ca/app/nodepager/id6759883083" rel="noopener noreferrer">Free on the App Store</a></nav>
+  </details>
+</div></header>
+<main id="main">
+<section class="band hero"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb" data-skip-words><ol><li><a href="/">Home</a></li><li><span aria-current="page">Security</span></li></ol></nav><h1>What stays in your office</h1><p class="lead">Names, rooms and pages stay on your office devices, because NodePager has no server and no account. Joining needs a 6-digit Join PIN that a member confirms, with limited tries, and a separate Admin PIN guards changes. The App Store label lists crash and performance diagnostics, not linked to you.</p><div class="cta"><a class="btn" href="https://apps.apple.com/ca/app/nodepager/id6759883083" rel="noopener noreferrer">Free on the App Store</a><a href="/privacy/" class="textlink">Privacy policy</a></div></div></section><section class="band" aria-labelledby="local"><div class="wrap"><div class="sec-head"><h2 id="local">Local only</h2></div><p>There is no server and no account. Bluetooth frames and join secrets are encrypted with ChaChaPoly. Keys stay in the iOS Keychain. Local Wi-Fi is member-authenticated.</p></div></section><section class="band" aria-labelledby="pins"><div class="wrap"><div class="sec-head"><h2 id="pins">Join PIN and Admin PIN</h2></div><p>The Join PIN has limited tries, and a member confirms each new device. The Admin PIN is for rename, remove and reset. Paging does not need it.</p></div></section><section class="band" aria-labelledby="neighbour"><div class="wrap"><div class="sec-head"><h2 id="neighbour">What a neighbour can see</h2></div><p>On your Wi-Fi, room names can be announced. Page content stays with devices that joined.</p><details class="fold" open><summary><h3 id="neighbour">Can someone on my Wi-Fi join my office?</h3></summary><div class="fold-body"><p>Not without the Join PIN and confirmation from a member. They can see that NodePager is running and the room names it announces.</p></div></details></div></section><section class="band" aria-labelledby="collected"><div class="wrap"><div class="sec-head"><h2 id="collected">What is collected</h2></div><p>No account, no tracking and no analytics SDK. Names, rooms and pages stay on your devices. The App Store label lists crash and performance diagnostics, not linked to you.</p><details class="fold" open><summary><h3 id="patient">Does NodePager collect patient or client information?</h3></summary><div class="fold-body"><p>No. It has no server to send it to and is not built to hold it. Staff names, rooms and pages stay on your devices.</p></div></details></div></section><section class="band" aria-labelledby="claims"><div class="wrap"><div class="sec-head"><h2 id="claims">Compliance claims</h2></div><details class="fold" open><summary><h3 id="compliance">Is NodePager HIPAA, PHIPA, HIA or PIPEDA compliant?</h3></summary><div class="fold-body"><p>NodePager makes no compliance claims under HIPAA, PHIPA, HIA or PIPEDA. Your office decides how it fits your own privacy obligations.</p></div></details><p><a href="/how-it-works/">How it works</a> and the <a href="/faq/">FAQ</a>.</p></div></section><section class="band end"><div class="wrap"><div class="panel"><a class="btn" href="https://apps.apple.com/ca/app/nodepager/id6759883083" rel="noopener noreferrer">Free on the App Store</a></div></div></section>
 </main>
-<footer class="site-footer">
-  <div class="wrap">
-    <nav class="foot-nav" aria-label="Footer">
-      <a href="/how-it-works/">How it works</a><a href="/security/">Security</a><a href="/faq/">FAQ</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="/replace-comlite-hardware/">Failed Comlite panels</a><a href="/comlite-alternative/">Comlite alternative</a><a href="/bluenote-alternative/">BlueNote alternative</a><a href="/vs-altosignal/">AltoSignal comparison</a><a href="https://apps.apple.com/ca/app/nodepager/id6759883083" rel="noopener noreferrer">App Store</a>
-    </nav>
-    <p class="built">Built by <a href="https://bensonhunt.com/" rel="noopener noreferrer">Benson Hunt Technologies</a></p>
-    <p class="legal">© 2026 Benson Hunt Technologies (1912340 Alberta Inc.)</p>
-  </div>
-</footer>
+<footer class="site-footer"><div class="wrap">
+  <div class="foot-grid"><div><p class="label">Product</p><ul><li><a href="/how-it-works/">How it works</a></li><li><a href="/features/">Features</a></li><li><a href="/scenarios/">Scenarios</a></li><li><a href="/setup/">Setup</a></li><li><a href="/emergency-alert/">Emergency alert</a></li></ul></div><div><p class="label">For offices</p><ul><li><a href="/dental-office-paging/">Dental office</a></li><li><a href="/medical-office-paging/">Medical office</a></li></ul></div><div><p class="label">Compare</p><ul><li><a href="/alternatives/">All systems</a></li><li><a href="/comlite-alternative/">Comlite</a></li><li><a href="/bluenote-alternative/">BlueNote</a></li><li><a href="/vs-altosignal/">AltoSignal</a></li><li><a href="/replace-comlite-hardware/">Failed Comlite panels</a></li></ul></div><div><p class="label">Company</p><ul><li><a href="/security/">Security</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/support/">Support</a></li><li><a href="https://bensonhunt.com/" rel="noopener noreferrer">Benson Hunt Technologies</a></li></ul></div></div>
+  <p class="legal">© 2026 Benson Hunt Technologies (1912340 Alberta Inc.)</p>
+</div></footer>
 </body>
 </html>

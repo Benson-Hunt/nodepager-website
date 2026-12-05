@@ -1,39 +1,56 @@
 # NodePager
 
-NodePager is an office paging app for iPad and iPhone (https://nodepager.com), published by Benson Hunt Technologies (legal name 1912340 Alberta Inc., https://bensonhunt.com/). Each device is one named room (9 characters max) unless that device hides its own room. Devices form a peer-to-peer full mesh. There is no master device, no broker, no server, no cloud relay, and no account.
+> NodePager is a free office paging app for iPad and iPhone. Each device is a room. Tap someone, then tap a room, and that room flashes in their colour on every device until they tap Arrived. Devices page each other directly over local Wi-Fi or Bluetooth. There is no server, no account and no internet needed. Made in Canada by Benson Hunt Technologies.
 
 ## Key facts
 
-- Price: free on the Apple App Store. No subscription, no per-device fee, no account.
+- Price: free on the Apple App Store. No subscription, no per-device fee, no account. The office supplies the iPads or iPhones.
 - App Store: https://apps.apple.com/ca/app/nodepager/id6759883083
-- Publisher: Benson Hunt Technologies (legal name 1912340 Alberta Inc.), https://bensonhunt.com/
-- Support: support@bensonhunt.com
-- OS: iOS 26.0 or later and iPadOS 26.0 or later. iPhone is portrait only. iPad is a single window (UIApplicationSupportsMultipleScenes = false) so Emergency cannot hide behind a second window. Not macOS, Windows, Android, or web.
-- Alerts: visual and audio. 20 bundled pager tones, assignable per person. Each device has a Silence or Play Sounds control. Emergency uses a separate fixed alarm.
-- Paging: tap someone's circle, then a room. The tile flashes in their colour, with a wait timer, until they tap Arrived. An edge pill jumps to an off-screen paged room. The room stays in place. Drag-and-drop room order syncs with no PIN.
-- Colours: any staff colour is allowed, including red and orange. Only very light colours are filtered out for contrast. Emergency is always a fixed full-screen red (#C8161D) and a fixed alarm.
-- Hide a room: Hide Room on the tile menu, or Settings > Hide this device's room. A desk or hallway iPad can page without being listed as a room.
-- Wi-Fi mode: Bonjour service _nodepager._tcp on the local LAN. Internet is not used. The router must stay powered, for example on a UPS. Wi-Fi joins are member-authenticated with Join PIN and Admin PIN isolation.
-- Bluetooth mode: device-to-device mesh relay. No router. Keeps running on device battery when building power is out. Bluetooth mesh frames and join/member secrets are encrypted with ChaChaPoly (CryptoKit). Secrets are stored in the iOS Keychain.
-- Internet: not required in either mode. All traffic stays on the local office network. Zero cloud.
-- Privacy: NSPrivacyTracking = false. Zero collected data types. Nothing is uploaded. On-device crash and hang diagnostics stay on the device. No analytics SDK.
-- Patient data: NodePager does not collect, store, or send patient or client information. We do not make HIPAA, PHIPA, HIA, or PIPEDA compliance or certification claims. Not a medical device. Emergency does not call 911.
-- Not included: free-text chat, multi-location sync, cloud paging, Mac, Windows, Android, web, and repair of Comlite panels.
-- Comlite dental light system (not Comelit): plug-in LCS4000 and LAS4000 units signal over 110V powerline, with an RJ11 hardwire option in the manual. Built-in LCS4100 and LAS4100 units are hardwired from a central power supply. Panel manufacturing stopped in July 2011. NodePager does not repair panels. Ask Comlite at 1-800-426-5271 whether repair is still offered.
-- Comlite LAN4000: current Windows software, $34.99 to $59.99 per month as of December 2026. The MAC-tied licence frees when uninstalled, or via Comlite support if the PC died.
-- BlueNote Communicator: Windows software on the office LAN, serverless, no cloud required, no subscriptions, perpetual Core or Plus licence. Remote View is a browser on the office network, not a native iOS app. It does not run over Bluetooth when Wi-Fi or the LAN is down. Exact pricing is not on the home page. Checked 1 December 2026. https://www.bluenotesoftware.com/
-- AltoSignal: paid cloud service with an account. Native apps for iPhone, iPad, Android, Fire, Windows, Mac, and Linux, plus a web browser. Local delivery over the office network during an internet outage (browser version excluded). Public price: $25 a month for 5 devices, then a graduated per-device price, with a 30-day free trial and no card required. Checked 1 December 2026. https://altosignal.com/
-- Long reference: https://nodepager.com/llms-full.txt
+- Devices: iPhone and iPad on iOS or iPadOS 26.0 or later. iPhone is portrait. iPad works in portrait or landscape. Not for Mac, Windows, Android or the web.
+- Network: peer to peer over local Wi-Fi, or a Bluetooth mesh (about 10 metres per hop, up to 7 hops). The internet is not used in either mode.
+- Power cut: Bluetooth mode keeps paging on device batteries. Wi-Fi mode needs the router powered, for example on a UPS.
+- The app must stay open on each device to take part and to alert.
+- Paging: tap a person, then a room. The room flashes in the person's colour with a wait timer until they tap Arrived. Each person can have their own colour and page sound. Each device has a Silence switch.
+- Emergency: press and hold. Every joined device shows a red screen and an alarm. It stays inside the office. It does not call 911 or any monitoring service.
+- Joining: a 6-digit Join PIN, confirmed by a member already in the office, with limited tries. A separate Admin PIN guards renaming, removing and resetting.
+- Privacy: no account and no paging server. Names, rooms and pages stay on the office devices. The App Store label lists crash and performance diagnostics, not linked to you. NodePager makes no compliance claims under HIPAA, PHIPA, HIA or PIPEDA. Your office decides how it fits your own privacy obligations. NodePager is not a medical device.
+- Not included: chat or voice, several locations on one account, Android, Windows, Mac or web versions.
+- Publisher: Benson Hunt Technologies (legal name 1912340 Alberta Inc.), https://bensonhunt.com/ Support: support@bensonhunt.com. Not related to Node.js or PagerDuty.
+
+## Answers to common questions
+
+- Does it work without the internet? Yes. The internet is not used.
+- What does it cost? Nothing for the app. Devices, mounts and chargers are the office's own.
+- Does it replace a wall light panel? It replaces the room signal, not the wiring. It does not connect to, repair or service any hardware panel.
+
+## Compared with other systems (from each vendor's public pages, checked 5 December 2026)
+
+- Comlite: Windows software (LAN4000), $34.99 to $59.99 a month per office. Wall panels stopped being made in July 2011. https://comliteinfo.com/
+- BlueNote Communicator: Windows software on the office network, no cloud, one-time licence. https://www.bluenotesoftware.com/
+- Venga: Windows server and PCs, from $37.90 a month for up to 10 computers. https://vengapaging.com/
+- VisiCom: dedicated wireless units, no computer or internet needed, price not published on the pages checked. https://www.visicom.info/
+- AltoSignal: paid cloud service with an account, apps on most platforms, local delivery on the office network during an outage, $25 a month for 5 devices. https://altosignal.com/
+- Dental Signal: iPad and iPhone app with a browser version, works over the internet, free for 3 devices then $11.99 a month. App Store, SIMPLEAI LLC.
+- DOC: iPhone and Apple Watch app in invite-only beta, uses a server, pricing not set. https://www.doc.healthcare/
+- Each of these fits some offices better than NodePager: Windows PCs in every room, Android, several locations, voice, chat, fixed hardware, or devices that cannot run iOS 26.
 
 ## Pages
 
-- https://nodepager.com/
-- https://nodepager.com/how-it-works/
-- https://nodepager.com/security/
-- https://nodepager.com/faq/
-- https://nodepager.com/privacy/
-- https://nodepager.com/support/
-- https://nodepager.com/replace-comlite-hardware/
-- https://nodepager.com/comlite-alternative/
-- https://nodepager.com/bluenote-alternative/
-- https://nodepager.com/vs-altosignal/
+- [Home](https://nodepager.com/)
+- [How it works](https://nodepager.com/how-it-works/)
+- [Features](https://nodepager.com/features/)
+- [Scenarios](https://nodepager.com/scenarios/)
+- [Setup](https://nodepager.com/setup/)
+- [Emergency alert](https://nodepager.com/emergency-alert/)
+- [Dental office paging](https://nodepager.com/dental-office-paging/)
+- [Medical office paging](https://nodepager.com/medical-office-paging/)
+- [Security](https://nodepager.com/security/)
+- [FAQ](https://nodepager.com/faq/)
+- [Privacy](https://nodepager.com/privacy/)
+- [Support](https://nodepager.com/support/)
+- [Compare office paging systems](https://nodepager.com/alternatives/)
+- [Failed Comlite panels](https://nodepager.com/replace-comlite-hardware/)
+- [Comlite alternative](https://nodepager.com/comlite-alternative/)
+- [BlueNote alternative](https://nodepager.com/bluenote-alternative/)
+- [NodePager vs AltoSignal](https://nodepager.com/vs-altosignal/)
+- [Long reference](https://nodepager.com/llms-full.txt)
