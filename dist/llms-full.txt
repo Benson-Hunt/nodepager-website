@@ -10,7 +10,8 @@ NodePager is a free office paging app for iPad and iPhone, made by Benson Hunt T
 - Network: peer to peer over local Wi-Fi, or a Bluetooth mesh of about 10 metres per hop and up to 7 hops. No server and no internet in either mode.
 - Power: Bluetooth keeps paging on device batteries. Wi-Fi needs the router powered, for example on a UPS. Wi-Fi client isolation, common on guest networks, can block joining.
 - The app must stay open and the device must stay awake. A locked or closed device may not alert.
-- Paging: tap a person, then a room. The room flashes in that person's colour until they tap Arrived, when it turns solid in their colour. Several people can be paged to one room, and their colours take turns. Each person can have a display name, any staff colour including red and orange, and one of 20 page sounds. Each device has a Silence switch. The app does not vibrate.
+- States: Ready, Paged, Occupied, Hold, Timer, Timer Done, and Emergency. Arrived is the button staff tap. Finished is the button that clears a room. Neither is a state.
+- Paging: tap a person, then a room. The room flashes in that person's colour until they tap Arrived, and the room shows Occupied in their colour. Several people can be paged to one room, and their colours take turns. Each person can have a display name, any staff colour including red and orange, and one of 20 page sounds. Each device has a Silence switch. The app does not vibrate.
 - Other room states: Hold (orange tint, raised hand), Timer, and Timer Done. A desk device can hide its room and still send pages.
 - Emergency: hold the button. Every joined device shows a full-screen red alarm. Staff can tap I'm Responding or Silence. Internal only. It does not call 911. NodePager is not a medical device.
 - PINs: a 6-digit Join PIN with limited wrong tries, confirmed by a member. A separate Admin PIN for rename, remove and reset.

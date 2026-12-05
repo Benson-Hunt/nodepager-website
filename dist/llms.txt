@@ -1,6 +1,6 @@
 # NodePager
 
-> NodePager is a free office paging app for iPad and iPhone. Each device is a room. Tap someone, then tap a room, and that room flashes in their colour on every device until they tap Arrived. Devices page each other directly over local Wi-Fi or Bluetooth. There is no server, no account and no internet needed. Made in Canada by Benson Hunt Technologies.
+> NodePager is a free office paging app for iPad and iPhone. Each device is a room. Tap someone, then tap a room, and that room flashes in their colour on every device until they tap Arrived. The solid state is Occupied. Devices page each other directly over local Wi-Fi or Bluetooth. There is no server, no account and no internet needed. Made in Canada by Benson Hunt Technologies.
 
 ## Key facts
 
@@ -10,7 +10,7 @@
 - Network: peer to peer over local Wi-Fi, or a Bluetooth mesh (about 10 metres per hop, up to 7 hops). The internet is not used in either mode.
 - Power cut: Bluetooth mode keeps paging on device batteries. Wi-Fi mode needs the router powered, for example on a UPS.
 - The app must stay open on each device to take part and to alert.
-- Paging: tap a person, then a room. The room flashes in the person's colour with a wait timer until they tap Arrived. Each person can have their own colour and page sound. Each device has a Silence switch.
+- Paging: tap a person, then a room. The room flashes in the person's colour with a wait timer until they tap Arrived. The solid state is Occupied. Each person can have their own colour and page sound. Each device has a Silence switch.
 - Emergency: press and hold. Every joined device shows a red screen and an alarm. It stays inside the office. It does not call 911 or any monitoring service.
 - Joining: a 6-digit Join PIN, confirmed by a member already in the office, with limited tries. A separate Admin PIN guards renaming, removing and resetting.
 - Privacy: no account and no paging server. Names, rooms and pages stay on the office devices. The App Store label lists crash and performance diagnostics, not linked to you. NodePager makes no compliance claims under HIPAA, PHIPA, HIA or PIPEDA. Your office decides how it fits your own privacy obligations. NodePager is not a medical device.

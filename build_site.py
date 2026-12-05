@@ -16,8 +16,8 @@ BH = "https://bensonhunt.com/"
 DEV = "https://apps.apple.com/ca/developer/benson-hunt-technologies/id6779004906"
 STAMP = "2026-12-05"
 
-# Tony may rename the solid room state. This is the only label.
-SOLID = "Arrived"
+# Solid room state. Arrived is only the button staff tap. Finished clears a room.
+SOLID = "Occupied"
 
 COMPLIANCE = (
     "NodePager makes no compliance claims under HIPAA, PHIPA, HIA or PIPEDA. "
@@ -155,9 +155,10 @@ def table(caption: str, headers: list[str], rows: list[list[str]]) -> str:
     )
 
 
-def img(name: str, alt: str, w: int, h: int) -> str:
+def img(name: str, alt: str, w: int, h: int, eager: bool = False) -> str:
+    extra = ' fetchpriority="high"' if eager else ' loading="lazy"'
     return (
-        f'<img src="/img/{name}" width="{w}" height="{h}" alt="{escape(alt)}" loading="lazy">'
+        f'<img src="/img/{name}" width="{w}" height="{h}" alt="{escape(alt)}"{extra}>'
     )
 
 
@@ -169,14 +170,47 @@ def icon(name: str) -> str:
     return f'<img class="icon" src="/img/{name}" width="160" height="160" alt="">'
 
 
-def slot(aria: str, phone: bool = False) -> str:
-    kind = "phone" if phone else "ipad"
+def shot(name: str, alt: str, eager: bool = False) -> str:
+    size = {
+        "ipad-board": (1200, 1448, "ipad"),
+        "ipad-paging": (1200, 1448, "ipad"),
+        "ipad-emergency": (1200, 1448, "ipad"),
+        "iphone-board": (800, 1739, "phone"),
+        "iphone-paging": (800, 1739, "phone"),
+        "iphone-emergency": (800, 1739, "phone"),
+    }[name]
+    w, h, kind = size
+    extra = ' fetchpriority="high"' if eager else ' loading="lazy"'
     return (
-        '<figure class="device-panel" data-skip-words>'
-        f'<div class="bezel {kind}">'
-        f'<div class="screen">{img("room-states.svg", aria, 1200, 400)}</div>'
-        "</div></figure>"
+        '<figure class="device-panel"><div class="bezel '
+        f'{kind}"><img src="/img/{name}.webp" width="{w}" height="{h}" '
+        f'alt="{escape(alt)}"{extra}></div></figure>'
     )
+
+
+def state_minis() -> str:
+    return (
+        '<p class="eyebrow label"><span class="mini" aria-hidden="true">'
+        '<i class="m-ready"></i><i class="m-paged"></i><i class="m-occ"></i><i class="m-em"></i>'
+        "</span>Ready, Paged, Occupied, Emergency</p>"
+    )
+
+
+def chips() -> str:
+    swatches = (
+        ("teal", "Teal"),
+        ("blue", "Blue"),
+        ("indigo", "Indigo"),
+        ("violet", "Violet"),
+        ("magenta", "Magenta"),
+        ("green", "Green"),
+        ("cyan", "Cyan"),
+        ("gray", "Gray"),
+    )
+    items = "".join(
+        f'<li><i class="{cls}"></i><span>{escape(name)}</span></li>' for cls, name in swatches
+    )
+    return f'<ul class="chips">{items}</ul>'
 
 
 def section(title: str, inner: str, anchor: str) -> str:
@@ -209,14 +243,19 @@ def crumbs(items: list[tuple[str, str]]) -> str:
     return "".join(parts)
 
 
-def hero(h1: str, lead: str, nxt: str, nxt_label: str, trail: str = "") -> str:
-    return (
-        '<section class="band hero"><div class="wrap">'
+def hero(h1: str, lead: str, nxt: str, nxt_label: str, trail: str = "", aside: str = "") -> str:
+    copy = (
         f"{trail}<h1>{escape(h1)}</h1>"
         f'<p class="lead">{escape(lead)}</p>'
         f'<div class="cta">{store_btn()}{a(nxt, nxt_label, "textlink")}</div>'
-        "</div></section>"
     )
+    if aside:
+        return (
+            '<section class="band hero"><div class="wrap hero-split">'
+            f'<div class="hero-copy">{copy}</div><div class="hero-aside">{aside}</div>'
+            "</div></section>"
+        )
+    return f'<section class="band hero"><div class="wrap">{copy}</div></section>'
 
 
 def end() -> str:
@@ -233,7 +272,7 @@ def legend() -> str:
         '<ul class="legend">'
         '<li><span class="tile idle"></span><b>Ready</b><span class="sub">Plain</span></li>'
         '<li><span class="tile paged"></span><b>Paged</b><span class="sub">Flashing</span></li>'
-        f'<li><span class="tile arrived"></span><b>{escape(SOLID)}</b><span class="sub">Solid</span></li>'
+        f'<li><span class="tile occupied"></span><b>{escape(SOLID)}</b><span class="sub">Solid</span></li>'
         f'<li><span class="tile hold">{HAND}</span><b>Hold</b><span class="sub">Orange tint</span></li>'
         "</ul>"
     )
@@ -249,18 +288,17 @@ def demo() -> str:
             f'<label class="pp {tone}" for="{pid}"><i>{initial}</i><span>{escape(name)}</span></label>'
         )
     tones = ["teal", "blue", "violet"]
-    checked_at = {1: 5, 2: 3, 3: 1, 4: 1}
-    low = escape(SOLID.lower())
+    checked_at = {1: 3, 2: 4, 3: 1, 4: 1}
     rooms = []
     for n in range(1, 5):
         aria = [
             f"Room {n} ready",
             f"Room {n} paged for Ann",
+            f"Room {n} {SOLID.lower()} by Ann",
             f"Room {n} paged for Raj",
+            f"Room {n} {SOLID.lower()} by Raj",
             f"Room {n} paged for Mei",
-            f"Room {n} {SOLID.lower()}, Ann",
-            f"Room {n} {SOLID.lower()}, Raj",
-            f"Room {n} {SOLID.lower()}, Mei",
+            f"Room {n} {SOLID.lower()} by Mei",
         ]
         inputs = []
         for i, label in enumerate(aria, start=1):
@@ -269,11 +307,11 @@ def demo() -> str:
                 f'<input type="radio" name="r{n}" id="r{n}-{i}" aria-label="{escape(label)}"{checked}>'
             )
         labels = []
-        for slot_i, radio in enumerate((2, 3, 4), start=1):
+        for slot_i, radio in enumerate((2, 4, 6), start=1):
             labels.append(
                 f'<label class="i{slot_i}" for="r{n}-{radio}"><b>Room {n}</b><span>Ready</span></label>'
             )
-        for tone, radio in zip(tones, (5, 6, 7)):
+        for tone, radio in zip(tones, (3, 5, 7)):
             labels.append(
                 f'<label class="c-{tone} is-paged" for="r{n}-{radio}">'
                 f"<b>Room {n}</b><span>Paged</span></label>"
@@ -295,10 +333,11 @@ def demo() -> str:
         f'<div class="people">{"".join(who)}</div></fieldset>'
         '<ol class="steps">'
         "<li><b>2</b>Tap a room. It flashes in that colour.</li>"
-        f"<li><b>3</b>Tap again for {low}. The tile stays solid.</li>"
-        "<li><b>4</b>Tap once more to clear it.</li>"
+        f"<li><b>3</b>Tap again. The tile shows {escape(SOLID)}.</li>"
+        "<li><b>4</b>Tap once more. Finished clears it.</li>"
         "</ol></div>"
         f'<fieldset class="rooms-set"><legend class="label">Rooms</legend><div class="board">{"".join(rooms)}</div></fieldset>'
+        "<p class=\"note\">Keyboard: Tab to a room, then the arrow keys. They step Ready, Paged, Occupied for Ann first, not the person you picked. Space and Enter do not move a room.</p>"
         "</div>"
     )
 
@@ -417,11 +456,13 @@ def header(active: str) -> str:
 <header class="site-header"><div class="wrap bar">
   <a class="brand" href="/"><img src="/img/icon-64.png" width="28" height="28" alt=""><span>NodePager</span></a>
   <nav class="nav-desk" aria-label="Primary">{links}</nav>
-  {store_btn("Get the app", small=True)}
-  <details class="menu">
-    <summary>Menu</summary>
-    <nav aria-label="Mobile">{links}</nav>
-  </details>
+  <div class="bar-end">
+    {store_btn("Get the app", small=True)}
+    <details class="menu">
+      <summary>Menu</summary>
+      <nav aria-label="Mobile">{links}</nav>
+    </details>
+  </div>
 </div></header>"""
 
 
@@ -610,7 +651,7 @@ DENTAL_FAQ = [
     (
         "hygienist",
         "Can a hygienist page a dentist without leaving the operatory?",
-        f"Yes. Tap the dentist's circle, then the room, and the room flashes on every device until they tap {SOLID}.",
+        "Yes. Tap the dentist's circle, then the room, and the room flashes on every device until they tap Arrived.",
     ),
     (
         "panel",
@@ -661,7 +702,7 @@ PAGE_FAQ = [
     (
         "what",
         "What is NodePager?",
-        f"A free app that turns the iPads and iPhones in an office into one paging board. Each device is a room. Tap someone, then a room, and it flashes in their colour on every device until they tap {SOLID}.",
+        "A free app that turns the iPads and iPhones in an office into one paging board. Each device is a room. Tap someone, then a room, and it flashes in their colour on every device until they tap Arrived.",
     ),
     (
         "cost",
@@ -840,7 +881,7 @@ SETUP_STEPS = [
     ),
     (
         "Send a test page",
-        f"Tap a person, then a room, and confirm the tile flashes on every device until {SOLID}.",
+        "Tap a person, then a room, and confirm the tile flashes on every device until they tap Arrived.",
     ),
 ]
 
@@ -848,7 +889,7 @@ SETUP_STEPS = [
 def home_body() -> str:
     lead = (
         "NodePager is a free office paging app for iPad and iPhone. Put a device in each room, "
-        f"tap someone, then tap a room, and that room flashes in their colour on every screen until they tap {SOLID}. "
+        "tap someone, then tap a room, and that room flashes in their colour on every screen until they tap Arrived. "
         "Devices connect over your Wi-Fi or Bluetooth, so there is no server, no account and no internet needed."
     )
     hero_block = f"""<section class="band hero"><div class="wrap hero-grid">
@@ -858,7 +899,7 @@ def home_body() -> str:
     <p class="lead">{escape(lead)}</p>
     <div class="cta">{store_btn()}{a("/how-it-works/", "How it works", "textlink")}</div>
   </div>
-  {slot("Four room tiles: plain, flashing, solid, and hold with an orange hand.")}
+  {shot("ipad-board", "NodePager board on iPad with six rooms and six staff, demo office.", eager=True)}
 </div>
 <div class="wrap">
   <p class="label block">Room states</p>
@@ -867,15 +908,16 @@ def home_body() -> str:
 </section>"""
     how = section(
         "How a page works",
-        f"<p>Pick a person, then tap a room. The tile flashes in their colour until you mark {escape(SOLID)}, then clears.</p>{demo()}"
+        "<p>Pick a person, then tap a room. The tile flashes in their colour until you tap Arrived.</p>"
+        f"{demo()}"
         "<p class=\"note\">A demo. Every device shows the same board.</p>",
         "how",
     )
     fails = section(
         "When the internet or power fails",
         f"""<div class="cards cols-2">
-  <article class="card">{img("internet-down.svg", "A cloud with a line through it, and devices below it still linked.", 800, 600)}<h3>Internet down</h3><p>Paging continues. The internet is not used.</p></article>
-  <article class="card">{img("power-cut.svg", "A grey router with the power mark off, and devices below it still linked.", 800, 600)}<h3>Power cut</h3><p>Bluetooth keeps paging on battery. Wi-Fi needs the router powered.</p></article>
+  <article class="card">{img("internet-down.svg", "A cloud with a line through it, and devices below it still linked.", 800, 460)}<h3>Internet down</h3><p>Paging continues. The internet is not used.</p></article>
+  <article class="card">{img("power-cut.svg", "A grey router with the power mark off, and devices below it still linked.", 800, 430)}<h3>Power cut</h3><p>Bluetooth keeps paging on battery. Wi-Fi needs the router powered.</p></article>
 </div>
 <p>{a("/how-it-works/", "How it works")}</p>""",
         "fails",
@@ -884,7 +926,7 @@ def home_body() -> str:
         "Emergency stays in the office",
         f"""<div class="emergency-panel">
   <div><div class="emark" aria-hidden="true"><i></i></div>
-  {img("emergency-local.svg", "Red room tiles inside a grey outline, with no line leaving the set.", 800, 600)}</div>
+  {img("emergency-local.svg", "Red room tiles inside a grey outline, with no line leaving the set.", 640, 500)}</div>
   <div>
     <p>Hold the button and every joined device shows a red screen and alarm. It stays in the office and does not call 911.</p>
     <p>{a("/emergency-alert/", "Emergency alert")}</p>
@@ -904,21 +946,21 @@ def home_body() -> str:
     free = section(
         "Free, with nothing to sign up for",
         """<div class="facts">
-  <div><span class="dot" aria-hidden="true"></span><strong>Free</strong><span>No subscription</span></div>
-  <div><span class="dot" aria-hidden="true"></span><strong>No account</strong><span>Nothing to sign up for</span></div>
-  <div><span class="dot" aria-hidden="true"></span><strong>No server</strong><span>Devices talk to each other</span></div>
-  <div><span class="dot" aria-hidden="true"></span><strong>No internet</strong><span>Wi-Fi or Bluetooth</span></div>
+  <div><strong>Free</strong><span>No subscription</span></div>
+  <div><strong>No account</strong><span>Nothing to sign up for</span></div>
+  <div><strong>No server</strong><span>Devices talk to each other</span></div>
+  <div><strong>No internet</strong><span>Wi-Fi or Bluetooth</span></div>
 </div>""",
         "free",
     )
     nxt = section(
         "Where to next",
-        f"""<div class="cards cols-3">
+        f"""<div class="cards fit">
   <a class="card" href="/dental-office-paging/">{icon("icon-tooth.svg")}<h3>Dental office</h3></a>
   <a class="card" href="/medical-office-paging/">{icon("icon-clinic.svg")}<h3>Medical office</h3></a>
-  <a class="card" href="/scenarios/"><h3>Scenarios</h3></a>
+  <a class="card" href="/scenarios/">{icon("icon-scenarios.svg")}<h3>Scenarios</h3></a>
   <a class="card" href="/setup/">{icon("icon-join.svg")}<h3>Setup</h3></a>
-  <a class="card" href="/alternatives/"><h3>Compare</h3></a>
+  <a class="card" href="/alternatives/">{icon("icon-compare.svg")}<h3>Compare</h3></a>
 </div>""",
         "next",
     )
@@ -950,6 +992,10 @@ def how_body() -> str:
         "/setup/",
         "Setup",
         trail,
+        aside=shot(
+            "iphone-paging",
+            "NodePager on iPhone while a staff member is being paged, demo office.",
+        ),
     )
     short = section(
         "The short version",
@@ -957,7 +1003,7 @@ def how_body() -> str:
             "page-steps.svg",
             "Four steps shown as shapes: a person, an empty room tile, a flashing teal tile, and a solid teal tile.",
             1600,
-            500,
+            320,
         )
         + faq_html(HOW_FAQ[:1])
         + f"<p>The app must stay open. {a('/setup/', 'Setup')} covers Auto-Lock.</p>",
@@ -966,8 +1012,8 @@ def how_body() -> str:
     modes = section(
         "Wi-Fi or Bluetooth",
         f"""<div class="cards cols-2">
-  <article class="card"><p class="label">Wi-Fi</p>{img("wifi-mode.svg", "Phones and tablets linked to a router in the centre.", 800, 600)}<p>Devices talk over the office network. The router must stay powered.</p></article>
-  <article class="card"><p class="label">Bluetooth</p>{img("bluetooth-mode.svg", "Phones and tablets linked in a chain, with no router.", 800, 600)}<p>Devices relay about 10 metres per hop, up to 7 hops. No router.</p></article>
+  <article class="card"><p class="label">Wi-Fi</p>{img("wifi-mode.svg", "Phones and tablets linked to a router in the centre.", 800, 480)}<p>Devices talk over the office network. The router must stay powered.</p></article>
+  <article class="card"><p class="label">Bluetooth</p>{img("bluetooth-mode.svg", "Phones and tablets linked in a chain, with no router.", 800, 200)}<p>Devices relay about 10 metres per hop, up to 7 hops. No router.</p></article>
 </div>
 {faq_html(HOW_FAQ[1:2])}""",
         "modes",
@@ -1031,17 +1077,27 @@ def features_body() -> str:
         "with a wait timer. You can give people their own sound, hold or time a room, hide a desk device from "
         "the board, and press and hold Emergency. It is free and runs on iPad and iPhone."
     )
-    head = hero("What NodePager does in a room", lead, "/how-it-works/", "How it works", trail)
+    head = hero(
+        "What NodePager does in a room",
+        lead,
+        "/how-it-works/",
+        "How it works",
+        trail,
+        aside=shot(
+            "ipad-paging",
+            "NodePager on iPad while paging a staff member, with the prompt to tap a room, demo office.",
+        ),
+    )
     people = section(
         "People, names and colours",
-        "<p>Any colour is allowed, including red and orange. A display name such as Dr. Anh works.</p>"
-        + slot("Four room tiles: plain, flashing, solid, and hold with an orange hand."),
+        "<p>Any colour is allowed, including red and orange. A display name such as Dr. Anh works. These are the eight default colours.</p>"
+        + chips(),
         "people",
     )
     rooms = section(
         "Rooms and what they show",
         "<p>Ready is a plain tile. Paged flashes. "
-        + f"{escape(SOLID)} is solid in that person's colour. Hold is an orange tint.</p>"
+        + f"{escape(SOLID)} is solid in that person's colour. Hold is an orange tint. Finished clears the room. Arrived is the button staff tap.</p>"
         + legend(),
         "rooms",
     )
@@ -1083,7 +1139,7 @@ def scenarios_body() -> str:
     trail = crumbs([("/", "Home"), ("/scenarios/", "Scenarios")])
     lead = (
         "These are illustrative examples, not customer stories. In each one someone taps a person and a room, "
-        f"the room flashes in that person's colour on every device, and the person taps {SOLID}. "
+        "the room flashes in that person's colour on every device, and the person taps Arrived. "
         "The six cover a busy room, a dropped internet line, a power cut, an Emergency, a quiet room and a new hire joining."
     )
     head = hero("Six moments NodePager is made for", lead, "/how-it-works/", "How it works", trail)
@@ -1091,19 +1147,24 @@ def scenarios_body() -> str:
         (
             "A busy room needs Ann",
             "busy",
-            "",
-            f"Someone in Room 3 taps Ann, then the room. Her colour flashes on every device until she taps {SOLID} and the tile goes solid.",
+            img(
+                "page-steps.svg",
+                "Four steps shown as shapes: a person, an empty room tile, a flashing teal tile, and a solid teal tile.",
+                1600,
+                320,
+            ),
+            "Someone in Room 3 taps Ann, then the room. Her colour flashes on every device until she taps Arrived and the room is Occupied.",
         ),
         (
             "The internet goes down at 9:10",
             "net",
-            img("internet-down.svg", "A crossed cloud above devices that stay linked.", 800, 600),
+            img("internet-down.svg", "A crossed cloud above devices that stay linked.", 800, 460),
             "The office line drops. Paging carries on, because the devices never used the internet.",
         ),
         (
             "The power goes out",
             "power",
-            img("power-cut.svg", "A grey router above devices that stay linked.", 800, 600),
+            img("power-cut.svg", "A grey router above devices that stay linked.", 800, 430),
             "In Bluetooth mode the devices keep paging on battery. Wi-Fi mode needs the router powered, for example on a UPS.",
         ),
         (
@@ -1121,13 +1182,19 @@ def scenarios_body() -> str:
         (
             "A new hire joins",
             "hire",
-            img("join-pin.svg", "A new device, six PIN dots, a check, and a member device.", 800, 500),
+            img("join-pin.svg", "A new device, six PIN dots, a check, and a member device.", 800, 220),
             "She enters the 6-digit Join PIN. A device already in the office confirms her.",
         ),
     ]
-    blocks = [head]
-    for title, anchor, visual, text in stories:
-        blocks.append(section(title, f'<div class="card">{visual}<p>{escape(text)}</p></div>', anchor))
+    cards = []
+    for title, _anchor, visual, text in stories:
+        cards.append(f'<article class="card"><h2>{escape(title)}</h2>{visual}<p>{escape(text)}</p></article>')
+    blocks = [
+        head,
+        '<section class="band"><div class="wrap"><div class="cards cols-2">'
+        + "".join(cards)
+        + "</div></div></section>",
+    ]
     blocks.append(
         section(
             "Try it in your office",
@@ -1146,12 +1213,18 @@ def setup_body() -> str:
         "create the office and choose Wi-Fi or Bluetooth. Name the device and add people, then join the other "
         "devices with the Join PIN and have a member confirm each one. Keep the app open on every device."
     )
-    head = hero("Set up NodePager in four steps", lead, "/how-it-works/", "How it works", trail)
+    head = hero(
+        "Set up NodePager in four steps",
+        lead,
+        "/how-it-works/",
+        "How it works",
+        trail,
+        aside=shot("iphone-board", "NodePager board on iPhone with rooms and staff, demo office."),
+    )
     before = section(
         "Before you start",
         "<p>iPhone is portrait. iPad works in portrait or landscape. You need one device per room, on iOS or iPadOS 26 or later. The office supplies the devices.</p>"
-        + faq_html(SETUP_FAQ[:1])
-        + slot("Four room tiles: plain, flashing, solid, and hold with an orange hand."),
+        + faq_html(SETUP_FAQ[:1]),
         "before",
     )
     steps = []
@@ -1169,14 +1242,14 @@ def setup_body() -> str:
                 "join-pin.svg",
                 "A new device, six dots for a PIN, a check, and a device already in the office.",
                 800,
-                500,
+                220,
             )
-        if anchor == "step1":
+        if anchor == "step4":
             extra = fig(
                 "page-steps.svg",
                 "Four steps shown as shapes: a person, an empty room tile, a flashing teal tile, and a solid teal tile.",
                 1600,
-                500,
+                320,
             )
         steps.append(section(title, extra + f"<p>{escape(text)}</p>", anchor))
     awake = section(
@@ -1201,14 +1274,22 @@ def emergency_body() -> str:
         "It reaches the devices in your office only. It does not call 911, contact a monitoring service or alert anyone outside, "
         "and the app must be open on a device for that device to alert."
     )
-    head = hero("An emergency alert that stays inside your office", lead, "/setup/", "Setup", trail)
+    head = hero(
+        "An emergency alert that stays inside your office",
+        lead,
+        "/setup/",
+        "Setup",
+        trail,
+        aside=shot(
+            "ipad-emergency",
+            "NodePager emergency alert on iPad, a red screen in the demo office.",
+        ),
+    )
     happens = section(
         "What happens when someone holds Emergency",
-        fig(
-            "emergency-local.svg",
-            "Red room tiles inside a grey outline, with no line leaving the set.",
-            800,
-            600,
+        shot(
+            "iphone-emergency",
+            "NodePager emergency alert on iPhone, a red screen that says you sent this alert, demo office.",
         )
         + "<p>Hold the button for a full-screen red alarm on every joined device. The alarm is separate from page sounds.</p>"
         + faq_html(EMERG_FAQ[:1]),
@@ -1251,11 +1332,14 @@ def dental_body() -> str:
         "/setup/",
         "Setup",
         trail,
+        aside=shot(
+            "ipad-board",
+            "NodePager board on iPad with six rooms and six staff, demo office.",
+        ),
     )
     day = section(
         "A day in the operatory",
-        f"<p>A hygienist taps the dentist, then the room. The tile flashes in the dentist's colour on every device until they tap {escape(SOLID)}.</p>"
-        + slot("Four room tiles: plain, flashing, solid, and hold with an orange hand.")
+        "<p>A hygienist taps the dentist, then the room. The tile flashes in the dentist's colour on every device until they tap Arrived.</p>"
         + faq_html(DENTAL_FAQ[1:2]),
         "day",
     )
@@ -1293,7 +1377,7 @@ def medical_body() -> str:
     trail = crumbs([("/", "Home"), ("/medical-office-paging/", "Medical office paging")])
     lead = (
         f"NodePager lets clinic staff page each other from any iPad or iPhone. Tap a person and an exam room, "
-        f"and that room flashes in their colour on every device until they tap {SOLID}. It is free, works over "
+        "and that room flashes in their colour on every device until they tap Arrived. It is free, works over "
         "Wi-Fi or Bluetooth, and needs no server, account or internet."
     )
     head = hero(
@@ -1302,11 +1386,11 @@ def medical_body() -> str:
         "/setup/",
         "Setup",
         trail,
+        aside=shot("iphone-board", "NodePager board on iPhone with rooms and staff, demo office."),
     )
     desk = section(
         "Front desk to exam room",
-        f"<p>Tap a person, then the exam room. The tile flashes until they tap {escape(SOLID)}. Hide the desk device if it should not be a room.</p>"
-        + slot("Four room tiles: plain, flashing, solid, and hold with an orange hand."),
+        "<p>Tap a person, then the exam room. The tile flashes until they tap Arrived. Hide the desk device if it should not be a room.</p>",
         "desk",
     )
     colours = section(

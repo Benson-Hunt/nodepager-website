@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
-<rect width="800" height="500" fill="#F2F2F7"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="220" viewBox="0 150 800 220">
+
 <g transform="translate(165 250) rotate(0)"><rect x="-43" y="-58" width="86" height="116" rx="16.34" fill="#FFFFFF" stroke="#D1D1D6" stroke-width="2"/><rect x="-35" y="-50" width="70" height="100" rx="10.34" fill="#E5E5EA" /></g><g transform="translate(635 250) rotate(0)"><rect x="-43" y="-58" width="86" height="116" rx="16.34" fill="#FFFFFF" stroke="#D1D1D6" stroke-width="2"/><rect x="-35" y="-50" width="70" height="100" rx="10.34" fill="#0F766E" /></g><circle cx="290" cy="208" r="11" fill="#2159D9"/><circle cx="334" cy="208" r="11" fill="#2159D9"/><circle cx="378" cy="208" r="11" fill="#2159D9"/><circle cx="422" cy="208" r="11" fill="#2159D9"/><circle cx="466" cy="208" r="11" fill="#2159D9"/><circle cx="510" cy="208" r="11" fill="#2159D9"/><circle cx="400" cy="292" r="34" fill="#0F766E"/><path d="M384 292 L396 304 L418 280" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

@@ -24,7 +24,7 @@ def security_body() -> str:
         "Joining needs a 6-digit Join PIN that a member confirms, with limited tries, and a separate Admin PIN "
         "guards changes. The App Store label lists crash and performance diagnostics, not linked to you."
     )
-    head = s.hero("What stays in your office", lead, "/privacy/", "Privacy policy", trail)
+    head = s.hero("What stays in your office", lead, "/privacy/", "Privacy policy", trail, aside=s.state_minis())
     local = s.section(
         "Local only",
         "<p>There is no server and no account. Bluetooth frames and join secrets are encrypted with ChaChaPoly. Keys stay in the iOS Keychain. Local Wi-Fi is member-authenticated.</p>",
@@ -62,7 +62,7 @@ def faq_body() -> str:
         "then a room, and it flashes on every device. These answers cover price, devices, the internet, power cuts, "
         "sound, Emergency, PINs and privacy, each in a few plain sentences."
     )
-    head = s.hero("NodePager questions, answered", lead, "/setup/", "Setup", trail)
+    head = s.hero("NodePager questions, answered", lead, "/setup/", "Setup", trail, aside=s.state_minis())
     groups = [
         ("Basics", "basics", s.PAGE_FAQ[0:3]),
         ("Internet, Wi-Fi and power", "net", s.PAGE_FAQ[3:6]),
@@ -175,7 +175,7 @@ def alternatives_body() -> str:
         "apps on iPads. This page compares Comlite, BlueNote, Venga, VisiCom, AltoSignal, Dental Signal, DOC and "
         "NodePager using what each one publishes, dated 5 December 2026, and says where each fits better."
     )
-    head = s.hero("Office paging systems compared", lead, "/comlite-alternative/", "Comlite alternative", trail)
+    head = s.hero("Office paging systems compared", lead, "/comlite-alternative/", "Comlite alternative", trail, aside=s.state_minis())
     kinds = s.section(
         "Four kinds of system",
         s.faq_html(s.ALT_FAQ[:1]),
@@ -268,7 +268,10 @@ def hardware_body() -> str:
     instead = s.section(
         "Paging without rewiring",
         f"<p>An iPad or iPhone becomes the room signal. The app is free. Devices page over Wi-Fi or Bluetooth. Nothing connects to the old panel. {s.a('/how-it-works/', 'How it works')} and {s.a('/setup/', 'setup')}.</p>"
-        + s.slot("Four room tiles: plain, flashing, solid, and hold with an orange hand."),
+        + s.shot(
+            "ipad-paging",
+            "NodePager on iPad while paging a staff member, with the prompt to tap a room, demo office.",
+        ),
         "instead",
     )
     better = s.section(
@@ -524,7 +527,7 @@ def llms_txt() -> str:
     lines = "\n".join(f"- [{name}]({url})" for name, url in pages)
     return f"""# NodePager
 
-> NodePager is a free office paging app for iPad and iPhone. Each device is a room. Tap someone, then tap a room, and that room flashes in their colour on every device until they tap {SOLID}. Devices page each other directly over local Wi-Fi or Bluetooth. There is no server, no account and no internet needed. Made in Canada by Benson Hunt Technologies.
+> NodePager is a free office paging app for iPad and iPhone. Each device is a room. Tap someone, then tap a room, and that room flashes in their colour on every device until they tap Arrived. The solid state is Occupied. Devices page each other directly over local Wi-Fi or Bluetooth. There is no server, no account and no internet needed. Made in Canada by Benson Hunt Technologies.
 
 ## Key facts
 
@@ -534,7 +537,7 @@ def llms_txt() -> str:
 - Network: peer to peer over local Wi-Fi, or a Bluetooth mesh (about 10 metres per hop, up to 7 hops). The internet is not used in either mode.
 - Power cut: Bluetooth mode keeps paging on device batteries. Wi-Fi mode needs the router powered, for example on a UPS.
 - The app must stay open on each device to take part and to alert.
-- Paging: tap a person, then a room. The room flashes in the person's colour with a wait timer until they tap {SOLID}. Each person can have their own colour and page sound. Each device has a Silence switch.
+- Paging: tap a person, then a room. The room flashes in the person's colour with a wait timer until they tap Arrived. The solid state is Occupied. Each person can have their own colour and page sound. Each device has a Silence switch.
 - Emergency: press and hold. Every joined device shows a red screen and an alarm. It stays inside the office. It does not call 911 or any monitoring service.
 - Joining: a 6-digit Join PIN, confirmed by a member already in the office, with limited tries. A separate Admin PIN guards renaming, removing and resetting.
 - Privacy: no account and no paging server. Names, rooms and pages stay on the office devices. The App Store label lists crash and performance diagnostics, not linked to you. {COMPLIANCE} NodePager is not a medical device.
@@ -580,7 +583,8 @@ NodePager is a free office paging app for iPad and iPhone, made by Benson Hunt T
 - Network: peer to peer over local Wi-Fi, or a Bluetooth mesh of about 10 metres per hop and up to 7 hops. No server and no internet in either mode.
 - Power: Bluetooth keeps paging on device batteries. Wi-Fi needs the router powered, for example on a UPS. Wi-Fi client isolation, common on guest networks, can block joining.
 - The app must stay open and the device must stay awake. A locked or closed device may not alert.
-- Paging: tap a person, then a room. The room flashes in that person's colour until they tap {SOLID}, when it turns solid in their colour. Several people can be paged to one room, and their colours take turns. Each person can have a display name, any staff colour including red and orange, and one of 20 page sounds. Each device has a Silence switch. The app does not vibrate.
+- States: Ready, Paged, Occupied, Hold, Timer, Timer Done, and Emergency. Arrived is the button staff tap. Finished is the button that clears a room. Neither is a state.
+- Paging: tap a person, then a room. The room flashes in that person's colour until they tap Arrived, and the room shows Occupied in their colour. Several people can be paged to one room, and their colours take turns. Each person can have a display name, any staff colour including red and orange, and one of 20 page sounds. Each device has a Silence switch. The app does not vibrate.
 - Other room states: Hold (orange tint, raised hand), Timer, and Timer Done. A desk device can hide its room and still send pages.
 - Emergency: hold the button. Every joined device shows a full-screen red alarm. Staff can tap I'm Responding or Silence. Internal only. It does not call 911. NodePager is not a medical device.
 - PINs: a 6-digit Join PIN with limited wrong tries, confirmed by a member. A separate Admin PIN for rename, remove and reset.
@@ -659,35 +663,14 @@ def prepare_assets() -> None:
     img.mkdir(parents=True, exist_ok=True)
     (DIST / "css").mkdir(parents=True, exist_ok=True)
     shutil.copy(ROOT / "site.css", DIST / "css" / "site.css")
+    for src in (ROOT / "assets" / "img").glob("*.svg"):
+        shutil.copy(src, img / src.name)
+    for src in (ROOT / "assets" / "screens").glob("*.webp"):
+        shutil.copy(src, img / src.name)
     folder = s.uploads()
-    mapping = {
-        "room-states-strip_9200.svg": "room-states.svg",
-        "page-steps_999f.svg": "page-steps.svg",
-        "wifi-mode_4dff.svg": "wifi-mode.svg",
-        "bluetooth-mode_352f.svg": "bluetooth-mode.svg",
-        "power-cut_de0e.svg": "power-cut.svg",
-        "internet-down_307d.svg": "internet-down.svg",
-        "emergency-local_2556.svg": "emergency-local.svg",
-        "join-pin_31de.svg": "join-pin.svg",
-        "icon-tooth_6b5c.svg": "icon-tooth.svg",
-        "icon-clinic_7cef.svg": "icon-clinic.svg",
-        "icon-power-off_1f94.svg": "icon-power-off.svg",
-        "icon-emergency_8ac7.svg": "icon-emergency.svg",
-        "icon-mute_c63d.svg": "icon-mute.svg",
-        "icon-join_5988.svg": "icon-join.svg",
-    }
-    for src, dest in mapping.items():
-        shutil.copy(folder / src, img / dest)
-    shutil.copy(folder / "social-card-with-icon_4673.png", img / "og.png")
-    for name in (
-        "screen-paged.jpg",
-        "screen-paged.webp",
-        "screen-emergency.jpg",
-        "screen-emergency.webp",
-    ):
-        path = img / name
-        if path.exists():
-            path.unlink()
+    og = folder / "social-card-with-icon_4673.png"
+    if og.is_file():
+        shutil.copy(og, img / "og.png")
 
 
 def write_meta() -> None:
