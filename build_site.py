@@ -477,7 +477,9 @@ def header(active: str) -> str:
   <div class="bar-end">
     {store_btn("Get the app", small=True)}
     <details class="menu">
-      <summary>Menu</summary>
+      <summary>
+        <span class="menu-face"><span class="menu-open">Menu</span><span class="menu-shut">Close</span></span>
+      </summary>
       <nav aria-label="Mobile">{links}</nav>
     </details>
   </div>
