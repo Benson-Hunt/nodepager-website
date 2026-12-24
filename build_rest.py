@@ -25,7 +25,14 @@ def security_body() -> str:
         "Joining needs a 6-digit Join PIN that a member confirms, with limited tries, and a separate Admin PIN "
         "guards changes. The App Store label lists crash and performance diagnostics, not linked to you."
     )
-    head = s.hero("What stays in your office", lead, "/privacy/", "Privacy policy", s.crumbs([("/", "Home"), ("/security/", "Security")], minis=True))
+    head = s.hero(
+        "What stays in your office",
+        lead,
+        "/privacy/",
+        "Privacy policy",
+        s.crumbs([("/", "Home"), ("/security/", "Security")], minis=True),
+        aside=s.board_aside(),
+    )
     local = s.section(
         "Local only",
         "<p>There is no server and no account. Bluetooth frames and join secrets are encrypted with ChaChaPoly. Keys stay in the iOS Keychain. Local Wi-Fi is member-authenticated.</p>",
@@ -68,6 +75,7 @@ def faq_body() -> str:
         "/setup/",
         "Setup",
         s.crumbs([("/", "Home"), ("/faq/", "FAQ")], minis=True),
+        aside=s.board_aside(),
     )
     groups = [
         ("Basics", "basics", s.PAGE_FAQ[0:3]),
@@ -96,7 +104,7 @@ def privacy_body() -> str:
         "in your office. The App Store label lists crash and performance diagnostics, not linked to you, and iOS "
         "Location permission is used only to read the Wi-Fi name. Benson Hunt Technologies publishes this policy."
     )
-    head = s.hero("Privacy policy", lead, "/security/", "Security", trail)
+    head = s.hero("Privacy policy", lead, "/security/", "Security", trail, aside=s.board_aside())
     who = s.section(
         "Who we are",
         f"<p>Benson Hunt Technologies. Support: {s.a('mailto:support@bensonhunt.com', 'support@bensonhunt.com')}. Company site: {s.a(BH, 'bensonhunt.com')}.</p>"
@@ -150,7 +158,7 @@ def support_body() -> str:
         "rooms or PINs. Most questions are answered on the setup page. Please do not send patient or client information. "
         "Tell us your device, iOS version and whether the office uses Wi-Fi or Bluetooth."
     )
-    head = s.hero("Support", lead, "/setup/", "Setup", trail)
+    head = s.hero("Support", lead, "/setup/", "Setup", trail, aside=s.board_aside())
     start = s.section(
         "Getting started",
         f"<p>Install NodePager from the App Store on an iPhone or iPad with iOS or iPadOS 26 or later. Then follow {s.a('/setup/', 'setup')}. iPhone is portrait. iPad works in portrait or landscape.</p>",
@@ -186,6 +194,7 @@ def alternatives_body() -> str:
         "/dental-office-paging-cost/",
         "What a paging system costs",
         s.crumbs([("/", "Home"), ("/alternatives/", "Compare")], minis=True),
+        aside=s.board_aside(),
     )
     kinds = s.section(
         "Four kinds of system",
@@ -211,6 +220,7 @@ def alternatives_body() -> str:
                 ["Status Light Systems", "Door tablets and lights", "Check with vendor", "$7,500 a room"],
                 ["DOC", "iPhone beta", "Uses a server", "Not set"],
             ],
+            kind="alt",
         )
         + s.faq_html(s.ALT_FAQ[1:2]),
         "table",
@@ -259,6 +269,7 @@ def hardware_body() -> str:
         "/comlite-alternative/",
         "Comlite software",
         trail,
+        aside=s.board_aside(),
     )
     wall = s.section(
         "What was on the wall",
@@ -319,6 +330,7 @@ def comlite_body() -> str:
         "/replace-comlite-hardware/",
         "Failed panels",
         trail,
+        aside=s.board_aside(),
     )
     side = s.section(
         "Side by side, 5 December 2026",
@@ -379,6 +391,7 @@ def bluenote_body() -> str:
         "/alternatives/",
         "All systems",
         trail,
+        aside=s.board_aside(),
     )
     side = s.section(
         "Side by side",
@@ -426,7 +439,14 @@ def alto_body() -> str:
         "network during an outage. NodePager is free, has no cloud or account, and runs only on iPad and iPhone. "
         "AltoSignal fits better if you need Android, Windows, several locations, chat or a watch app."
     )
-    head = s.hero("NodePager vs AltoSignal: no cloud, no account", lead, "/alternatives/", "All systems", trail)
+    head = s.hero(
+        "NodePager vs AltoSignal: no cloud, no account",
+        lead,
+        "/alternatives/",
+        "All systems",
+        trail,
+        aside=s.board_aside(),
+    )
     side = s.section(
         "Side by side",
         s.table(
@@ -616,6 +636,7 @@ def venga_body() -> str:
         "/alternatives/",
         "All systems",
         trail,
+        aside=s.board_aside(),
     )
     side = s.section(
         "Side by side",
@@ -669,6 +690,7 @@ def dental_signal_body() -> str:
         "/alternatives/",
         "All systems",
         trail,
+        aside=s.board_aside(),
     )
     side = s.section(
         "Side by side",
@@ -819,6 +841,14 @@ def cost_body() -> str:
         "/dental-office-paging/",
         "Dental office paging",
         trail,
+        aside=(
+            '<div class="panel cost-facts">'
+            '<p class="label">Free</p>'
+            '<p class="label">No account</p>'
+            '<p class="label">No server</p>'
+            '<p class="label">No internet</p>'
+            "</div>"
+        ),
     )
     table = s.section(
         "Published prices over 1 and 3 years",
@@ -840,6 +870,8 @@ def cost_body() -> str:
                 ["Status Light, purchase", "$7,500 a room", "$7,500", "$7,500"],
                 ["Status Light, monthly", "$499 a room plus $149 a month", "$2,287", "$5,863"],
             ],
+            kind="cost",
+            num_cols=(2, 3),
         )
         + "<p>Dental Signal is free for up to 3 devices. Pro adds $0.50 a month per extra device and needs the internet. AltoSignal is $25 a month for the first 5 screens, then $4 a month for screens 6 to 10. Comlite also lists $34.99 a month for up to 6 computers or tablets, and $59.99 a month for 16 or more. A one-time Comlite licence is quote-only. BlueNote has no monthly fee. Upgrades start at $499. VisitPing lists $99 a month for the first 25 offices and needs an Open Dental server. The Status Light monthly row is $499 plus $149 times 12 or 36. That plan also lists $100 installation per room, which is not in the worked total.</p>"
         + "<p>VisiCom, KelKom and Expeditor keep system pricing quote-only. KelKom lists replacement parts at $30 a button and $99 per 25-pack of bulbs. MMCall is a one-time hardware buy, so the 1-year and 3-year software totals do not apply. Worked totals use the published monthly rate times 12 or 36. They leave out tax, hardware the office already owns, and quote-only installs.</p>",
@@ -873,6 +905,12 @@ def flags_body() -> str:
         "/medical-office-paging/",
         "Medical office paging",
         trail,
+        aside=s.fig(
+            "room-states.svg",
+            "Four room tiles: Ready plain, Paged flashing, Occupied solid, and Hold with a raised hand.",
+            1120,
+            320,
+        ),
     )
     what = s.section(
         "What door flags do",
@@ -917,6 +955,7 @@ def visicom_body() -> str:
         "/alternatives/",
         "All systems",
         trail,
+        aside=s.board_aside(),
     )
     side = s.section(
         "Side by side",

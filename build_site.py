@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import re
 import shutil
 from html import escape
 from pathlib import Path
@@ -148,16 +149,31 @@ def cell(value: str) -> str:
     return escape(value)
 
 
-def table(caption: str, headers: list[str], rows: list[list[str]]) -> str:
-    head = "".join(f'<th scope="col">{escape(h)}</th>' for h in headers)
+def table(
+    caption: str,
+    headers: list[str],
+    rows: list[list[str]],
+    kind: str = "",
+    num_cols: tuple[int, ...] = (),
+) -> str:
+    def num_attr(index: int) -> str:
+        return ' class="num"' if index in num_cols else ""
+
+    head = "".join(
+        f'<th scope="col"{num_attr(i)}>{escape(h)}</th>' for i, h in enumerate(headers)
+    )
     body: list[str] = []
     for row in rows:
+        row_cls = ' class="is-us"' if row[0] == "NodePager" else ""
         cells = [f'<th scope="row">{escape(row[0])}</th>']
-        for header, value in zip(headers[1:], row[1:]):
-            cells.append(f'<td data-col="{escape(header)}">{cell(value)}</td>')
-        body.append("<tr>" + "".join(cells) + "</tr>")
+        for i, (header, value) in enumerate(zip(headers[1:], row[1:]), start=1):
+            cells.append(
+                f'<td data-col="{escape(header)}"{num_attr(i)}>{cell(value)}</td>'
+            )
+        body.append(f"<tr{row_cls}>" + "".join(cells) + "</tr>")
+    klass = "cmp" + (f" {kind}" if kind else "")
     return (
-        '<div class="table-wrap"><table class="cmp">'
+        f'<div class="table-wrap"><table class="{klass}">'
         f"<caption>{escape(caption)}</caption>"
         f"<thead><tr>{head}</tr></thead><tbody>{''.join(body)}</tbody></table></div>"
     )
@@ -181,6 +197,14 @@ def fig(name: str, alt: str, w: int, h: int) -> str:
 
 def icon(name: str) -> str:
     return f'<img class="icon" src="/img/{name}" width="160" height="160" alt="">'
+
+
+def board_aside() -> str:
+    return shot(
+        "ipad-board",
+        "NodePager board on iPad with six rooms and six staff, demo office.",
+        fold=True,
+    )
 
 
 def shot(name: str, alt: str, eager: bool = False, fold: bool = False) -> str:
@@ -235,8 +259,29 @@ def chips() -> str:
 
 
 def section(title: str, inner: str, anchor: str) -> str:
+    blob = f"{title} {re.sub(r'<[^>]+>', ' ', inner)}"
+    words = len(re.sub(r"\s+", " ", blob).split())
+    media = any(
+        token in inner
+        for token in (
+            "<table",
+            "<figure",
+            'class="cards',
+            'class="legend',
+            'class="demo',
+            'class="chips',
+            "device-panel",
+            'class="pair',
+            'class="facts',
+            'class="split-2',
+            "state-row",
+            "emergency-panel",
+            'class="rows',
+        )
+    )
+    tight = " tight" if (not media and words < 60) else ""
     return (
-        f'<section class="band" aria-labelledby="{anchor}"><div class="wrap">'
+        f'<section class="band{tight}" aria-labelledby="{anchor}"><div class="wrap">'
         f'<div class="sec-head"><h2 id="{anchor}">{escape(title)}</h2></div>'
         f"{inner}</div></section>"
     )
@@ -246,8 +291,8 @@ def faq_html(items: list[tuple[str, str, str]]) -> str:
     blocks = []
     for fid, question, answer in items:
         blocks.append(
-            '<details class="fold" open>'
-            f'<summary><h3 id="{escape(fid)}">{escape(question)}</h3></summary>'
+            f'<details class="fold" id="{escape(fid)}" open>'
+            f"<summary><h3>{escape(question)}</h3></summary>"
             f'<div class="fold-body"><p>{rich(answer)}</p></div></details>'
         )
     return "\n".join(blocks)
@@ -674,22 +719,22 @@ DENTAL_FAQ = [
     (
         "need",
         "What does a dental office need to run NodePager?",
-        "One iPad or iPhone per room, plus one at the front desk if you like, each on iOS or iPadOS 26 or later. The app is free.",
+        "Plan on one device in each operatory, running iOS or iPadOS 26 or later. A front desk iPad or iPhone is optional.",
     ),
     (
         "hygienist",
         "Can a hygienist page a dentist without leaving the operatory?",
-        "Yes. Tap the dentist's circle, then the room, and the room flashes on every device until they tap Arrived.",
+        "Yes. Choose the dentist on that operatory device. The flash stays in the dentist's colour until Arrived.",
     ),
     (
         "panel",
         "Does it replace a wall light panel?",
-        "It replaces the room signal, not the wiring. NodePager does not connect to or repair old panels. See the page on failed Comlite panels.",
+        "Yes for the visual room signal. Leave the old panel in place. NodePager does not connect to, repair, or service wall hardware. See Failed Comlite panels.",
     ),
     (
         "device",
         "Is NodePager a medical device?",
-        "No. It is a staff paging app and is not a medical device.",
+        "No. Staff use it to call a person to a room. It is paging software for iPad and iPhone.",
     ),
     (
         "what-paging",
@@ -1035,7 +1080,7 @@ def home_body() -> str:
   <li><a href="/faq/#cost">How much does it cost?</a></li>
   <li><a href="/faq/#devices">Which devices does it need?</a></li>
   <li><a href="/faq/#internet">Does it need the internet?</a></li>
-  <li><a href="/faq/#cost">Where do I get it?</a></li>
+  <li><a href="https://apps.apple.com/ca/app/nodepager/id6759883083" rel="noopener noreferrer">Where do I get it?</a></li>
 </ul>""",
         "questions",
     )
@@ -1207,7 +1252,14 @@ def scenarios_body() -> str:
         "the room flashes in that person's colour on every device, and the person taps Arrived. "
         "The six cover a busy room, a dropped internet line, a power cut, an Emergency, a quiet room and a new hire joining."
     )
-    head = hero("Six moments NodePager is made for", lead, "/how-it-works/", "How it works", trail)
+    head = hero(
+        "Six moments NodePager is made for",
+        lead,
+        "/how-it-works/",
+        "How it works",
+        trail,
+        aside=board_aside(),
+    )
     stories = [
         (
             "A busy room needs Ann",
