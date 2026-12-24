@@ -176,35 +176,39 @@ def support_body() -> str:
 
 def alternatives_body() -> str:
     lead = (
-        "Office paging systems come in four kinds: wall light panels, software on Windows PCs, cloud apps, and local "
-        "apps on iPads. This page compares Comlite, BlueNote, Venga, VisiCom, AltoSignal, Dental Signal, DOC and "
-        "NodePager using what each one publishes, dated 5 December 2026, and says where each fits better."
+        "Office paging comes as wall mount units, light boxes, Windows PC pop-ups, cloud apps, and local iPad boards. "
+        "This page compares published prices for NodePager and other systems, dated 23 December 2026, and says where "
+        "each one fits a busy office better."
     )
     head = s.hero(
         "Office paging systems compared",
         lead,
-        "/comlite-alternative/",
-        "Comlite alternative",
+        "/dental-office-paging-cost/",
+        "What a paging system costs",
         s.crumbs([("/", "Home"), ("/alternatives/", "Compare")], minis=True),
     )
     kinds = s.section(
         "Four kinds of system",
-        s.faq_html(s.ALT_FAQ[:1]),
+        "<p>Buyers usually choose among wall mount units or light boxes, software that pops up on Windows PCs during charting, cloud apps, and a local board on iPads. Radios and earpieces are a fifth path when staff walk the whole office.</p>"
+        + s.faq_html(s.ALT_FAQ[:1]),
         "kinds",
     )
     grid = s.section(
         "The comparison table",
         s.table(
-            "5 December 2026",
+            "23 December 2026",
             ["Product", "Platform", "Internet", "Price"],
             [
                 ["NodePager", "iPad and iPhone", "Not used", "Free"],
                 ["Comlite LAN4000", "Windows", "Check with Comlite", "$34.99 to $59.99 a month"],
-                ["BlueNote", "Windows", "Not required", "One-time licence"],
+                ["BlueNote", "Windows", "Not required", "$835 or $995 one-time"],
                 ["Venga", "Windows server", "Check with Venga", "From $37.90 a month"],
-                ["VisiCom", "Wall units", "Not required", "Not listed"],
+                ["VisiCom", "Wall mount units", "Not required", "Quote only"],
                 ["AltoSignal", "Most platforms", "Local delivery in an outage", "$25 a month for 5"],
                 ["Dental Signal", "iPad and browser", "Over the internet", "Free for 3, then $11.99"],
+                ["VisitPing", "Open Dental server", "Office server", "$149 a month"],
+                ["MMCall", "Call buttons and watches", "Board on the office PC", "$490 plus buttons"],
+                ["Status Light Systems", "Door tablets and lights", "Check with vendor", "$7,500 a room"],
                 ["DOC", "iPhone beta", "Uses a server", "Not set"],
             ],
         )
@@ -219,21 +223,24 @@ def alternatives_body() -> str:
         f"<li>{s.a('/vs-altosignal/', 'AltoSignal, for Android and several locations')}</li>"
         f"<li>{s.a('/replace-comlite-hardware/', 'Failed Comlite panels')}</li>"
         f"<li>{s.a('/venga-alternative/', 'Venga, for spoken pages and phone texting')}</li>"
-        f"<li>{s.a('https://www.visicom.info/', 'VisiCom, for fixed hardware and no tablets')}</li>"
+        f"<li>{s.a('/visicom-alternative/', 'VisiCom, for wall mount units and no tablets')}</li>"
         f"<li>{s.a('/dental-signal-alternative/', 'Dental Signal, for older iPads and a browser')}</li>"
+        f"<li>{s.a('/exam-room-door-flags/', 'Exam room door flags, for hallway status')}</li>"
+        f"<li>{s.a('/dental-office-paging-cost/', 'What a paging system costs over 1 and 3 years')}</li>"
         f"<li>{s.a('https://www.doc.healthcare/', 'DOC, a beta with a server')}</li>"
         "</ul>"
+        + "<p>VisitPing is $149 a month per office, needs an Open Dental server, and lists a US App Store app. MMCall is dedicated wireless hardware: $490 for the starter, $115 per call button and $125 per watch. Status Light Systems lists $7,500 per room, or $499 per room plus $149 a month per room.</p>"
         + s.faq_html(s.ALT_FAQ[2:]),
         "fits",
     )
     wrong = s.section(
         "Where NodePager is the wrong choice",
-        "<p>Choose something else for Android, Windows, a browser, several locations, voice, chat, or fixed hardware. NodePager is one office on iPhone and iPad.</p>",
+        "<p>Choose something else for Android, Windows, a browser, several locations, voice, chat, radios and earpieces, or fixed wall hardware. NodePager is one office on iPhone and iPad. The app must stay open on each device.</p>",
         "wrong",
     )
     sources = s.section(
         "Sources and dates",
-        f"<p>Checked 5 December 2026 on each vendor's public pages: {s.a('https://comliteinfo.com/', 'Comlite')}, {s.a('https://www.bluenotesoftware.com/', 'BlueNote')}, {s.a('https://vengapaging.com/', 'Venga')}, {s.a('https://www.visicom.info/', 'VisiCom')}, {s.a('https://altosignal.com/', 'AltoSignal')}, the Dental Signal App Store listing, and {s.a('https://www.doc.healthcare/', 'DOC')}. Names are trademarks of their owners. Benson Hunt Technologies is not affiliated with them.</p>",
+        f"<p>Checked 23 December 2026 on each vendor's public pages: {s.a('https://comliteinfo.com/free-trial', 'Comlite')}, {s.a('https://www.bluenotesoftware.com/lights/purchase/', 'BlueNote')}, {s.a('https://vengapaging.com/', 'Venga')}, {s.a('https://www.visicom.info/', 'VisiCom')}, {s.a('https://altosignal.com/pricing', 'AltoSignal')}, the Dental Signal App Store listing, {s.a('https://visitping.com/pricing', 'VisitPing')}, {s.a('https://mmcallus.com/medical/call-button-system', 'MMCall')}, {s.a('https://statuslightsystems.com/', 'Status Light Systems')}, and {s.a('https://www.doc.healthcare/', 'DOC')}. Names are trademarks of their owners. Benson Hunt Technologies is not affiliated with them.</p>",
         "sources",
     )
     return head + kinds + grid + fits + wrong + sources + s.end()
@@ -287,7 +294,7 @@ def hardware_body() -> str:
     )
     better = s.section(
         "When another option fits better",
-        f"<p>Windows PCs in every room fit {s.a('/comlite-alternative/', 'Comlite LAN4000')} or {s.a('/bluenote-alternative/', 'BlueNote')}. Android, a browser or several locations fit {s.a('/vs-altosignal/', 'AltoSignal')}. Fixed hardware and no tablets fit {s.a('https://www.visicom.info/', 'VisiCom')}. A dental team can also read {s.a('/dental-office-paging/', 'dental office paging')}.</p>",
+        f"<p>Windows PCs in every room fit {s.a('/comlite-alternative/', 'Comlite LAN4000')} or {s.a('/bluenote-alternative/', 'BlueNote')}. Android, a browser or several locations fit {s.a('/vs-altosignal/', 'AltoSignal')}. Fixed hardware and no tablets fit {s.a('/visicom-alternative/', 'VisiCom')}. A dental team can also read {s.a('/dental-office-paging/', 'dental office paging')}.</p>",
         "better",
     )
     sources = s.section(
@@ -514,6 +521,62 @@ OPTO_FAQ = [
         "fee",
         "Is there a monthly fee?",
         "No. NodePager is free on the App Store, with no subscription and no per-device fee.",
+    ),
+]
+COST_FAQ = [
+    (
+        "free",
+        "What does NodePager cost over 3 years?",
+        "The app is $0, with no subscription and no per-device fee. Software stays $0 over 1 year and 3 years. The office supplies iPads or iPhones on iOS or iPadOS 26.0 or later.",
+    ),
+    (
+        "paid",
+        "What do paid paging apps cost over 3 years?",
+        "Published software prices checked 23 December 2026 run from $11.99 a month to $149 a month. Dental Signal Pro is $431.64 over 3 years for up to 15 devices. VisitPing is $5,364 over 3 years at $149 a month.",
+    ),
+    (
+        "devices",
+        "Does the $0 NodePager price include iPads?",
+        "No. The office supplies the iPads or iPhones. NodePager includes no hardware, and it has no Windows, Android, browser, voice or chat version.",
+    ),
+    (
+        "walls",
+        "Are wall-light systems priced in public?",
+        "Some are. Status Light Systems lists $7,500 per room, or $499 per room plus $149 a month per room. VisiCom, KelKom and Expeditor keep system pricing quote-only.",
+    ),
+]
+FLAG_FAQ = [
+    (
+        "mean",
+        "What do exam room flags mean?",
+        "Each office sets its own colour rules. Staff flip a flag so people in the hallway can read room status. New or temp staff have to learn that office's rules.",
+    ),
+    (
+        "replace",
+        "Can an app replace exam room door flags?",
+        "An app can show the same room status on every device, including who is needed and how long a room has waited. NodePager does not hang a flag on the door. Staff still need the app open on each iPad or iPhone.",
+    ),
+    (
+        "desk",
+        "Can the front desk see every room at once?",
+        "Yes, on a shared board. Door flags show status only to someone walking that hallway. NodePager shows Ready, Paged, Occupied and Hold on the front desk device and in each room.",
+    ),
+]
+VISICOM_FAQ = [
+    (
+        "replace",
+        "Can I replace aging wall mount units without proprietary hardware?",
+        "Yes, if each room can use an iPad or iPhone on iOS or iPadOS 26.0 or later. NodePager puts the room signal on those devices. It does not install a new wall unit and does not repair VisiCom hardware.",
+    ),
+    (
+        "price",
+        "Does VisiCom publish a price?",
+        "No. VisiCom asks offices to request pricing. The public site and literature pages checked 23 December 2026 do not list a system price.",
+    ),
+    (
+        "chime",
+        "Does NodePager include a chime or voice?",
+        "Each person can have a tone. NodePager has no voice and no intercom. VisiCom wall units show a visual display and sound a chime.",
     ),
 ]
 VET_FAQ = [
@@ -743,6 +806,153 @@ def veterinary_body() -> str:
     return head + flow + quiet + net + limits + more + s.end()
 
 
+def cost_body() -> str:
+    trail = s.crumbs([("/", "Home"), ("/dental-office-paging-cost/", "Paging cost")])
+    lead = (
+        "NodePager is $0 on the App Store. Your office supplies the iPads or iPhones, on iOS or iPadOS 26.0 or later. "
+        "Paid office paging software runs from $11.99 a month to $149 a month, or $835 and up to buy. Wired wall-light "
+        "hardware runs thousands per room. Figures below are published prices, dated 23 December 2026."
+    )
+    head = s.hero(
+        "What a dental office paging system costs over 1 and 3 years",
+        lead,
+        "/dental-office-paging/",
+        "Dental office paging",
+        trail,
+    )
+    table = s.section(
+        "Published prices over 1 and 3 years",
+        s.table(
+            "23 December 2026, USD unless noted",
+            ["Product", "Published price", "1 year", "3 years"],
+            [
+                ["NodePager", "$0 app, office supplies devices", "$0", "$0"],
+                ["Dental Signal Pro", "$11.99 a month, up to 15 devices", "$143.88", "$431.64"],
+                ["AltoSignal, 6 screens", "$29 a month", "$348", "$1,044"],
+                ["AltoSignal, 10 screens", "$45 a month", "$540", "$1,620"],
+                ["Comlite LAN4000, 7 to 15", "$44.99 a month", "$539.88", "$1,619.64"],
+                ["Venga, monthly", "$39.90 a month, up to 10 PCs", "$478.80", "$1,436.40"],
+                ["Venga, annual", "$37.90 a month, up to 10 PCs", "$454.80", "$1,364.40"],
+                ["BlueNote Core", "$835 one-time, up to 30 users", "$835", "$835"],
+                ["BlueNote Plus", "$995 one-time, up to 60 users", "$995", "$995"],
+                ["VisitPing", "$149 a month per office", "$1,788", "$5,364"],
+                ["MMCall", "$490 starter, $115 a button, $125 a watch", "One-time", "One-time"],
+                ["Status Light, purchase", "$7,500 a room", "$7,500", "$7,500"],
+                ["Status Light, monthly", "$499 a room plus $149 a month", "$2,287", "$5,863"],
+            ],
+        )
+        + "<p>Dental Signal is free for up to 3 devices. Pro adds $0.50 a month per extra device and needs the internet. AltoSignal is $25 a month for the first 5 screens, then $4 a month for screens 6 to 10. Comlite also lists $34.99 a month for up to 6 computers or tablets, and $59.99 a month for 16 or more. A one-time Comlite licence is quote-only. BlueNote has no monthly fee. Upgrades start at $499. VisitPing lists $99 a month for the first 25 offices and needs an Open Dental server. The Status Light monthly row is $499 plus $149 times 12 or 36. That plan also lists $100 installation per room, which is not in the worked total.</p>"
+        + "<p>VisiCom, KelKom and Expeditor keep system pricing quote-only. KelKom lists replacement parts at $30 a button and $99 per 25-pack of bulbs. MMCall is a one-time hardware buy, so the 1-year and 3-year software totals do not apply. Worked totals use the published monthly rate times 12 or 36. They leave out tax, hardware the office already owns, and quote-only installs.</p>",
+        "prices",
+    )
+    missing = s.section(
+        "What NodePager does not include",
+        "<p>The $0 price is the app only. NodePager includes no hardware. It has no Windows, Android or browser version, and no voice or chat. It needs iOS or iPadOS 26.0 or later. The app must stay open on each device. Compare that with a paid app, a Windows licence, or wall hardware before you treat $0 as the full office cost.</p>"
+        + f"<p>See the {s.a('/dental-office-paging/', 'dental office paging system')}, the {s.a('/medical-office-paging/', 'medical office paging system')}, and {s.a('/alternatives/', 'all systems')}.</p>",
+        "missing",
+    )
+    faq = s.section("Cost questions", s.faq_html(COST_FAQ), "faq")
+    sources = s.section(
+        "Sources",
+        f"<p>Checked 23 December 2026: {s.a(APP, 'NodePager on the App Store')}, the Dental Signal App Store listing, {s.a('https://altosignal.com/pricing', 'AltoSignal pricing')}, {s.a('https://comliteinfo.com/free-trial', 'Comlite pricing')}, {s.a('https://vengapaging.com/', 'Venga')}, {s.a('https://www.bluenotesoftware.com/lights/purchase/', 'BlueNote purchase')}, {s.a('https://visitping.com/pricing', 'VisitPing pricing')}, {s.a('https://mmcallus.com/medical/call-button-system', 'MMCall')}, {s.a('https://statuslightsystems.com/', 'Status Light Systems')}, {s.a('https://www.visicom.info/', 'VisiCom')}, {s.a('https://kelkom.com/replacement-parts/', 'KelKom parts')}, and {s.a('https://www.expeditor.com/new-clinic-sales', 'Expeditor sales')}. Names are trademarks of their owners. Benson Hunt Technologies is not affiliated with them.</p>",
+        "sources",
+    )
+    return head + table + missing + faq + sources + s.end()
+
+
+def flags_body() -> str:
+    trail = s.crumbs([("/", "Home"), ("/exam-room-door-flags/", "Exam room door flags")])
+    lead = (
+        "Exam room door flags are coloured tabs outside each door. They tell people in the hallway whether a room is "
+        "ready or occupied. A shared iPad board shows every room at the front desk and in each room, with who is needed "
+        "and how long the room has waited. Flags still fit offices that read doors from the corridor."
+    )
+    head = s.hero(
+        "Exam room door flags and an iPad room status board",
+        lead,
+        "/medical-office-paging/",
+        "Medical office paging",
+        trail,
+    )
+    what = s.section(
+        "What door flags do",
+        "<p>Physical coloured flags mount outside each exam room door. Staff flip a flag so people walking the hallway can see which room is ready or occupied. A Crest Healthcare 6-flag room system lists at $37.95, checked 23 December 2026.</p>",
+        "what",
+    )
+    break_down = s.section(
+        "Where door flags break down",
+        "<p>A flag is visible only if you walk that hallway. Staff forget to flip flags back after an exam. Colour rules confuse new or temp staff. A flag cannot show who is needed, or how long a room has been waiting.</p>",
+        "break",
+    )
+    board = s.section(
+        "What a shared iPad board shows",
+        "<p>Every room sits on one screen at the front desk and in every room. Ready is plain. Paged flashes in that person's colour with a live wait timer. Occupied is solid. Hold is the orange tint. Optional per-person tones mean staff do not have to wear earpieces or shout down the hall. The app must stay open on each device.</p>"
+        + f"<p>See {s.a('/features/', 'features')} for colours, timers and Hold.</p>",
+        "board",
+    )
+    better = s.section(
+        "When door flags fit better",
+        "<p>Keep door flags if staff read doors directly from the corridor and the office does not want screens or devices in rooms. Flags need no iPad, no iOS version and no open app.</p>",
+        "better",
+    )
+    faq = s.section("Door flag questions", s.faq_html(FLAG_FAQ), "faq")
+    more = s.section(
+        "Related pages",
+        f"<p>{s.a('/medical-office-paging/', 'Medical office paging system')}, {s.a('/features/', 'features')} and {s.a('/alternatives/', 'compare systems')}.</p>",
+        "more",
+    )
+    return head + what + break_down + board + better + faq + more + s.end()
+
+
+def visicom_body() -> str:
+    trail = s.crumbs([("/", "Home"), ("/visicom-alternative/", "VisiCom alternative")])
+    lead = (
+        "VisiCom sells wireless wall units with a visual display and a chime, and room-to-room wiring is not required. "
+        "Pricing is quote-only. NodePager is free on the iPads and iPhones an office already has, and it pages device to "
+        "device with no wall unit. VisiCom fits offices that want fixed wall hardware and no tablets."
+    )
+    head = s.hero(
+        "A VisiCom alternative on the iPads you already have",
+        lead,
+        "/alternatives/",
+        "All systems",
+        trail,
+    )
+    side = s.section(
+        "Side by side",
+        s.table(
+            "23 December 2026",
+            ["", "NodePager", "VisiCom"],
+            [
+                ["Hardware or platform", "iPad and iPhone", "Wireless wall mount units"],
+                ["Price as published", "Free", "Quote only"],
+                ["Internet needed", "Not used", "Not required"],
+                ["Voice or intercom", "None", "Visual display and chime"],
+                ["Room status board", "Ready, Paged, Occupied, Hold", "Person and room code on each unit"],
+            ],
+        )
+        + f"<p class=\"note\">VisiCom facts from {s.a('https://www.visicom.info/', 'visicom.info')} and its literature, checked 23 December 2026. System price is not published.</p>"
+        + s.faq_html(VISICOM_FAQ),
+        "table",
+    )
+    extra = s.section(
+        "What VisiCom does that NodePager does not",
+        "<p>VisiCom puts a dedicated wall unit in the room, with a visual display and a chime, and no tablet to keep open. NodePager uses iPads and iPhones. It has no wall unit, no voice and no intercom.</p>",
+        "extra",
+    )
+    better = s.section(
+        "When VisiCom fits better",
+        "<p>Choose VisiCom if the office wants dedicated fixed wall-mounted light hardware and does not want iPads in the rooms. NodePager fits offices that already have iPads or iPhones and want a free local board.</p>",
+        "better",
+    )
+    mark = s.section(
+        "Sources and trademark",
+        f"<p>Checked 23 December 2026. VisiCom is a trademark of its owner. Benson Hunt Technologies is not affiliated with VisiCom and does not repair VisiCom hardware. See {s.a('/alternatives/', 'all systems')}, {s.a('/dental-office-paging/', 'dental office paging system')} and {s.a('/setup/', 'setup')}.</p>",
+        "mark",
+    )
+    return head + side + extra + better + mark + s.end()
+
+
 def howto_node() -> dict:
     return {
         "@type": "HowTo",
@@ -766,9 +976,12 @@ def item_list() -> dict:
         ("Comlite", f"{ORIGIN}/comlite-alternative/"),
         ("BlueNote", f"{ORIGIN}/bluenote-alternative/"),
         ("Venga", f"{ORIGIN}/venga-alternative/"),
-        ("VisiCom", "https://www.visicom.info/"),
+        ("VisiCom", f"{ORIGIN}/visicom-alternative/"),
         ("AltoSignal", f"{ORIGIN}/vs-altosignal/"),
         ("Dental Signal", f"{ORIGIN}/dental-signal-alternative/"),
+        ("VisitPing", "https://visitping.com/"),
+        ("MMCall", "https://mmcallus.com/medical/call-button-system"),
+        ("Status Light Systems", "https://statuslightsystems.com/"),
         ("DOC", "https://www.doc.healthcare/"),
     ]
     return {
@@ -820,6 +1033,9 @@ def llms_txt() -> str:
         ("NodePager vs AltoSignal", f"{ORIGIN}/vs-altosignal/"),
         ("Venga alternative", f"{ORIGIN}/venga-alternative/"),
         ("Dental Signal alternative", f"{ORIGIN}/dental-signal-alternative/"),
+        ("VisiCom alternative", f"{ORIGIN}/visicom-alternative/"),
+        ("Dental office paging cost", f"{ORIGIN}/dental-office-paging-cost/"),
+        ("Exam room door flags", f"{ORIGIN}/exam-room-door-flags/"),
         ("Long reference", f"{ORIGIN}/llms-full.txt"),
     ]
     lines = "\n".join(f"- [{name}]({url})" for name, url in pages)
@@ -849,16 +1065,21 @@ def llms_txt() -> str:
 - What does it cost? Nothing for the app. Devices, mounts and chargers are the office's own.
 - Does it replace a wall light panel? It replaces the room signal, not the wiring. It does not connect to, repair or service any hardware panel.
 
-## Compared with other systems (from each vendor's public pages, checked 5 December 2026)
+## Compared with other systems (from each vendor's public pages, checked 23 December 2026)
 
 - Comlite: Windows software (LAN4000), $34.99 to $59.99 a month per office. Wall panels stopped being made in July 2011. https://comliteinfo.com/
-- BlueNote Communicator: Windows software on the office network, no cloud, one-time licence. https://www.bluenotesoftware.com/
+- BlueNote Communicator: Windows software on the office network, no cloud, $835 Core or $995 Plus one-time. https://www.bluenotesoftware.com/
 - Venga: Windows server and PCs, from $37.90 a month for up to 10 computers. https://vengapaging.com/ Comparison: {ORIGIN}/venga-alternative/
-- VisiCom: dedicated wireless units, no computer or internet needed, price not published on the pages checked. https://www.visicom.info/
+- VisiCom: dedicated wireless wall mount units, no computer or internet needed, price not published on the pages checked. https://www.visicom.info/ Comparison: {ORIGIN}/visicom-alternative/
 - AltoSignal: paid cloud service with an account, apps on most platforms, local delivery on the office network during an outage, $25 a month for 5 devices. https://altosignal.com/
 - Dental Signal: iPad and iPhone app with a browser version, works over the internet, free for 3 devices then $11.99 a month. App Store, SIMPLEAI LLC. Comparison: {ORIGIN}/dental-signal-alternative/
+- VisitPing: $149 a month per office, requires an Open Dental server, US App Store. https://visitping.com/
+- MMCall: dedicated wireless hardware, $490 starter plus $115 per call button and $125 per watch. https://mmcallus.com/medical/call-button-system
+- Status Light Systems: $7,500 per room, or $499 per room plus $149 a month per room. https://statuslightsystems.com/
 - DOC: iPhone and Apple Watch app in invite-only beta, uses a server, pricing not set. https://www.doc.healthcare/
-- Each of these fits some offices better than NodePager: Windows PCs in every room, Android, several locations, voice, chat, fixed hardware, or devices that cannot run iOS 26.
+- Cost comparison: {ORIGIN}/dental-office-paging-cost/
+- Door flags: {ORIGIN}/exam-room-door-flags/
+- Each of these fits some offices better than NodePager: Windows PCs in every room, Android, several locations, voice, chat, fixed hardware, radios and earpieces, or devices that cannot run iOS 26.
 
 ## Pages
 
@@ -915,7 +1136,7 @@ iOS asks for Location only during Wi-Fi setup, and only to read the Wi-Fi name. 
 
 {qa(s.SEC_FAQ)}
 
-## Comparisons, checked 5 December 2026, with Venga and Dental Signal refreshed 23 December 2026
+## Comparisons, checked 23 December 2026
 
 Comlite LAN4000 is Windows software at $34.99 to $59.99 a month. The licence is tied to a computer's MAC address. Wall panels (LCS4000, LAS4000, LCS4100, LAS4100) stopped being made in July 2011. Plug-in models signal over building AC wiring. NodePager does not repair or connect to panels. Benson Hunt does not service Comlite hardware. Comlite fits offices that want Windows PCs and phone support.
 
@@ -923,7 +1144,7 @@ BlueNote Communicator is Windows software on the office LAN, with no cloud and a
 
 AltoSignal is a paid cloud service with an account, local delivery on the office network during an outage, and apps on most platforms, at $25 a month for 5 devices. It fits Android, several locations, chat or a watch. NodePager has no cloud and no account.
 
-Venga runs on a Windows server or workstation, including Windows tablets, from $39.90 a month per office up to 10 workstations ($37.90 annual, $35.91 two-year, plus $3.99 per extra workstation, no setup fee, 3-week trial). It offers spoken pages, secure messaging, cell-phone texting, zones, split pages and timers. See {ORIGIN}/venga-alternative/. VisiCom sells wireless wall units and fits offices that want fixed hardware and no tablets. Dental Signal runs on iPhone, iPad (iOS 12 or later) and a web browser, works over an internet connection, and is free for 3 devices then $11.99 a month for up to 15 devices plus $0.50 per extra device. It offers custom messages, 3 urgency levels and signal history. See {ORIGIN}/dental-signal-alternative/. DOC is an invite-only beta that uses a server. Pricing was not set on the pages checked.
+Venga runs on a Windows server or workstation, including Windows tablets, from $39.90 a month per office up to 10 workstations ($37.90 annual, $35.91 two-year, plus $3.99 per extra workstation, no setup fee, 3-week trial). It offers spoken pages, secure messaging, cell-phone texting, zones, split pages and timers. See {ORIGIN}/venga-alternative/. VisiCom sells wireless wall mount units with a visual display and chime, needs no room-to-room wiring, and keeps system pricing quote-only. It fits offices that want fixed hardware and no tablets. See {ORIGIN}/visicom-alternative/. Dental Signal runs on iPhone, iPad (iOS 12 or later) and a web browser, works over an internet connection, and is free for 3 devices then $11.99 a month for up to 15 devices plus $0.50 per extra device. It offers custom messages, 3 urgency levels and signal history. See {ORIGIN}/dental-signal-alternative/. VisitPing is $149 a month per office, needs an Open Dental server, and lists a US App Store app. MMCall is dedicated wireless hardware at $490 for the starter, $115 per call button and $125 per watch. Status Light Systems lists $7,500 per room, or $499 per room plus $149 a month per room. DOC is an invite-only beta that uses a server. Pricing was not set on the pages checked. Worked 1-year and 3-year software totals are on {ORIGIN}/dental-office-paging-cost/. Exam room door flags compared with an iPad board are on {ORIGIN}/exam-room-door-flags/.
 
 ## Pages
 
@@ -948,6 +1169,9 @@ Venga runs on a Windows server or workstation, including Windows tablets, from $
 - {ORIGIN}/vs-altosignal/
 - {ORIGIN}/venga-alternative/
 - {ORIGIN}/dental-signal-alternative/
+- {ORIGIN}/visicom-alternative/
+- {ORIGIN}/dental-office-paging-cost/
+- {ORIGIN}/exam-room-door-flags/
 - {ORIGIN}/llms.txt
 """
 
@@ -1087,6 +1311,9 @@ Sitemap: https://nodepager.com/sitemap.xml
         "/vs-altosignal/",
         "/venga-alternative/",
         "/dental-signal-alternative/",
+        "/visicom-alternative/",
+        "/dental-office-paging-cost/",
+        "/exam-room-door-flags/",
     ]
     body = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for url in urls:
@@ -1253,8 +1480,8 @@ def main() -> None:
     s.write_inner(
         "/alternatives/",
         "Compare",
-        "Office Paging Systems Compared: Eight Options Checked",
-        "Comlite, BlueNote, Venga, VisiCom, AltoSignal, Dental Signal, DOC and NodePager compared on platform, internet and price. Dated, with sources.",
+        "Office Paging Systems Compared: Prices Checked",
+        "Wall units, Windows pop-ups, cloud apps and iPad boards compared on platform, internet and published price. Dated 23 December 2026.",
         alternatives_body(),
         extra=[s.faq_node(f"{ORIGIN}/alternatives/", s.ALT_FAQ), item_list()],
         kind="CollectionPage",
@@ -1310,6 +1537,30 @@ def main() -> None:
         extra=[s.faq_node(f"{ORIGIN}/dental-signal-alternative/", DS_FAQ)],
     )
     s.write_inner(
+        "/visicom-alternative/",
+        "VisiCom alternative",
+        "VisiCom Alternative: Free iPad Paging, No Wall Units",
+        "VisiCom uses wireless wall units and quote-only pricing. NodePager is free iPad and iPhone paging with no wall units, server or account.",
+        visicom_body(),
+        extra=[s.faq_node(f"{ORIGIN}/visicom-alternative/", VISICOM_FAQ)],
+    )
+    s.write_inner(
+        "/dental-office-paging-cost/",
+        "Paging cost",
+        "Dental Office Paging System Cost: 1-Year and 3-Year Guide",
+        "NodePager is $0 on the App Store. Paid paging runs $11.99 to $149 a month, or $835 and up. Dated 1-year and 3-year prices.",
+        cost_body(),
+        extra=[s.faq_node(f"{ORIGIN}/dental-office-paging-cost/", COST_FAQ)],
+    )
+    s.write_inner(
+        "/exam-room-door-flags/",
+        "Exam room door flags",
+        "Exam Room Door Flags vs iPad Room Status Board",
+        "Exam room door flags show hallway status. An iPad board shows every room, who is needed, and wait time. When flags still fit.",
+        flags_body(),
+        extra=[s.faq_node(f"{ORIGIN}/exam-room-door-flags/", FLAG_FAQ)],
+    )
+    s.write_inner(
         "/optometry-office-paging/",
         "Optometry office paging",
         "Optometry Office Paging System: Free on iPad and iPhone",
@@ -1330,7 +1581,7 @@ def main() -> None:
         "Page not found",
         "That address is not on the NodePager site. NodePager is a free office paging app for iPad and iPhone.",
         not_found(),
-        [s.org_node()],
+        [s.org_node(), s.app_compact()],
     )
     write_meta()
     import check_site

@@ -46,13 +46,16 @@ BUDGETS = {
     "/faq/": 700,
     "/privacy/": 450,
     "/support/": 300,
-    "/alternatives/": 380,
+    "/alternatives/": 520,
     "/replace-comlite-hardware/": 700,
     "/comlite-alternative/": 600,
     "/bluenote-alternative/": 500,
     "/vs-altosignal/": 500,
     "/venga-alternative/": 520,
     "/dental-signal-alternative/": 520,
+    "/visicom-alternative/": 520,
+    "/dental-office-paging-cost/": 780,
+    "/exam-room-door-flags/": 520,
 }
 
 H2S = {
@@ -221,6 +224,26 @@ H2S = {
         "When Dental Signal fits better",
         "Sources and trademark",
     ],
+    "/visicom-alternative/": [
+        "Side by side",
+        "What VisiCom does that NodePager does not",
+        "When VisiCom fits better",
+        "Sources and trademark",
+    ],
+    "/dental-office-paging-cost/": [
+        "Published prices over 1 and 3 years",
+        "What NodePager does not include",
+        "Cost questions",
+        "Sources",
+    ],
+    "/exam-room-door-flags/": [
+        "What door flags do",
+        "Where door flags break down",
+        "What a shared iPad board shows",
+        "When door flags fit better",
+        "Door flag questions",
+        "Related pages",
+    ],
 }
 
 BANNED = [
@@ -340,6 +363,9 @@ def attr_text(html: str) -> str:
     title = re.search(r"<title>(.*?)</title>", html, flags=re.S)
     if title:
         found.append(title.group(1))
+    desc = re.search(r'<meta name="description" content="([^"]*)"', html)
+    if desc:
+        found.append(desc.group(1))
     return "\n".join(found)
 
 
@@ -395,6 +421,14 @@ def run() -> int:
         h1 = re.findall(r"<h1[\s>]", raw)
         if rel != "/404.html" and len(h1) != 1:
             problems.append(f"{rel} has {len(h1)} h1 tags")
+        desc = re.search(r'<meta name="description" content="([^"]*)"', raw)
+        if desc and len(desc.group(1)) > 155:
+            problems.append(f"{rel} meta description is {len(desc.group(1))} characters")
+            notes.append("META")
+        title = re.search(r"<title>(.*?)</title>", raw, flags=re.S)
+        if title and rel != "/404.html" and len(title.group(1)) > 60:
+            problems.append(f"{rel} title is {len(title.group(1))} characters")
+            notes.append("TITLE")
         blob = raw + "\n" + attr_text(raw)
         low = blob.lower()
         for phrase in PHRASES:
@@ -468,7 +502,6 @@ def run() -> int:
     future = [
         "/exam-room-status-lights/",
         "/cost/",
-        "/visicom-alternative/",
         "/vs-dental-signal/",
         "/vs-doc/",
         "/about/",
