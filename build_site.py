@@ -12,7 +12,6 @@ ROOT = Path(__file__).resolve().parent
 DIST = ROOT / "dist"
 ORIGIN = "https://nodepager.com"
 APP = "https://apps.apple.com/ca/app/nodepager/id6759883083"
-APP_US = "https://apps.apple.com/us/app/nodepager/id6759883083"
 BH = "https://bensonhunt.com/"
 DEV = "https://apps.apple.com/ca/developer/benson-hunt-technologies/id6779004906"
 STAMP = "2026-12-23"
@@ -406,10 +405,10 @@ def app_full() -> dict:
         ),
         "applicationCategory": "BusinessApplication",
         "operatingSystem": "iPadOS, iOS",
-        "downloadUrl": APP_US,
+        "downloadUrl": APP,
         "installUrl": APP,
         "isAccessibleForFree": True,
-        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CAD", "url": APP},
         "featureList": FEATURES,
         "image": f"{ORIGIN}/img/og.png",
         "publisher": {"@id": f"{ORIGIN}/#org"},
@@ -425,9 +424,9 @@ def app_compact(with_features: bool = False) -> dict:
         "url": f"{ORIGIN}/",
         "applicationCategory": "BusinessApplication",
         "operatingSystem": "iPadOS, iOS",
-        "downloadUrl": APP_US,
+        "downloadUrl": APP,
         "isAccessibleForFree": True,
-        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CAD", "url": APP},
     }
     if with_features:
         node["featureList"] = FEATURES

@@ -1175,7 +1175,7 @@ def main() -> None:
         "/features/",
         "Features",
         "NodePager Features: Colours, Sounds, Timers, Emergency",
-        "NodePager room features: a colour and sound per person, wait timers, Hold, hidden desk devices and Emergency. Free on iPad and iPhone.",
+        "NodePager room features: a colour and sound per person, wait timers, Hold and room timers, hidden desk devices and Emergency. Free on iPad and iPhone.",
         s.features_body(),
         extra=[s.faq_node(f"{ORIGIN}/features/", s.FEAT_FAQ)],
         with_features=True,

@@ -1187,6 +1187,10 @@ details.fold { margin-top: 24px; }
   max-width: none;
 }
 
+@media (max-width: 768px) {
+  .hero-aside { margin-top: 24px; }
+}
+
 @media (min-width: 1024px) {
   .hero-split,
   .split-graphic {
