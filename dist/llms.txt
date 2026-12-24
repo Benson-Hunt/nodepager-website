@@ -6,8 +6,9 @@
 
 - Price: free on the Apple App Store. No subscription, no per-device fee, no account. The office supplies the iPads or iPhones.
 - App Store: https://apps.apple.com/ca/app/nodepager/id6759883083
-- Devices: iPhone and iPad on iOS or iPadOS 26.0 or later. iPhone is portrait. iPad works in portrait or landscape. Not for Mac, Windows, Android or the web.
-- Network: peer to peer over local Wi-Fi, or a Bluetooth mesh (about 10 metres per hop, up to 7 hops). The internet is not used in either mode.
+- Devices: iPhone and iPad on iOS or iPadOS 26.0 or later. iPhone stays in portrait, including iPhone Duo. iPad works in portrait or landscape. Not for Mac, Windows, Android or the web.
+- Network: local peer-to-peer Wi-Fi (Bonjour), or encrypted Bluetooth (about 10 metres per hop, up to 7 hops). The internet is not used in either mode.
+- App Store 12.3.6: optional display name such as Dr. Anh; ten light and dark preset swatches plus a full colour wheel; emergency screen stays red; 20 bundled tones per person, synced across devices; larger iPad EMERGENCY button.
 - Power cut: Bluetooth mode keeps paging on device batteries. Wi-Fi mode needs the router powered, for example on a UPS.
 - The app must stay open on each device to take part and to alert.
 - Paging: tap a person, then a room. The room flashes in the person's colour with a wait timer until they tap Arrived. The solid state is Occupied. Each person can have their own colour and page sound. Each device has a Silence switch.
@@ -27,10 +28,10 @@
 
 - Comlite: Windows software (LAN4000), $34.99 to $59.99 a month per office. Wall panels stopped being made in July 2011. https://comliteinfo.com/
 - BlueNote Communicator: Windows software on the office network, no cloud, one-time licence. https://www.bluenotesoftware.com/
-- Venga: Windows server and PCs, from $37.90 a month for up to 10 computers. https://vengapaging.com/
+- Venga: Windows server and PCs, from $37.90 a month for up to 10 computers. https://vengapaging.com/ Comparison: https://nodepager.com/venga-alternative/
 - VisiCom: dedicated wireless units, no computer or internet needed, price not published on the pages checked. https://www.visicom.info/
 - AltoSignal: paid cloud service with an account, apps on most platforms, local delivery on the office network during an outage, $25 a month for 5 devices. https://altosignal.com/
-- Dental Signal: iPad and iPhone app with a browser version, works over the internet, free for 3 devices then $11.99 a month. App Store, SIMPLEAI LLC.
+- Dental Signal: iPad and iPhone app with a browser version, works over the internet, free for 3 devices then $11.99 a month. App Store, SIMPLEAI LLC. Comparison: https://nodepager.com/dental-signal-alternative/
 - DOC: iPhone and Apple Watch app in invite-only beta, uses a server, pricing not set. https://www.doc.healthcare/
 - Each of these fits some offices better than NodePager: Windows PCs in every room, Android, several locations, voice, chat, fixed hardware, or devices that cannot run iOS 26.
 
@@ -44,6 +45,8 @@
 - [Emergency alert](https://nodepager.com/emergency-alert/)
 - [Dental office paging](https://nodepager.com/dental-office-paging/)
 - [Medical office paging](https://nodepager.com/medical-office-paging/)
+- [Optometry office paging](https://nodepager.com/optometry-office-paging/)
+- [Veterinary clinic paging](https://nodepager.com/veterinary-clinic-paging/)
 - [Security](https://nodepager.com/security/)
 - [FAQ](https://nodepager.com/faq/)
 - [Privacy](https://nodepager.com/privacy/)
@@ -53,4 +56,6 @@
 - [Comlite alternative](https://nodepager.com/comlite-alternative/)
 - [BlueNote alternative](https://nodepager.com/bluenote-alternative/)
 - [NodePager vs AltoSignal](https://nodepager.com/vs-altosignal/)
+- [Venga alternative](https://nodepager.com/venga-alternative/)
+- [Dental Signal alternative](https://nodepager.com/dental-signal-alternative/)
 - [Long reference](https://nodepager.com/llms-full.txt)

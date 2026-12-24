@@ -34,21 +34,25 @@ def stylesheet() -> Path:
 BUDGETS = {
     "/": 300,
     "/how-it-works/": 450,
-    "/features/": 350,
+    "/features/": 380,
     "/scenarios/": 400,
-    "/setup/": 350,
+    "/setup/": 400,
     "/emergency-alert/": 300,
-    "/dental-office-paging/": 450,
-    "/medical-office-paging/": 450,
+    "/dental-office-paging/": 560,
+    "/medical-office-paging/": 560,
+    "/optometry-office-paging/": 450,
+    "/veterinary-clinic-paging/": 450,
     "/security/": 300,
     "/faq/": 700,
     "/privacy/": 450,
     "/support/": 300,
-    "/alternatives/": 350,
+    "/alternatives/": 380,
     "/replace-comlite-hardware/": 700,
     "/comlite-alternative/": 600,
     "/bluenote-alternative/": 500,
     "/vs-altosignal/": 500,
+    "/venga-alternative/": 520,
+    "/dental-signal-alternative/": 520,
 }
 
 H2S = {
@@ -109,17 +113,35 @@ H2S = {
         "A day in the operatory",
         "Reception to operatory",
         "Replacing old wall light panels",
+        "Dental office communication, intercom and light systems",
         "Colours and sounds for a team",
         "What a dental office needs",
+        "Dental office paging FAQ",
         "Compare other systems",
     ],
     "/medical-office-paging/": [
         "Front desk to exam room",
         "Colours, rooms and wait timers",
+        "Doctor office paging, call lights and exam room status",
+        "Replacing an outdated medical office communication system",
         "When the internet or power fails",
         "What it is not",
         "Other kinds of office",
         "Compare other systems",
+    ],
+    "/optometry-office-paging/": [
+        "A sample clinic path",
+        "Free-form names and Hide Room",
+        "Colours, tones and the network",
+        "Honest limits",
+        "Related pages",
+    ],
+    "/veterinary-clinic-paging/": [
+        "A sample clinic path",
+        "Quiet visual paging",
+        "Wi-Fi or Bluetooth",
+        "Honest limits",
+        "Related pages",
     ],
     "/security/": [
         "Local only",
@@ -185,6 +207,18 @@ H2S = {
         "Side by side",
         "What AltoSignal says about local delivery",
         "When AltoSignal fits better",
+        "Sources and trademark",
+    ],
+    "/venga-alternative/": [
+        "Side by side",
+        "What Venga does that NodePager does not",
+        "When Venga fits better",
+        "Sources and trademark",
+    ],
+    "/dental-signal-alternative/": [
+        "Side by side",
+        "What Dental Signal does that NodePager does not",
+        "When Dental Signal fits better",
         "Sources and trademark",
     ],
 }
@@ -403,6 +437,8 @@ def run() -> int:
         lowered = data.lower()
         if any(token in data or token in lowered for token in DASHES):
             problems.append(f"dash in {path.relative_to(DIST)}")
+        if "1912340" in data:
+            problems.append(f"1912340 in {path.relative_to(DIST)}")
         for phrase in ("portrait only", "single window"):
             if phrase in lowered:
                 problems.append(f"{phrase!r} in {path.relative_to(DIST)}")
@@ -432,7 +468,6 @@ def run() -> int:
     future = [
         "/exam-room-status-lights/",
         "/cost/",
-        "/venga-alternative/",
         "/visicom-alternative/",
         "/vs-dental-signal/",
         "/vs-doc/",

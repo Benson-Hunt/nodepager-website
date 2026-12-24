@@ -1,17 +1,18 @@
 # NodePager
 
-NodePager is a free office paging app for iPad and iPhone, made by Benson Hunt Technologies (https://bensonhunt.com/). The facts below match the public site at https://nodepager.com/. The live App Store version described here is 12.3.5.
+NodePager is a free office paging app for iPad and iPhone, made by Benson Hunt Technologies (https://bensonhunt.com/). The facts below match the public site at https://nodepager.com/. The live App Store version described here is 12.3.6.
 
 ## Key facts
 
 - Price: free. No subscription, no per-device fee, no account. The office supplies the devices.
 - App Store: https://apps.apple.com/ca/app/nodepager/id6759883083
-- Devices: iPhone and iPad on iOS or iPadOS 26.0 or later. iPhone is portrait. iPad works in portrait or landscape. Not Mac, Windows, Android or the web.
-- Network: peer to peer over local Wi-Fi, or a Bluetooth mesh of about 10 metres per hop and up to 7 hops. No server and no internet in either mode.
+- Devices: iPhone and iPad on iOS or iPadOS 26.0 or later. iPhone stays in portrait, including iPhone Duo: outer scrolling board and unfolded fitted board. iPad works in portrait or landscape. Not Mac, Windows, Android or the web.
+- Network: local peer-to-peer Wi-Fi (Bonjour), or encrypted Bluetooth of about 10 metres per hop and up to 7 hops. No server and no internet in either mode. Bluetooth mode keeps paging on device batteries during a power or Wi-Fi outage.
 - Power: Bluetooth keeps paging on device batteries. Wi-Fi needs the router powered, for example on a UPS. Wi-Fi client isolation, common on guest networks, can block joining.
 - The app must stay open and the device must stay awake. A locked or closed device may not alert.
 - States: Ready, Paged, Occupied, Hold, Timer, Timer Done, and Emergency. Arrived is the button staff tap. Finished is the button that clears a room. Neither is a state.
-- Paging: tap a person, then a room. The room flashes in that person's colour until they tap Arrived, and the room shows Occupied in their colour. Several people can be paged to one room, and their colours take turns. Each person can have a display name, any staff colour including red and orange, and one of 20 page sounds. Each device has a Silence switch. The app does not vibrate.
+- Paging: tap a person, then a room. The room flashes in that person's colour until they tap Arrived, and the room shows Occupied in their colour. Several people can be paged to one room, and their colours take turns. Each person can have an optional display name such as Dr. Anh, ten light and dark preset swatches plus a full colour wheel, and one of 20 bundled tones synced across devices. The emergency screen stays red. iPad has a larger EMERGENCY button. Each device has a Silence switch. The app does not vibrate.
+- Rooms: names are free-form. Hide Room keeps a non-room device off the board. Offices beyond dental and medical include optometry, veterinary, chiropractic and medspa.
 - Other room states: Hold (orange tint, raised hand), Timer, and Timer Done. A desk device can hide its room and still send pages.
 - Emergency: hold the button. Every joined device shows a full-screen red alarm. Staff can tap I'm Responding or Silence. Internal only. It does not call 911. NodePager is not a medical device.
 - PINs: a 6-digit Join PIN with limited wrong tries, confirmed by a member. A separate Admin PIN for rename, remove and reset.
@@ -46,7 +47,7 @@ Nothing. It is free on the App Store, with no subscription, no per-device fee an
 
 ### Which devices does it run on?
 
-iPhone and iPad on iOS or iPadOS 26.0 or later. On iPad it works in portrait or landscape. It does not run on Mac, Windows, Android or the web.
+iPhone and iPad on iOS or iPadOS 26.0 or later. iPhone stays in portrait, including iPhone Duo. iPad works in portrait or landscape. It does not run on Mac, Windows, Android or the web.
 
 ### Does NodePager need the internet?
 
@@ -62,7 +63,7 @@ Yes. The app must stay open on each device to take part. Keep devices awake and 
 
 ### Can each person have their own colour and sound?
 
-Yes. Any colour works, and each person can have a page sound of their own. A name can be a display name such as Dr. Anh.
+Yes. Ten light and dark presets sit beside a full colour wheel, and each person can have one of 20 tones. A name can be a display name such as Dr. Anh. The emergency screen stays red.
 
 ### What does Emergency do?
 
@@ -106,7 +107,7 @@ No. It has no server to send it to and is not built to hold it. Staff names, roo
 
 NodePager makes no compliance claims under HIPAA, PHIPA, HIA or PIPEDA. Your office decides how it fits your own privacy obligations.
 
-## Comparisons, checked 5 December 2026
+## Comparisons, checked 5 December 2026, with Venga and Dental Signal refreshed 23 December 2026
 
 Comlite LAN4000 is Windows software at $34.99 to $59.99 a month. The licence is tied to a computer's MAC address. Wall panels (LCS4000, LAS4000, LCS4100, LAS4100) stopped being made in July 2011. Plug-in models signal over building AC wiring. NodePager does not repair or connect to panels. Benson Hunt does not service Comlite hardware. Comlite fits offices that want Windows PCs and phone support.
 
@@ -114,7 +115,7 @@ BlueNote Communicator is Windows software on the office LAN, with no cloud and a
 
 AltoSignal is a paid cloud service with an account, local delivery on the office network during an outage, and apps on most platforms, at $25 a month for 5 devices. It fits Android, several locations, chat or a watch. NodePager has no cloud and no account.
 
-Venga runs on a Windows server and Windows PCs, from $37.90 a month, and fits spoken pages and texting to cell phones. VisiCom sells wireless wall units and fits offices that want fixed hardware and no tablets. Dental Signal is an iPad app with a browser version that works over the internet, free for 3 devices then $11.99 a month, and fits older iPads. DOC is an invite-only beta that uses a server. Pricing was not set on the pages checked.
+Venga runs on a Windows server or workstation, including Windows tablets, from $39.90 a month per office up to 10 workstations ($37.90 annual, $35.91 two-year, plus $3.99 per extra workstation, no setup fee, 3-week trial). It offers spoken pages, secure messaging, cell-phone texting, zones, split pages and timers. See https://nodepager.com/venga-alternative/. VisiCom sells wireless wall units and fits offices that want fixed hardware and no tablets. Dental Signal runs on iPhone, iPad (iOS 12 or later) and a web browser, works over an internet connection, and is free for 3 devices then $11.99 a month for up to 15 devices plus $0.50 per extra device. It offers custom messages, 3 urgency levels and signal history. See https://nodepager.com/dental-signal-alternative/. DOC is an invite-only beta that uses a server. Pricing was not set on the pages checked.
 
 ## Pages
 
@@ -126,6 +127,8 @@ Venga runs on a Windows server and Windows PCs, from $37.90 a month, and fits sp
 - https://nodepager.com/emergency-alert/
 - https://nodepager.com/dental-office-paging/
 - https://nodepager.com/medical-office-paging/
+- https://nodepager.com/optometry-office-paging/
+- https://nodepager.com/veterinary-clinic-paging/
 - https://nodepager.com/security/
 - https://nodepager.com/faq/
 - https://nodepager.com/privacy/
@@ -135,4 +138,6 @@ Venga runs on a Windows server and Windows PCs, from $37.90 a month, and fits sp
 - https://nodepager.com/comlite-alternative/
 - https://nodepager.com/bluenote-alternative/
 - https://nodepager.com/vs-altosignal/
+- https://nodepager.com/venga-alternative/
+- https://nodepager.com/dental-signal-alternative/
 - https://nodepager.com/llms.txt
