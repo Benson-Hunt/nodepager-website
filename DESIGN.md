@@ -65,3 +65,24 @@ Verify every changed page at 375px and 390px:
 - No em dashes or en dashes.
 - Canadian spelling: colour, centre, licence.
 - No invented stats, client names, reviews, benchmarks or certifications.
+- Squint test: one element wins per view. The filled App Store button stays that element in the hero.
+- Fix in order: meaning first, then layout, then styling.
+- No empty desktop right halves on inner heroes. Reuse `hero-split` and `hero-aside`.
+- Earned spacing: `band tight` for short bands under about 60 words. More space above a heading than below.
+- Tables: `tabular-nums`, right-aligned money and numeric columns, a subtle `is-us` panel tint on the NodePager row, compact mobile rows.
+- CSS hygiene: no `transition: all`, instant `:focus-visible`, `overflow-x: clip`, `minmax(0, 1fr)`, `scroll-margin-top` on anchored folds, reduced-motion respect.
+- Keep uppercase monospace labels. They are NodePager's instrument voice.
+- Keep the site still. Nothing moves except the existing zero-JS tap demo. No scroll reveals, no hover lifts, no fades.
+
+## Pre-preview finish gate
+
+Before a preview, check all eight:
+
+1. Competitor-swap specificity: the page still names NodePager facts if the rival name is swapped out.
+2. Width: measure and line length hold at 1440px and 390px.
+3. Rhythm: short bands use `band tight`; long bands keep full section padding.
+4. Duplication: a Q&A fold adds a distinct answer and does not repeat the paragraph above it.
+5. Tables: NodePager row tint, numeric alignment, compact mobile rows.
+6. Anchor links: FAQ and fold targets land with `scroll-margin-top`, and each home question points at the right destination.
+7. Rendered check at 1440px and 390px with zero horizontal overflow.
+8. CSS stays under 60 KB.
