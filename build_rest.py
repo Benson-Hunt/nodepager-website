@@ -218,9 +218,9 @@ def alternatives_body() -> str:
         f"<li>{s.a('/bluenote-alternative/', 'BlueNote, for a one-time Windows licence')}</li>"
         f"<li>{s.a('/vs-altosignal/', 'AltoSignal, for Android and several locations')}</li>"
         f"<li>{s.a('/replace-comlite-hardware/', 'Failed Comlite panels')}</li>"
-        f"<li>{s.a('https://vengapaging.com/', 'Venga, for spoken pages and phone texting')}</li>"
+        f"<li>{s.a('/venga-alternative/', 'Venga, for spoken pages and phone texting')}</li>"
         f"<li>{s.a('https://www.visicom.info/', 'VisiCom, for fixed hardware and no tablets')}</li>"
-        f"<li>{s.a('https://apps.apple.com/app/id6788996771', 'Dental Signal, for older iPads and a browser')}</li>"
+        f"<li>{s.a('/dental-signal-alternative/', 'Dental Signal, for older iPads and a browser')}</li>"
         f"<li>{s.a('https://www.doc.healthcare/', 'DOC, a beta with a server')}</li>"
         "</ul>"
         + s.faq_html(s.ALT_FAQ[2:]),
@@ -460,6 +460,289 @@ def alto_body() -> str:
     return head + side + local + better + mark + s.end()
 
 
+VENGA_FAQ = [
+    (
+        "ipad",
+        "Does Venga run on iPad?",
+        "Venga lists Windows workstations and Windows tablets. NodePager is a native iPad and iPhone app and does not run on Windows.",
+    ),
+    (
+        "cost",
+        "What does Venga cost?",
+        "Venga lists $39.90 a month per office for up to 10 workstations, or $37.90 billed annually and $35.91 billed every two years, plus $3.99 a month per extra workstation. There is no setup fee and a 3-week trial. NodePager is free.",
+    ),
+    (
+        "voice",
+        "Does NodePager speak pages?",
+        "No. NodePager has no voice. Keep Venga if the office wants spoken pages or staff messaging.",
+    ),
+]
+DS_FAQ = [
+    (
+        "net",
+        "Does Dental Signal need the internet?",
+        "Dental Signal says it works over any internet connection. NodePager pages over local Wi-Fi or Bluetooth and does not use the internet.",
+    ),
+    (
+        "cost",
+        "What does Dental Signal cost?",
+        "Dental Signal is free for up to 3 devices. Pro is $11.99 a month for up to 15 devices, plus $0.50 a month per extra device. NodePager is free.",
+    ),
+    (
+        "older",
+        "Does it run on older iPads?",
+        "Dental Signal requires iOS 12 or later. NodePager requires iOS or iPadOS 26.0 or later.",
+    ),
+]
+OPTO_FAQ = [
+    (
+        "need",
+        "What does an optometry office need to run NodePager?",
+        "One iPad or iPhone per lane or room, on iOS or iPadOS 26 or later, plus the front desk or optical if you want it. The app is free.",
+    ),
+    (
+        "hide",
+        "Can the front desk or optical device stay off the board?",
+        "Yes. Hide Room keeps that device off the board, and it can still send pages.",
+    ),
+    (
+        "ehr",
+        "Does NodePager connect to practice management software?",
+        "No. It has no EHR or practice-management integration. It is a staff paging board on iPhone and iPad.",
+    ),
+    (
+        "fee",
+        "Is there a monthly fee?",
+        "No. NodePager is free on the App Store, with no subscription and no per-device fee.",
+    ),
+]
+VET_FAQ = [
+    (
+        "need",
+        "What does a veterinary clinic need to run NodePager?",
+        "One iPad or iPhone per room, on iOS or iPadOS 26 or later, plus the front desk if you want it. The app is free.",
+    ),
+    (
+        "noise",
+        "Can paging stay quiet around animals?",
+        "Each device has a Silence switch. A silenced device still shows the flashing tile and plays no tone.",
+    ),
+    (
+        "pms",
+        "Does NodePager connect to practice management software?",
+        "No. It has no practice-management integration. It is a staff paging board on iPhone and iPad.",
+    ),
+    (
+        "fee",
+        "Is there a monthly fee?",
+        "No. NodePager is free on the App Store, with no subscription and no per-device fee.",
+    ),
+]
+
+
+def venga_body() -> str:
+    trail = s.crumbs([("/", "Home"), ("/venga-alternative/", "Venga alternative")])
+    lead = (
+        "Venga is Windows paging and messaging software for a server or workstation, including Windows tablets. "
+        "NodePager is free on iPad and iPhone and pages device to device with no server, account or internet. "
+        "Venga fits better when rooms run Windows PCs, or when the office wants spoken pages or staff messaging."
+    )
+    head = s.hero(
+        "A Venga Dental alternative for offices that use iPads",
+        lead,
+        "/alternatives/",
+        "All systems",
+        trail,
+    )
+    side = s.section(
+        "Side by side",
+        s.table(
+            "23 December 2026",
+            ["", "NodePager", "Venga"],
+            [
+                ["Platform", "iPad and iPhone", "Windows server or workstation"],
+                ["Tablets", "iPad", "Windows tablets"],
+                ["Price", "Free", "$39.90 a month, up to 10"],
+                ["Trial", "The app is free", "3 weeks"],
+                ["Voice", "None", "Spoken pages"],
+                ["Messaging", "None", "Secure staff messaging"],
+                ["Texting", "None", "Cell-phone texting"],
+                ["Internet", "Not used", "Check with Venga"],
+                ["Account", "None", "Check with Venga"],
+            ],
+        )
+        + f"<p class=\"note\">Venga facts from {s.a('https://vengapaging.com/', 'vengapaging.com')} and {s.a('https://vengadental.com/', 'vengadental.com')}, checked 23 December 2026.</p>"
+        + s.faq_html(VENGA_FAQ),
+        "table",
+    )
+    extra = s.section(
+        "What Venga does that NodePager does not",
+        "<p>Venga offers spoken pages, secure messaging, cell-phone texting, zones, split pages and timers on Windows. NodePager pages a person to a room on iPad and iPhone, with no voice and no chat.</p>",
+        "extra",
+    )
+    better = s.section(
+        "When Venga fits better",
+        "<p>Choose Venga if the rooms run Windows PCs, or if the office wants spoken pages or staff messaging. NodePager fits offices that already use iPads and want a free local board.</p>",
+        "better",
+    )
+    mark = s.section(
+        "Sources and trademark",
+        f"<p>Checked 23 December 2026. Venga is a trademark of its owner. Benson Hunt Technologies is not affiliated with Venga. See {s.a('/alternatives/', 'all systems')}, {s.a('/dental-office-paging/', 'dental office paging system')} and {s.a('/setup/', 'setup')}.</p>",
+        "mark",
+    )
+    return head + side + extra + better + mark + s.end()
+
+
+def dental_signal_body() -> str:
+    trail = s.crumbs([("/", "Home"), ("/dental-signal-alternative/", "Dental Signal alternative")])
+    lead = (
+        "Dental Signal runs on iPhone, iPad and a web browser, and it pages over an internet connection. "
+        "NodePager is free on iPhone and iPad, uses local Wi-Fi or Bluetooth, and does not use the internet. "
+        "Dental Signal fits mixed browser devices, older iPads, custom messages or signal history."
+    )
+    head = s.hero(
+        "A Dental Signal alternative that works without the internet",
+        lead,
+        "/alternatives/",
+        "All systems",
+        trail,
+    )
+    side = s.section(
+        "Side by side",
+        s.table(
+            "23 December 2026",
+            ["", "NodePager", "Dental Signal"],
+            [
+                ["Platform", "iPad and iPhone", "iPhone, iPad and browser"],
+                ["iOS", "26.0 or later", "12.0 or later"],
+                ["Internet", "Not used", "Works over the internet"],
+                ["Price", "Free", "Free for 3, then $11.99"],
+                ["Messages", "None", "Custom messages"],
+                ["Urgency", "Page or Emergency", "Normal, High, Urgent"],
+                ["History", "None", "Signal history"],
+                ["Account", "None", "Check with Dental Signal"],
+            ],
+        )
+        + f"<p class=\"note\">Dental Signal facts from the App Store listing, checked 23 December 2026.</p>"
+        + s.faq_html(DS_FAQ),
+        "table",
+    )
+    extra = s.section(
+        "What Dental Signal does that NodePager does not",
+        "<p>Dental Signal offers custom messages, three urgency levels, signal history, and reach through a browser, including Android browsers. NodePager has no custom text messages and no signal log.</p>",
+        "extra",
+    )
+    better = s.section(
+        "When Dental Signal fits better",
+        "<p>Choose Dental Signal for mixed Android or browser devices, older iPads below iOS 26, or offices that want custom text messages and signal history. NodePager fits iPhone and iPad offices that need paging with no internet.</p>",
+        "better",
+    )
+    mark = s.section(
+        "Sources and trademark",
+        f"<p>Checked 23 December 2026. Dental Signal is a trademark of its owner. Benson Hunt Technologies is not affiliated with Dental Signal. See {s.a('/alternatives/', 'all systems')}, {s.a('/dental-office-paging/', 'dental office paging system')} and {s.a('/setup/', 'setup')}.</p>",
+        "mark",
+    )
+    return head + side + extra + better + mark + s.end()
+
+
+def optometry_body() -> str:
+    trail = s.crumbs([("/", "Home"), ("/optometry-office-paging/", "Optometry office paging")])
+    lead = (
+        "NodePager is a free paging board for the iPads and iPhones in an eye care clinic. Staff tap a person "
+        "and a lane or room, and that tile flashes on every device. Names are free-form. There is no server, "
+        "account, internet or voice, and the app runs on iOS or iPadOS 26 or later."
+    )
+    head = s.hero(
+        "An optometry office paging system on the iPads you already have",
+        lead,
+        "/setup/",
+        "Setup",
+        trail,
+        aside=s.shot(
+            "ipad-board",
+            "NodePager board on iPad with six rooms and six staff, demo office.",
+            fold=True,
+        ),
+    )
+    flow = s.section(
+        "A sample clinic path",
+        "<p>An illustrative path might run from pre-testing to an exam lane, then an optical handoff. If a doctor is needed in lane 3, staff tap that person and the lane. This is a sample of room flow, not a customer story.</p>",
+        "flow",
+    )
+    names = s.section(
+        "Free-form names and Hide Room",
+        "<p>Room and staff names are free-form. Hide Room keeps a front desk or optical device off the board, and that device can still send pages.</p>"
+        + s.faq_html(OPTO_FAQ[1:2]),
+        "names",
+    )
+    look = s.section(
+        "Colours, tones and the network",
+        "<p>Each person can have a colour and one of 20 tones. Devices page over Wi-Fi or Bluetooth, with no server, account or internet. A silenced device still shows the flash.</p>",
+        "look",
+    )
+    limits = s.section(
+        "Honest limits",
+        "<p>NodePager has no voice and no EHR or practice-management integration. It runs on iPhone and iPad with iOS or iPadOS 26 or later. It is not a medical device.</p>"
+        + s.faq_html(OPTO_FAQ[:1] + OPTO_FAQ[2:]),
+        "limits",
+    )
+    more = s.section(
+        "Related pages",
+        f"<p>{s.a('/medical-office-paging/', 'Medical office paging')}, {s.a('/features/', 'features')}, {s.a('/setup/', 'setup')} and {s.a('/alternatives/', 'compare systems')}.</p>",
+        "more",
+    )
+    return head + flow + names + look + limits + more + s.end()
+
+
+def veterinary_body() -> str:
+    trail = s.crumbs([("/", "Home"), ("/veterinary-clinic-paging/", "Veterinary clinic paging")])
+    lead = (
+        "NodePager is a free paging board for the iPads and iPhones in a veterinary clinic. Staff tap a person "
+        "and a room, and that tile flashes on every device. A silenced device still shows the flash. There is "
+        "no server, account, internet or voice, and the app runs on iOS or iPadOS 26 or later."
+    )
+    head = s.hero(
+        "A veterinary clinic paging system on the iPads you already have",
+        lead,
+        "/setup/",
+        "Setup",
+        trail,
+        aside=s.shot(
+            "iphone-board",
+            "NodePager board on iPhone with rooms and staff, demo office.",
+            fold=True,
+        ),
+    )
+    flow = s.section(
+        "A sample clinic path",
+        "<p>An illustrative path might page from the front desk to an exam room or the treatment area. Hold can mark a room that should wait. Occupied shows someone is in the room. This is a sample of room flow, not a customer story.</p>",
+        "flow",
+    )
+    quiet = s.section(
+        "Quiet visual paging",
+        "<p>Pages are visual. A device set to Silence still shows the flash and plays no tone, which keeps extra noise down around animals. Each person can have a colour and one of 20 tones.</p>"
+        + s.faq_html(VET_FAQ[1:2]),
+        "quiet",
+    )
+    net = s.section(
+        "Wi-Fi or Bluetooth",
+        "<p>Devices page over Wi-Fi or Bluetooth, with no server, account or internet. The app must stay open on each device.</p>",
+        "net",
+    )
+    limits = s.section(
+        "Honest limits",
+        "<p>NodePager has no voice and no practice-management integration. It runs on iPhone and iPad with iOS or iPadOS 26 or later. It is not a medical device.</p>"
+        + s.faq_html(VET_FAQ[:1] + VET_FAQ[2:]),
+        "limits",
+    )
+    more = s.section(
+        "Related pages",
+        f"<p>{s.a('/medical-office-paging/', 'Medical office paging')}, {s.a('/features/', 'features')}, {s.a('/setup/', 'setup')} and {s.a('/alternatives/', 'compare systems')}.</p>",
+        "more",
+    )
+    return head + flow + quiet + net + limits + more + s.end()
+
+
 def howto_node() -> dict:
     return {
         "@type": "HowTo",
@@ -482,10 +765,10 @@ def item_list() -> dict:
         ("NodePager", f"{ORIGIN}/"),
         ("Comlite", f"{ORIGIN}/comlite-alternative/"),
         ("BlueNote", f"{ORIGIN}/bluenote-alternative/"),
-        ("Venga", "https://vengapaging.com/"),
+        ("Venga", f"{ORIGIN}/venga-alternative/"),
         ("VisiCom", "https://www.visicom.info/"),
         ("AltoSignal", f"{ORIGIN}/vs-altosignal/"),
-        ("Dental Signal", "https://apps.apple.com/app/id6788996771"),
+        ("Dental Signal", f"{ORIGIN}/dental-signal-alternative/"),
         ("DOC", "https://www.doc.healthcare/"),
     ]
     return {
@@ -524,6 +807,8 @@ def llms_txt() -> str:
         ("Emergency alert", f"{ORIGIN}/emergency-alert/"),
         ("Dental office paging", f"{ORIGIN}/dental-office-paging/"),
         ("Medical office paging", f"{ORIGIN}/medical-office-paging/"),
+        ("Optometry office paging", f"{ORIGIN}/optometry-office-paging/"),
+        ("Veterinary clinic paging", f"{ORIGIN}/veterinary-clinic-paging/"),
         ("Security", f"{ORIGIN}/security/"),
         ("FAQ", f"{ORIGIN}/faq/"),
         ("Privacy", f"{ORIGIN}/privacy/"),
@@ -533,6 +818,8 @@ def llms_txt() -> str:
         ("Comlite alternative", f"{ORIGIN}/comlite-alternative/"),
         ("BlueNote alternative", f"{ORIGIN}/bluenote-alternative/"),
         ("NodePager vs AltoSignal", f"{ORIGIN}/vs-altosignal/"),
+        ("Venga alternative", f"{ORIGIN}/venga-alternative/"),
+        ("Dental Signal alternative", f"{ORIGIN}/dental-signal-alternative/"),
         ("Long reference", f"{ORIGIN}/llms-full.txt"),
     ]
     lines = "\n".join(f"- [{name}]({url})" for name, url in pages)
@@ -544,8 +831,9 @@ def llms_txt() -> str:
 
 - Price: free on the Apple App Store. No subscription, no per-device fee, no account. The office supplies the iPads or iPhones.
 - App Store: {APP}
-- Devices: iPhone and iPad on iOS or iPadOS 26.0 or later. iPhone is portrait. iPad works in portrait or landscape. Not for Mac, Windows, Android or the web.
-- Network: peer to peer over local Wi-Fi, or a Bluetooth mesh (about 10 metres per hop, up to 7 hops). The internet is not used in either mode.
+- Devices: iPhone and iPad on iOS or iPadOS 26.0 or later. iPhone stays in portrait, including iPhone Duo. iPad works in portrait or landscape. Not for Mac, Windows, Android or the web.
+- Network: local peer-to-peer Wi-Fi (Bonjour), or encrypted Bluetooth (about 10 metres per hop, up to 7 hops). The internet is not used in either mode.
+- App Store 12.3.6: optional display name such as Dr. Anh; ten light and dark preset swatches plus a full colour wheel; emergency screen stays red; 20 bundled tones per person, synced across devices; larger iPad EMERGENCY button.
 - Power cut: Bluetooth mode keeps paging on device batteries. Wi-Fi mode needs the router powered, for example on a UPS.
 - The app must stay open on each device to take part and to alert.
 - Paging: tap a person, then a room. The room flashes in the person's colour with a wait timer until they tap Arrived. The solid state is Occupied. Each person can have their own colour and page sound. Each device has a Silence switch.
@@ -565,10 +853,10 @@ def llms_txt() -> str:
 
 - Comlite: Windows software (LAN4000), $34.99 to $59.99 a month per office. Wall panels stopped being made in July 2011. https://comliteinfo.com/
 - BlueNote Communicator: Windows software on the office network, no cloud, one-time licence. https://www.bluenotesoftware.com/
-- Venga: Windows server and PCs, from $37.90 a month for up to 10 computers. https://vengapaging.com/
+- Venga: Windows server and PCs, from $37.90 a month for up to 10 computers. https://vengapaging.com/ Comparison: {ORIGIN}/venga-alternative/
 - VisiCom: dedicated wireless units, no computer or internet needed, price not published on the pages checked. https://www.visicom.info/
 - AltoSignal: paid cloud service with an account, apps on most platforms, local delivery on the office network during an outage, $25 a month for 5 devices. https://altosignal.com/
-- Dental Signal: iPad and iPhone app with a browser version, works over the internet, free for 3 devices then $11.99 a month. App Store, SIMPLEAI LLC.
+- Dental Signal: iPad and iPhone app with a browser version, works over the internet, free for 3 devices then $11.99 a month. App Store, SIMPLEAI LLC. Comparison: {ORIGIN}/dental-signal-alternative/
 - DOC: iPhone and Apple Watch app in invite-only beta, uses a server, pricing not set. https://www.doc.healthcare/
 - Each of these fits some offices better than NodePager: Windows PCs in every room, Android, several locations, voice, chat, fixed hardware, or devices that cannot run iOS 26.
 
@@ -584,18 +872,19 @@ def llms_full() -> str:
 
     return f"""# NodePager
 
-NodePager is a free office paging app for iPad and iPhone, made by Benson Hunt Technologies ({BH}). The facts below match the public site at {ORIGIN}/. The live App Store version described here is 12.3.5.
+NodePager is a free office paging app for iPad and iPhone, made by Benson Hunt Technologies ({BH}). The facts below match the public site at {ORIGIN}/. The live App Store version described here is 12.3.6.
 
 ## Key facts
 
 - Price: free. No subscription, no per-device fee, no account. The office supplies the devices.
 - App Store: {APP}
-- Devices: iPhone and iPad on iOS or iPadOS 26.0 or later. iPhone is portrait. iPad works in portrait or landscape. Not Mac, Windows, Android or the web.
-- Network: peer to peer over local Wi-Fi, or a Bluetooth mesh of about 10 metres per hop and up to 7 hops. No server and no internet in either mode.
+- Devices: iPhone and iPad on iOS or iPadOS 26.0 or later. iPhone stays in portrait, including iPhone Duo: outer scrolling board and unfolded fitted board. iPad works in portrait or landscape. Not Mac, Windows, Android or the web.
+- Network: local peer-to-peer Wi-Fi (Bonjour), or encrypted Bluetooth of about 10 metres per hop and up to 7 hops. No server and no internet in either mode. Bluetooth mode keeps paging on device batteries during a power or Wi-Fi outage.
 - Power: Bluetooth keeps paging on device batteries. Wi-Fi needs the router powered, for example on a UPS. Wi-Fi client isolation, common on guest networks, can block joining.
 - The app must stay open and the device must stay awake. A locked or closed device may not alert.
 - States: Ready, Paged, Occupied, Hold, Timer, Timer Done, and Emergency. Arrived is the button staff tap. Finished is the button that clears a room. Neither is a state.
-- Paging: tap a person, then a room. The room flashes in that person's colour until they tap Arrived, and the room shows Occupied in their colour. Several people can be paged to one room, and their colours take turns. Each person can have a display name, any staff colour including red and orange, and one of 20 page sounds. Each device has a Silence switch. The app does not vibrate.
+- Paging: tap a person, then a room. The room flashes in that person's colour until they tap Arrived, and the room shows Occupied in their colour. Several people can be paged to one room, and their colours take turns. Each person can have an optional display name such as Dr. Anh, ten light and dark preset swatches plus a full colour wheel, and one of 20 bundled tones synced across devices. The emergency screen stays red. iPad has a larger EMERGENCY button. Each device has a Silence switch. The app does not vibrate.
+- Rooms: names are free-form. Hide Room keeps a non-room device off the board. Offices beyond dental and medical include optometry, veterinary, chiropractic and medspa.
 - Other room states: Hold (orange tint, raised hand), Timer, and Timer Done. A desk device can hide its room and still send pages.
 - Emergency: hold the button. Every joined device shows a full-screen red alarm. Staff can tap I'm Responding or Silence. Internal only. It does not call 911. NodePager is not a medical device.
 - PINs: a 6-digit Join PIN with limited wrong tries, confirmed by a member. A separate Admin PIN for rename, remove and reset.
@@ -626,7 +915,7 @@ iOS asks for Location only during Wi-Fi setup, and only to read the Wi-Fi name. 
 
 {qa(s.SEC_FAQ)}
 
-## Comparisons, checked 5 December 2026
+## Comparisons, checked 5 December 2026, with Venga and Dental Signal refreshed 23 December 2026
 
 Comlite LAN4000 is Windows software at $34.99 to $59.99 a month. The licence is tied to a computer's MAC address. Wall panels (LCS4000, LAS4000, LCS4100, LAS4100) stopped being made in July 2011. Plug-in models signal over building AC wiring. NodePager does not repair or connect to panels. Benson Hunt does not service Comlite hardware. Comlite fits offices that want Windows PCs and phone support.
 
@@ -634,7 +923,7 @@ BlueNote Communicator is Windows software on the office LAN, with no cloud and a
 
 AltoSignal is a paid cloud service with an account, local delivery on the office network during an outage, and apps on most platforms, at $25 a month for 5 devices. It fits Android, several locations, chat or a watch. NodePager has no cloud and no account.
 
-Venga runs on a Windows server and Windows PCs, from $37.90 a month, and fits spoken pages and texting to cell phones. VisiCom sells wireless wall units and fits offices that want fixed hardware and no tablets. Dental Signal is an iPad app with a browser version that works over the internet, free for 3 devices then $11.99 a month, and fits older iPads. DOC is an invite-only beta that uses a server. Pricing was not set on the pages checked.
+Venga runs on a Windows server or workstation, including Windows tablets, from $39.90 a month per office up to 10 workstations ($37.90 annual, $35.91 two-year, plus $3.99 per extra workstation, no setup fee, 3-week trial). It offers spoken pages, secure messaging, cell-phone texting, zones, split pages and timers. See {ORIGIN}/venga-alternative/. VisiCom sells wireless wall units and fits offices that want fixed hardware and no tablets. Dental Signal runs on iPhone, iPad (iOS 12 or later) and a web browser, works over an internet connection, and is free for 3 devices then $11.99 a month for up to 15 devices plus $0.50 per extra device. It offers custom messages, 3 urgency levels and signal history. See {ORIGIN}/dental-signal-alternative/. DOC is an invite-only beta that uses a server. Pricing was not set on the pages checked.
 
 ## Pages
 
@@ -646,6 +935,8 @@ Venga runs on a Windows server and Windows PCs, from $37.90 a month, and fits sp
 - {ORIGIN}/emergency-alert/
 - {ORIGIN}/dental-office-paging/
 - {ORIGIN}/medical-office-paging/
+- {ORIGIN}/optometry-office-paging/
+- {ORIGIN}/veterinary-clinic-paging/
 - {ORIGIN}/security/
 - {ORIGIN}/faq/
 - {ORIGIN}/privacy/
@@ -655,6 +946,8 @@ Venga runs on a Windows server and Windows PCs, from $37.90 a month, and fits sp
 - {ORIGIN}/comlite-alternative/
 - {ORIGIN}/bluenote-alternative/
 - {ORIGIN}/vs-altosignal/
+- {ORIGIN}/venga-alternative/
+- {ORIGIN}/dental-signal-alternative/
 - {ORIGIN}/llms.txt
 """
 
@@ -781,6 +1074,8 @@ Sitemap: https://nodepager.com/sitemap.xml
         "/emergency-alert/",
         "/dental-office-paging/",
         "/medical-office-paging/",
+        "/optometry-office-paging/",
+        "/veterinary-clinic-paging/",
         "/security/",
         "/faq/",
         "/privacy/",
@@ -790,6 +1085,8 @@ Sitemap: https://nodepager.com/sitemap.xml
         "/comlite-alternative/",
         "/bluenote-alternative/",
         "/vs-altosignal/",
+        "/venga-alternative/",
+        "/dental-signal-alternative/",
     ]
     body = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for url in urls:
@@ -878,7 +1175,7 @@ def main() -> None:
         "/features/",
         "Features",
         "NodePager Features: Colours, Sounds, Timers, Emergency",
-        "What NodePager does in each room: a colour and sound per person, wait timers, Hold and room timers, hidden desk devices and Emergency. Free on iPad and iPhone.",
+        "NodePager room features: a colour and sound per person, wait timers, Hold, hidden desk devices and Emergency. Free on iPad and iPhone.",
         s.features_body(),
         extra=[s.faq_node(f"{ORIGIN}/features/", s.FEAT_FAQ)],
         with_features=True,
@@ -887,7 +1184,7 @@ def main() -> None:
         "/scenarios/",
         "Scenarios",
         "NodePager in Use: Six Office Paging Scenarios",
-        "Six illustrative moments for NodePager: a busy room, internet down, a power cut, an Emergency, a quiet room and a new hire joining. Examples, not customers.",
+        "Six illustrative NodePager moments: a busy room, internet down, a power cut, an Emergency, a quiet room and a new hire. Examples, not customers.",
         s.scenarios_body(),
     )
     s.write_inner(
@@ -909,16 +1206,16 @@ def main() -> None:
     s.write_inner(
         "/dental-office-paging/",
         "Dental office paging",
-        "Dental Office Paging System for iPad and iPhone",
-        "A free dental office paging system on iPads you already own. Tap someone and a room, and it flashes on every device. No server, no account, no wall wiring.",
+        "Dental Office Paging System: Free on iPad and iPhone",
+        "Free dental office paging on iPads you already own. Tap a person and a room, and it flashes on every device. No wiring, server, account or internet.",
         s.dental_body(),
         extra=[s.faq_node(f"{ORIGIN}/dental-office-paging/", s.DENTAL_FAQ)],
     )
     s.write_inner(
         "/medical-office-paging/",
         "Medical office paging",
-        "Medical Office Paging System for iPad and iPhone",
-        "A free medical office paging system for iPad and iPhone. Tap someone and an exam room, and it flashes on every device. Wi-Fi or Bluetooth, no server.",
+        "Medical Office Paging System: Free on iPad and iPhone",
+        "Free medical office paging on iPads you already own. Page a person to an exam room and every device flashes. Works over Wi-Fi or Bluetooth, no server.",
         s.medical_body(),
         extra=[s.faq_node(f"{ORIGIN}/medical-office-paging/", s.MED_FAQ)],
     )
@@ -926,7 +1223,7 @@ def main() -> None:
         "/security/",
         "Security",
         "NodePager Security: Office Paging That Stays Local",
-        "NodePager has no server and no account. Names, rooms and pages stay on your office devices. Join PIN, Admin PIN, and what a neighbour on your network can see.",
+        "NodePager has no server and no account. Names, rooms and pages stay on office devices. Join PIN, Admin PIN, and what a neighbour can see.",
         security_body(),
         extra=[s.faq_node(f"{ORIGIN}/security/", s.SEC_FAQ)],
     )
@@ -957,7 +1254,7 @@ def main() -> None:
         "/alternatives/",
         "Compare",
         "Office Paging Systems Compared: Eight Options Checked",
-        "Comlite, BlueNote, Venga, VisiCom, AltoSignal, Dental Signal, DOC and NodePager compared on platform, internet use and published price. Dated, with sources.",
+        "Comlite, BlueNote, Venga, VisiCom, AltoSignal, Dental Signal, DOC and NodePager compared on platform, internet and price. Dated, with sources.",
         alternatives_body(),
         extra=[s.faq_node(f"{ORIGIN}/alternatives/", s.ALT_FAQ), item_list()],
         kind="CollectionPage",
@@ -976,7 +1273,7 @@ def main() -> None:
         "/comlite-alternative/",
         "Comlite alternative",
         "Comlite LAN4000 Alternative: Free iPad Office Paging",
-        "Comlite's current software (LAN4000) runs on Windows PCs for $34.99 to $59.99 a month. NodePager is a free iPad and iPhone paging app with no cloud or account.",
+        "Comlite LAN4000 runs on Windows PCs for $34.99 to $59.99 a month. NodePager is free iPad and iPhone paging with no cloud or account.",
         comlite_body(),
         extra=[s.faq_node(f"{ORIGIN}/comlite-alternative/", s.COM_FAQ)],
     )
@@ -992,9 +1289,41 @@ def main() -> None:
         "/vs-altosignal/",
         "AltoSignal",
         "NodePager vs AltoSignal: Office Paging With No Cloud",
-        "AltoSignal is a paid cloud service with an account and local delivery. NodePager is free with no cloud or account. See where each one fits, dated and sourced.",
+        "AltoSignal is a paid cloud service with an account and local delivery. NodePager is free, with no cloud or account. Dated and sourced.",
         alto_body(),
         extra=[s.faq_node(f"{ORIGIN}/vs-altosignal/", s.AS_FAQ)],
+    )
+    s.write_inner(
+        "/venga-alternative/",
+        "Venga alternative",
+        "Venga Dental Alternative: Free iPad Office Paging",
+        "Venga is Windows paging and messaging from $39.90 a month. NodePager is free iPad and iPhone paging with no server, account or internet.",
+        venga_body(),
+        extra=[s.faq_node(f"{ORIGIN}/venga-alternative/", VENGA_FAQ)],
+    )
+    s.write_inner(
+        "/dental-signal-alternative/",
+        "Dental Signal alternative",
+        "Dental Signal Alternative: Local iPad Paging, No Internet",
+        "Dental Signal pages over the internet on iPad, iPhone and a browser. NodePager is free local paging on iPad and iPhone, with no internet.",
+        dental_signal_body(),
+        extra=[s.faq_node(f"{ORIGIN}/dental-signal-alternative/", DS_FAQ)],
+    )
+    s.write_inner(
+        "/optometry-office-paging/",
+        "Optometry office paging",
+        "Optometry Office Paging System: Free on iPad and iPhone",
+        "Free optometry office paging on iPads you already have. Tap a person and a lane, and every device flashes. No server, account or internet.",
+        optometry_body(),
+        extra=[s.faq_node(f"{ORIGIN}/optometry-office-paging/", OPTO_FAQ)],
+    )
+    s.write_inner(
+        "/veterinary-clinic-paging/",
+        "Veterinary clinic paging",
+        "Veterinary Clinic Paging System: Free on iPad and iPhone",
+        "Free veterinary clinic paging on iPads you already have. Tap a person and a room, and every device flashes. Quiet visual pages, no server.",
+        veterinary_body(),
+        extra=[s.faq_node(f"{ORIGIN}/veterinary-clinic-paging/", VET_FAQ)],
     )
     s.write_page(
         "/404.html",

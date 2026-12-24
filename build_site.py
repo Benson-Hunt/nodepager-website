@@ -12,9 +12,10 @@ ROOT = Path(__file__).resolve().parent
 DIST = ROOT / "dist"
 ORIGIN = "https://nodepager.com"
 APP = "https://apps.apple.com/ca/app/nodepager/id6759883083"
+APP_US = "https://apps.apple.com/us/app/nodepager/id6759883083"
 BH = "https://bensonhunt.com/"
 DEV = "https://apps.apple.com/ca/developer/benson-hunt-technologies/id6779004906"
-STAMP = "2026-12-05"
+STAMP = "2026-12-23"
 
 # Replaced in prepare_assets with /css/site.<hash>.css before pages are written.
 CSS_HREF = "/css/site.css"
@@ -55,8 +56,10 @@ FOOT = [
     (
         "For offices",
         [
-            ("/dental-office-paging/", "Dental office"),
-            ("/medical-office-paging/", "Medical office"),
+            ("/dental-office-paging/", "Dental office paging"),
+            ("/medical-office-paging/", "Medical office paging"),
+            ("/optometry-office-paging/", "Optometry office paging"),
+            ("/veterinary-clinic-paging/", "Veterinary clinic paging"),
         ],
     ),
     (
@@ -66,6 +69,8 @@ FOOT = [
             ("/comlite-alternative/", "Comlite"),
             ("/bluenote-alternative/", "BlueNote"),
             ("/vs-altosignal/", "AltoSignal"),
+            ("/venga-alternative/", "Venga"),
+            ("/dental-signal-alternative/", "Dental Signal"),
             ("/replace-comlite-hardware/", "Failed Comlite panels"),
         ],
     ),
@@ -400,11 +405,11 @@ def app_full() -> dict:
             "over local Wi-Fi or Bluetooth with no server, no account and no internet."
         ),
         "applicationCategory": "BusinessApplication",
-        "operatingSystem": "iOS 26.0 or later, iPadOS 26.0 or later",
-        "downloadUrl": APP,
+        "operatingSystem": "iPadOS, iOS",
+        "downloadUrl": APP_US,
         "installUrl": APP,
         "isAccessibleForFree": True,
-        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CAD", "url": APP},
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
         "featureList": FEATURES,
         "image": f"{ORIGIN}/img/og.png",
         "publisher": {"@id": f"{ORIGIN}/#org"},
@@ -418,8 +423,11 @@ def app_compact(with_features: bool = False) -> dict:
         "@id": f"{ORIGIN}/#app",
         "name": "NodePager",
         "url": f"{ORIGIN}/",
-        "operatingSystem": "iOS 26.0 or later, iPadOS 26.0 or later",
-        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CAD", "url": APP},
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "iPadOS, iOS",
+        "downloadUrl": APP_US,
+        "isAccessibleForFree": True,
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
     }
     if with_features:
         node["featureList"] = FEATURES
@@ -683,6 +691,26 @@ DENTAL_FAQ = [
         "Is NodePager a medical device?",
         "No. It is a staff paging app and is not a medical device.",
     ),
+    (
+        "what-paging",
+        "What is a dental office paging system?",
+        "It is how staff call a person to an operatory. NodePager does that with a flashing room tile on iPad and iPhone, with no wall panel required.",
+    ),
+    (
+        "intercom",
+        "Can NodePager replace a dental intercom?",
+        "It replaces the visual room signal. It has no voice. Keep a phone or intercom if staff must talk.",
+    ),
+    (
+        "internet",
+        "Does it work if the internet goes down?",
+        "Yes. Devices page each other over local Wi-Fi or Bluetooth. The internet is not used.",
+    ),
+    (
+        "fee",
+        "Is there a monthly fee?",
+        "No. NodePager is free on the App Store, with no subscription and no per-device fee.",
+    ),
 ]
 MED_FAQ = [
     (
@@ -699,6 +727,21 @@ MED_FAQ = [
         "other-offices",
         "Do eye care, veterinary and physio offices use it?",
         "NodePager pages someone to a room, which any office with rooms does. We name no customers and publish no usage figures.",
+    ),
+    (
+        "flags",
+        "Can NodePager replace exam room door flags?",
+        "It can show Ready, Paged, Occupied and Hold on every device. It does not hang a flag on the door.",
+    ),
+    (
+        "buttons",
+        "Does it replace call buttons in exam rooms?",
+        "No. NodePager is not a patient call button and not a nurse call system. Staff page each other. Patients do not call from the room.",
+    ),
+    (
+        "fee",
+        "Is there a monthly fee?",
+        "No. NodePager is free on the App Store, with no subscription and no per-device fee.",
     ),
 ]
 SEC_FAQ = [
@@ -732,7 +775,7 @@ PAGE_FAQ = [
     (
         "devices",
         "Which devices does it run on?",
-        "iPhone and iPad on iOS or iPadOS 26.0 or later. On iPad it works in portrait or landscape. It does not run on Mac, Windows, Android or the web.",
+        "iPhone and iPad on iOS or iPadOS 26.0 or later. iPhone stays in portrait, including iPhone Duo. iPad works in portrait or landscape. It does not run on Mac, Windows, Android or the web.",
     ),
     (
         "internet",
@@ -752,7 +795,7 @@ PAGE_FAQ = [
     (
         "colour",
         "Can each person have their own colour and sound?",
-        "Yes. Any colour works, and each person can have a page sound of their own. A name can be a display name such as Dr. Anh.",
+        "Yes. Ten light and dark presets sit beside a full colour wheel, and each person can have one of 20 tones. A name can be a display name such as Dr. Anh. The emergency screen stays red.",
     ),
     (
         "emergency",
@@ -893,7 +936,7 @@ SETUP_STEPS = [
     ),
     (
         "Add people",
-        "Give each person a name, a colour and, if you want, a page sound.",
+        "Give each person a name or display name, a colour and, if you want, a page sound.",
     ),
     (
         "Join the other devices",
@@ -1112,7 +1155,7 @@ def features_body() -> str:
     )
     people = section(
         "People, names and colours",
-        "<p>Any colour is allowed, including red and orange. A display name such as Dr. Anh works. These are the eight default colours.</p>"
+        "<p>A display name such as Dr. Anh is optional. Staff colours include ten light and dark presets and a full colour wheel. The emergency screen stays red. Sample presets:</p>"
         + chips(),
         "people",
     )
@@ -1125,7 +1168,7 @@ def features_body() -> str:
     )
     sound = section(
         "Sound, loud or quiet",
-        "<p>Each person can have one of 20 tones. Each device has a Silence switch.</p>" + faq_html(FEAT_FAQ[:1]),
+        "<p>Each person can have one of 20 bundled tones, synced across devices. Each device has a Silence switch.</p>" + faq_html(FEAT_FAQ[:1]),
         "sound",
     )
     timers = section(
@@ -1146,12 +1189,12 @@ def features_body() -> str:
     )
     emergency = section(
         "Emergency",
-        f"<p>Press and hold. Every joined device shows a red screen. It does not call 911. {a('/emergency-alert/', 'Emergency alert')}</p>",
+        f"<p>Press and hold. Every joined device shows a red screen. iPad uses a larger EMERGENCY button. It does not call 911. {a('/emergency-alert/', 'Emergency alert')}</p>",
         "emergency",
     )
     missing = section(
         "What is not included",
-        "<p>No chat, no voice, and no Windows or Android. Not a medical device.</p>" + faq_html(FEAT_FAQ[3:]),
+        "<p>No chat, no voice, and no Mac, Windows, Android or web. Not a medical device.</p>" + faq_html(FEAT_FAQ[3:]),
         "missing",
     )
     return head + people + rooms + sound + timers + several + hide + emergency + missing + end()
@@ -1252,7 +1295,7 @@ def setup_body() -> str:
     )
     before = section(
         "Before you start",
-        "<p>iPhone is portrait. iPad works in portrait or landscape. You need one device per room, on iOS or iPadOS 26 or later. The office supplies the devices.</p>"
+        "<p>iPhone stays in portrait, including iPhone Duo: a scrolling board on the outer screen and a fitted board when unfolded. iPad works in portrait or landscape. You need one device per room, on iOS or iPadOS 26 or later. The office supplies the devices.</p>"
         + faq_html(SETUP_FAQ[:1]),
         "before",
     )
@@ -1381,6 +1424,11 @@ def dental_body() -> str:
         + faq_html(DENTAL_FAQ[2:3]),
         "panels",
     )
+    comms = section(
+        "Dental office communication, intercom and light systems",
+        "<p>Offices search for a dental office communication system, a dental office intercom system, a dental office call system, or a dental office communication light system. NodePager is the visual room signal: a flashing tile, with no voice. Keep a phone or intercom if staff must talk.</p>",
+        "comms",
+    )
     team = section(
         "Colours and sounds for a team",
         "<p>Each person gets a colour and can get one of 20 tones. A device set to Silence still shows the flash.</p>",
@@ -1389,15 +1437,20 @@ def dental_body() -> str:
     needs = section(
         "What a dental office needs",
         "<p>One iPad or iPhone per room, on iOS or iPadOS 26 or later, plus the front desk if you want it. The app is free. It is not a medical device and it is not built to hold patient information.</p>"
-        + faq_html(DENTAL_FAQ[:1] + DENTAL_FAQ[3:]),
+        + faq_html(DENTAL_FAQ[:1] + DENTAL_FAQ[3:4]),
         "needs",
+    )
+    faq = section(
+        "Dental office paging FAQ",
+        faq_html(DENTAL_FAQ[4:]),
+        "faq",
     )
     compare = section(
         "Compare other systems",
-        f"<p>Windows rooms may fit Comlite or BlueNote better. {a('/alternatives/', 'Compare systems')} and {a('/scenarios/', 'scenarios')}.</p>",
+        f"<p>Windows rooms may fit {a('/comlite-alternative/', 'Comlite')}, {a('/bluenote-alternative/', 'BlueNote')} or {a('/venga-alternative/', 'Venga')} better. Browser or older iPad rooms may fit {a('/dental-signal-alternative/', 'Dental Signal')}. {a('/alternatives/', 'Compare systems')} and {a('/scenarios/', 'scenarios')}.</p>",
         "compare",
     )
-    return head + day + desk + panels + team + needs + compare + end()
+    return head + day + desk + panels + comms + team + needs + faq + compare + end()
 
 
 def medical_body() -> str:
@@ -1429,6 +1482,16 @@ def medical_body() -> str:
         "<p>Each person has a colour. A page shows a wait timer. Hold, a room timer and Timer Done are separate states on the tile.</p>",
         "colours",
     )
+    status = section(
+        "Doctor office paging, call lights and exam room status",
+        "<p>A medical office paging system, a doctor office paging system, medical office call lights, or an exam room status light system all point at the same job: show who is needed where. NodePager uses Ready, Paged flashing with a wait timer, Occupied solid, and Hold.</p>",
+        "status",
+    )
+    replace = section(
+        "Replacing an outdated medical office communication system",
+        "<p>If the clinic still relies on hallway calls or an aging light board, an iPad or iPhone in each room can carry the same staff signal. NodePager does not connect to old hardware and has no voice.</p>",
+        "replace",
+    )
     fails = section(
         "When the internet or power fails",
         f"<p>The internet is not used. Bluetooth keeps paging on battery in a power cut. Wi-Fi needs the router powered. {a('/how-it-works/', 'How it works')}</p>"
@@ -1438,13 +1501,13 @@ def medical_body() -> str:
     is_not = section(
         "What it is not",
         "<p>It is not a nurse call system, it has no voice, and it is not monitored. It is not a medical device.</p>"
-        + faq_html(MED_FAQ[:1]),
+        + faq_html(MED_FAQ[:1] + MED_FAQ[3:5]),
         "isnot",
     )
     other = section(
         "Other kinds of office",
-        "<p>Any office with rooms can page someone to a room. We name no customers and publish no usage figures.</p>"
-        + faq_html(MED_FAQ[2:]),
+        f"<p>Any office with rooms can page someone to a room. See {a('/optometry-office-paging/', 'optometry office paging')} and {a('/veterinary-clinic-paging/', 'veterinary clinic paging')}. We name no customers and publish no usage figures.</p>"
+        + faq_html(MED_FAQ[2:3] + MED_FAQ[5:]),
         "other",
     )
     compare = section(
@@ -1452,7 +1515,7 @@ def medical_body() -> str:
         f"<p>{a('/alternatives/', 'Compare systems')}. For the in-office alarm, see {a('/emergency-alert/', 'emergency alert')}.</p>",
         "compare",
     )
-    return head + desk + colours + fails + is_not + other + compare + end()
+    return head + desk + colours + status + replace + fails + is_not + other + compare + end()
 
 
 def main() -> None:
