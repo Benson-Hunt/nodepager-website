@@ -70,6 +70,7 @@ FOOT = [
             ("/vs-altosignal/", "AltoSignal"),
             ("/venga-alternative/", "Venga"),
             ("/dental-signal-alternative/", "Dental Signal"),
+            ("/visicom-alternative/", "VisiCom"),
             ("/replace-comlite-hardware/", "Failed Comlite panels"),
         ],
     ),
@@ -1446,7 +1447,7 @@ def dental_body() -> str:
     )
     compare = section(
         "Compare other systems",
-        f"<p>Windows rooms may fit {a('/comlite-alternative/', 'Comlite')}, {a('/bluenote-alternative/', 'BlueNote')} or {a('/venga-alternative/', 'Venga')} better. Browser or older iPad rooms may fit {a('/dental-signal-alternative/', 'Dental Signal')}. {a('/alternatives/', 'Compare systems')} and {a('/scenarios/', 'scenarios')}.</p>",
+        f"<p>Windows rooms may fit {a('/comlite-alternative/', 'Comlite')}, {a('/bluenote-alternative/', 'BlueNote')} or {a('/venga-alternative/', 'Venga')} better. Browser or older iPad rooms may fit {a('/dental-signal-alternative/', 'Dental Signal')}. Wall mount units fit {a('/visicom-alternative/', 'VisiCom')}. See {a('/dental-office-paging-cost/', 'what a paging system costs')}, {a('/alternatives/', 'compare systems')} and {a('/scenarios/', 'scenarios')}.</p>",
         "compare",
     )
     return head + day + desk + panels + comms + team + needs + faq + compare + end()
@@ -1483,7 +1484,7 @@ def medical_body() -> str:
     )
     status = section(
         "Doctor office paging, call lights and exam room status",
-        "<p>A medical office paging system, a doctor office paging system, medical office call lights, or an exam room status light system all point at the same job: show who is needed where. NodePager uses Ready, Paged flashing with a wait timer, Occupied solid, and Hold.</p>",
+        f"<p>A medical office paging system, a doctor office paging system, medical office call lights, or an exam room status light system all point at the same job: show who is needed where. NodePager uses Ready, Paged flashing with a wait timer, Occupied solid, and Hold. Clinics that still use hallway flags can compare {a('/exam-room-door-flags/', 'exam room door flags')}.</p>",
         "status",
     )
     replace = section(
@@ -1511,7 +1512,7 @@ def medical_body() -> str:
     )
     compare = section(
         "Compare other systems",
-        f"<p>{a('/alternatives/', 'Compare systems')}. For the in-office alarm, see {a('/emergency-alert/', 'emergency alert')}.</p>",
+        f"<p>See {a('/dental-office-paging-cost/', 'what a paging system costs')} and {a('/alternatives/', 'compare systems')}. For the in-office alarm, see {a('/emergency-alert/', 'emergency alert')}.</p>",
         "compare",
     )
     return head + desk + colours + status + replace + fails + is_not + other + compare + end()

@@ -24,16 +24,21 @@
 - What does it cost? Nothing for the app. Devices, mounts and chargers are the office's own.
 - Does it replace a wall light panel? It replaces the room signal, not the wiring. It does not connect to, repair or service any hardware panel.
 
-## Compared with other systems (from each vendor's public pages, checked 5 December 2026)
+## Compared with other systems (from each vendor's public pages, checked 23 December 2026)
 
 - Comlite: Windows software (LAN4000), $34.99 to $59.99 a month per office. Wall panels stopped being made in July 2011. https://comliteinfo.com/
-- BlueNote Communicator: Windows software on the office network, no cloud, one-time licence. https://www.bluenotesoftware.com/
+- BlueNote Communicator: Windows software on the office network, no cloud, $835 Core or $995 Plus one-time. https://www.bluenotesoftware.com/
 - Venga: Windows server and PCs, from $37.90 a month for up to 10 computers. https://vengapaging.com/ Comparison: https://nodepager.com/venga-alternative/
-- VisiCom: dedicated wireless units, no computer or internet needed, price not published on the pages checked. https://www.visicom.info/
+- VisiCom: dedicated wireless wall mount units, no computer or internet needed, price not published on the pages checked. https://www.visicom.info/ Comparison: https://nodepager.com/visicom-alternative/
 - AltoSignal: paid cloud service with an account, apps on most platforms, local delivery on the office network during an outage, $25 a month for 5 devices. https://altosignal.com/
 - Dental Signal: iPad and iPhone app with a browser version, works over the internet, free for 3 devices then $11.99 a month. App Store, SIMPLEAI LLC. Comparison: https://nodepager.com/dental-signal-alternative/
+- VisitPing: $149 a month per office, requires an Open Dental server, US App Store. https://visitping.com/
+- MMCall: dedicated wireless hardware, $490 starter plus $115 per call button and $125 per watch. https://mmcallus.com/medical/call-button-system
+- Status Light Systems: $7,500 per room, or $499 per room plus $149 a month per room. https://statuslightsystems.com/
 - DOC: iPhone and Apple Watch app in invite-only beta, uses a server, pricing not set. https://www.doc.healthcare/
-- Each of these fits some offices better than NodePager: Windows PCs in every room, Android, several locations, voice, chat, fixed hardware, or devices that cannot run iOS 26.
+- Cost comparison: https://nodepager.com/dental-office-paging-cost/
+- Door flags: https://nodepager.com/exam-room-door-flags/
+- Each of these fits some offices better than NodePager: Windows PCs in every room, Android, several locations, voice, chat, fixed hardware, radios and earpieces, or devices that cannot run iOS 26.
 
 ## Pages
 
@@ -58,4 +63,7 @@
 - [NodePager vs AltoSignal](https://nodepager.com/vs-altosignal/)
 - [Venga alternative](https://nodepager.com/venga-alternative/)
 - [Dental Signal alternative](https://nodepager.com/dental-signal-alternative/)
+- [VisiCom alternative](https://nodepager.com/visicom-alternative/)
+- [Dental office paging cost](https://nodepager.com/dental-office-paging-cost/)
+- [Exam room door flags](https://nodepager.com/exam-room-door-flags/)
 - [Long reference](https://nodepager.com/llms-full.txt)

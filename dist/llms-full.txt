@@ -107,7 +107,7 @@ No. It has no server to send it to and is not built to hold it. Staff names, roo
 
 NodePager makes no compliance claims under HIPAA, PHIPA, HIA or PIPEDA. Your office decides how it fits your own privacy obligations.
 
-## Comparisons, checked 5 December 2026, with Venga and Dental Signal refreshed 23 December 2026
+## Comparisons, checked 23 December 2026
 
 Comlite LAN4000 is Windows software at $34.99 to $59.99 a month. The licence is tied to a computer's MAC address. Wall panels (LCS4000, LAS4000, LCS4100, LAS4100) stopped being made in July 2011. Plug-in models signal over building AC wiring. NodePager does not repair or connect to panels. Benson Hunt does not service Comlite hardware. Comlite fits offices that want Windows PCs and phone support.
 
@@ -115,7 +115,7 @@ BlueNote Communicator is Windows software on the office LAN, with no cloud and a
 
 AltoSignal is a paid cloud service with an account, local delivery on the office network during an outage, and apps on most platforms, at $25 a month for 5 devices. It fits Android, several locations, chat or a watch. NodePager has no cloud and no account.
 
-Venga runs on a Windows server or workstation, including Windows tablets, from $39.90 a month per office up to 10 workstations ($37.90 annual, $35.91 two-year, plus $3.99 per extra workstation, no setup fee, 3-week trial). It offers spoken pages, secure messaging, cell-phone texting, zones, split pages and timers. See https://nodepager.com/venga-alternative/. VisiCom sells wireless wall units and fits offices that want fixed hardware and no tablets. Dental Signal runs on iPhone, iPad (iOS 12 or later) and a web browser, works over an internet connection, and is free for 3 devices then $11.99 a month for up to 15 devices plus $0.50 per extra device. It offers custom messages, 3 urgency levels and signal history. See https://nodepager.com/dental-signal-alternative/. DOC is an invite-only beta that uses a server. Pricing was not set on the pages checked.
+Venga runs on a Windows server or workstation, including Windows tablets, from $39.90 a month per office up to 10 workstations ($37.90 annual, $35.91 two-year, plus $3.99 per extra workstation, no setup fee, 3-week trial). It offers spoken pages, secure messaging, cell-phone texting, zones, split pages and timers. See https://nodepager.com/venga-alternative/. VisiCom sells wireless wall mount units with a visual display and chime, needs no room-to-room wiring, and keeps system pricing quote-only. It fits offices that want fixed hardware and no tablets. See https://nodepager.com/visicom-alternative/. Dental Signal runs on iPhone, iPad (iOS 12 or later) and a web browser, works over an internet connection, and is free for 3 devices then $11.99 a month for up to 15 devices plus $0.50 per extra device. It offers custom messages, 3 urgency levels and signal history. See https://nodepager.com/dental-signal-alternative/. VisitPing is $149 a month per office, needs an Open Dental server, and lists a US App Store app. MMCall is dedicated wireless hardware at $490 for the starter, $115 per call button and $125 per watch. Status Light Systems lists $7,500 per room, or $499 per room plus $149 a month per room. DOC is an invite-only beta that uses a server. Pricing was not set on the pages checked. Worked 1-year and 3-year software totals are on https://nodepager.com/dental-office-paging-cost/. Exam room door flags compared with an iPad board are on https://nodepager.com/exam-room-door-flags/.
 
 ## Pages
 
@@ -140,4 +140,7 @@ Venga runs on a Windows server or workstation, including Windows tablets, from $
 - https://nodepager.com/vs-altosignal/
 - https://nodepager.com/venga-alternative/
 - https://nodepager.com/dental-signal-alternative/
+- https://nodepager.com/visicom-alternative/
+- https://nodepager.com/dental-office-paging-cost/
+- https://nodepager.com/exam-room-door-flags/
 - https://nodepager.com/llms.txt
