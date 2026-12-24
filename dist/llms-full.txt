@@ -1,6 +1,6 @@
 # NodePager
 
-NodePager is a free office paging app for iPad and iPhone, made by Benson Hunt Technologies (legal name 1912340 Alberta Inc., https://bensonhunt.com/). The facts below match the public site at https://nodepager.com/. The live App Store version described here is 12.3.5.
+NodePager is a free office paging app for iPad and iPhone, made by Benson Hunt Technologies (https://bensonhunt.com/). The facts below match the public site at https://nodepager.com/. The live App Store version described here is 12.3.5.
 
 ## Key facts
 

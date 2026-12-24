@@ -16,6 +16,9 @@ BH = "https://bensonhunt.com/"
 DEV = "https://apps.apple.com/ca/developer/benson-hunt-technologies/id6779004906"
 STAMP = "2026-12-05"
 
+# Replaced in prepare_assets with /css/site.<hash>.css before pages are written.
+CSS_HREF = "/css/site.css"
+
 # Solid room state. Arrived is only the button staff tap. Finished clears a room.
 SOLID = "Occupied"
 
@@ -363,7 +366,6 @@ def org_node() -> dict:
         "@type": "Organization",
         "@id": f"{ORIGIN}/#org",
         "name": "Benson Hunt Technologies",
-        "legalName": "1912340 Alberta Inc.",
         "url": BH,
         "email": "support@bensonhunt.com",
         "sameAs": [DEV],
@@ -475,7 +477,9 @@ def header(active: str) -> str:
   <div class="bar-end">
     {store_btn("Get the app", small=True)}
     <details class="menu">
-      <summary>Menu</summary>
+      <summary>
+        <span class="menu-face"><span class="menu-open">Menu</span><span class="menu-shut">Close</span></span>
+      </summary>
       <nav aria-label="Mobile">{links}</nav>
     </details>
   </div>
@@ -489,7 +493,7 @@ def footer() -> str:
         cols.append(f'<div><p class="label">{escape(title)}</p><ul>{items}</ul></div>')
     return f"""<footer class="site-footer"><div class="wrap">
   <div class="foot-grid">{"".join(cols)}</div>
-  <p class="legal">© 2026 Benson Hunt Technologies (1912340 Alberta Inc.)</p>
+  <p class="legal">© 2026 Benson Hunt Technologies</p>
 </div></footer>"""
 
 
@@ -522,7 +526,7 @@ def write_page(path: str, title: str, description: str, body: str, graph: list[d
   <link rel="icon" type="image/png" sizes="32x32" href="/img/icon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/img/icon-192.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="{CSS_HREF}">
   <script type="application/ld+json">
 {dumps(payload)}
   </script>
